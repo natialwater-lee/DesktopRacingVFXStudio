@@ -1,0 +1,434 @@
+{
+  "coordinate_contract": {
+    "front_axis": "-Y",
+    "origin": "CENTER",
+    "vehicle_source_canvas_size_px": [
+      256,
+      512
+    ]
+  },
+  "phases": [
+    {
+      "duration_seconds": 0.5,
+      "layers": [
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.pillar_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.pillar_l.grow_x",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.pillar_l.grow_y",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            },
+            {
+              "id": "start.pillar_l.fall",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.1,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.flare_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.flare_l.fall",
+              "mapping": {
+                "input_max": 0.7,
+                "input_min": 0.06,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.talent_impact_aura"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 5,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.159999996423721,
+              0.159999996423721
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.film_l.swell",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.0,
+                "output_max": 3.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            },
+            {
+              "id": "start.film_l.fall",
+              "mapping": {
+                "input_max": 0.9,
+                "input_min": 0.2,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.pillar_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.pillar_r.grow_x",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.pillar_r.grow_y",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            },
+            {
+              "id": "start.pillar_r.fall",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.1,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.flare_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.flare_r.fall",
+              "mapping": {
+                "input_max": 0.7,
+                "input_min": 0.06,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.talent_impact_aura"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 5,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.159999996423721,
+              0.159999996423721
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.film_r.swell",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.0,
+                "output_max": 3.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            },
+            {
+              "id": "start.film_r.fall",
+              "mapping": {
+                "input_max": 0.9,
+                "input_min": 0.2,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0,
+          "space_mode": "WORLD_AREA",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ],
+      "name": "start"
+    },
+    {
+      "layers": [],
+      "name": "loop"
+    },
+    {
+      "duration_seconds": 0.05,
+      "layers": [],
+      "name": "end"
+    }
+  ],
+  "preset": {
+    "category": "FINISH",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Finish Gate Pulse",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.finish_gate_pulse"
+  },
+  "required_vehicle_anchors": [],
+  "runtime_definition_version": 2,
+  "runtime_inputs": [],
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 2.0,
+      "id": "start.t",
+      "type": "LINEAR_PHASE"
+    }
+  ]
+}

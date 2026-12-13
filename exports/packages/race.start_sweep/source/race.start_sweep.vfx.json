@@ -1,0 +1,222 @@
+{
+  "category": "UTILITY",
+  "default_space_mode": "WORLD_AREA",
+  "display_name": "Race Start Line Sweep",
+  "lifecycle": {
+    "mode": "START_LOOP_END"
+  },
+  "phases": {
+    "end": {
+      "duration_seconds": 0.05,
+      "layers": []
+    },
+    "loop": {
+      "layers": []
+    },
+    "start": {
+      "duration_seconds": 0.7,
+      "layers": [
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_l",
+          "importance": "DETAIL",
+          "modulations": [
+            {
+              "id": "start.film_l.rise",
+              "mapping": {
+                "input_max": 0.171428571428571,
+                "input_min": 0.0,
+                "output_max": 0.8,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_l.fall",
+              "mapping": {
+                "input_max": 0.928571428571429,
+                "input_min": 0.5,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_r",
+          "importance": "DETAIL",
+          "modulations": [
+            {
+              "id": "start.film_r.rise",
+              "mapping": {
+                "input_max": 0.171428571428571,
+                "input_min": 0.0,
+                "output_max": 0.8,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_r.fall",
+              "mapping": {
+                "input_max": 0.928571428571429,
+                "input_min": 0.5,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.sweep",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.sweep.move",
+              "mapping": {
+                "input_max": 0.885714285714286,
+                "input_min": 0.0285714285714286,
+                "output_max": 77.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_OFFSET_X"
+            },
+            {
+              "id": "start.sweep.rise",
+              "mapping": {
+                "input_max": 0.114285714285714,
+                "input_min": 0.0285714285714286,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.sweep.fall",
+              "mapping": {
+                "input_max": 0.885714285714286,
+                "input_min": 0.742857142857143,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.start_line_sweep"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 2.0,
+          "transform": {
+            "offset": [
+              -38.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.0850000008940697,
+              0.0850000008940697
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ]
+    }
+  },
+  "preset_id": "race.start_sweep",
+  "runtime_inputs": [],
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 1.42857142857143,
+      "id": "start.t",
+      "type": "LINEAR_PHASE"
+    }
+  ],
+  "schema_version": 1.0
+}

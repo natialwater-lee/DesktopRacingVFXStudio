@@ -1,0 +1,748 @@
+{
+  "category": "FINISH",
+  "default_space_mode": "WORLD_AREA",
+  "display_name": "Race Final Lap Gate",
+  "lifecycle": {
+    "mode": "START_LOOP_END"
+  },
+  "phases": {
+    "end": {
+      "duration_seconds": 0.05,
+      "layers": []
+    },
+    "loop": {
+      "layers": [
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.pillar_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.pillar_l.breath",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.7,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "loop.breath",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4.0,
+          "transform": {
+            "offset": [
+              -34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.film_l",
+          "importance": "CORE",
+          "parameters": {
+            "opacity": 0.65,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.checker_l",
+          "importance": "CORE",
+          "parameters": {
+            "opacity": 0.54,
+            "texture_asset_ref": "fx.gate_checker_tile"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.pillar_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.pillar_r.breath",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.7,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "loop.breath",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4.0,
+          "transform": {
+            "offset": [
+              34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.film_r",
+          "importance": "CORE",
+          "parameters": {
+            "opacity": 0.65,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.checker_r",
+          "importance": "CORE",
+          "parameters": {
+            "opacity": 0.54,
+            "texture_asset_ref": "fx.gate_checker_tile"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ]
+    },
+    "start": {
+      "duration_seconds": 0.5,
+      "layers": [
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.pillar_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.pillar_l.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.pillar_l.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.pillar_l.pop_x",
+              "mapping": {
+                "input_max": 0.5,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.35,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.pillar_l.pop_y",
+              "mapping": {
+                "input_max": 0.5,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.35,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4.0,
+          "transform": {
+            "offset": [
+              -34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.flare_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.flare_l.fall",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.1,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "texture_asset_ref": "fx.talent_impact_aura"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 5.0,
+          "transform": {
+            "offset": [
+              -34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.119999997317791,
+              0.119999997317791
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.film_l.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_l.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.65,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_l.swell",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.6,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.checker_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.checker_l.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.checker_l.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.gate_checker_tile"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              -12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.pillar_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.pillar_r.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.pillar_r.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.pillar_r.pop_x",
+              "mapping": {
+                "input_max": 0.5,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.35,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.pillar_r.pop_y",
+              "mapping": {
+                "input_max": 0.5,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.35,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_pillar_emitter"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 4.0,
+          "transform": {
+            "offset": [
+              34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.180000007152557,
+              0.180000007152557
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.flare_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.flare_r.fall",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.1,
+                "output_max": 0.0,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "texture_asset_ref": "fx.talent_impact_aura"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 5.0,
+          "transform": {
+            "offset": [
+              34.5,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.119999997317791,
+              0.119999997317791
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.film_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.film_r.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_r.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.65,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.film_r.swell",
+              "mapping": {
+                "input_max": 0.6,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 1.6,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.gate_light_film"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 0.0,
+          "transform": {
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.checker_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.checker_r.rise",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.checker_r.fall",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.4,
+                "output_max": 0.6,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.9,
+            "texture_asset_ref": "fx.gate_checker_tile"
+          },
+          "render_plane": "WORLD",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              12.25,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              0.095703125,
+              0.153125002980232
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ]
+    }
+  },
+  "preset_id": "race.final_lap_gate",
+  "runtime_inputs": [],
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 2.0,
+      "id": "start.t",
+      "type": "LINEAR_PHASE"
+    },
+    {
+      "frequency_hz": 1.0,
+      "id": "loop.breath",
+      "phase_degrees": -90.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    }
+  ],
+  "schema_version": 1.0
+}

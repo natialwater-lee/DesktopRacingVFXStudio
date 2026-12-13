@@ -41,8 +41,8 @@ Game = `C:\GodotProjects\DesktopIdleRacing`. 9~10월은 주로 Codex가 만들�
 |---|---|---|
 | TEXTURED_SPRITE, PARTICLE, RING, GLOW, CURVE_FLOW, LINK_STRIP | 됨 | 됨 |
 | TRAIL, SHIELD | 됨 | **없음**(preflight 거부) |
-| space_mode | 전부 | VEHICLE_LOCAL, PARTICLE만 VEHICLE_FOLLOW_WORLD_TRAIL(UNDER_VEHICLE) |
-| render_plane / blend | 전부 | UNDER/OVER_VEHICLE, ALPHA/ADDITIVE |
+| space_mode | 전부 | VEHICLE_LOCAL, PARTICLE만 VEHICLE_FOLLOW_WORLD_TRAIL(UNDER_VEHICLE), **WORLD_AREA**(2026-12-14 연출 2차: 모든 층이 WORLD_AREA인 package만, Game `VfxService.start_world_effect`로 트랙 위치에 시작. 이미지·입자·GLOW·RING만. 단위는 월드 px) |
+| render_plane / blend | 전부 | UNDER/OVER_VEHICLE, WORLD(WORLD_AREA만), ALPHA/ADDITIVE |
 | 모듈레이션 대상 | 위치·크기·회전·불투명도·bend·sag | 같음. **색 대상 없음**(색은 레이어 고정 `color_rgba`) |
 | importance | CORE/DETAIL/EXTRA(+HERO, 2026-12 추가) | 불러오기만 함. HERO는 플레이어 차에서만 만듦 — 배포 package에서는 쓰지 않음(아래 원칙) |
 | 입력 | `x_vfx_runtime_inputs` 전부 | 차량 공급: speed_normalized, longitudinal_load, turn_rate_normalized, boost_active, drift_active, battle_engaged(+brake_active 예정) |
@@ -53,4 +53,7 @@ Game = `C:\GodotProjects\DesktopIdleRacing`. 9~10월은 주로 Codex가 만들�
 - 월드 잔류 PARTICLE은 실제 주행 속도·차 배율에서만 간격·이음새가 보인다(고정 차 preview로 판단하지 않는다).
 - 순간 효과 package도 END > 0. TEXTURED_SPRITE는 END에서 서서히 줄이기 어렵다(파이널 랩은 PARTICLE 복사본으로 처리).
 - 휘는 분사는 옆 여백이 필요하다(꼬리가 최대 약 80 px 이동).
+- `LINEAR_PHASE`는 주기마다 0으로 돌아간다(Game `fposmod`). 오래 켜 두는 LOOP에는 START 곡선용 시간 값을 쓰지 않는다(결승 게이트는 LOOP를 고정 밝기 + OSCILLATOR로).
+- GLOW에는 모듈레이션을 걸 수 없다(검사 거부). 서서히 꺼지는 빛은 `fx.talent_impact_aura` 스프라이트로(`tools/race_flow_preset_generator.gd`).
+- WORLD_AREA 층에는 `anchors`를 넣지 않는다(빈 배열도 검사 거부).
 - `AGENTS.md`는 Codex용이라 고치지 않는다. 같은 파일을 Codex와 동시에 고치지 않는다.

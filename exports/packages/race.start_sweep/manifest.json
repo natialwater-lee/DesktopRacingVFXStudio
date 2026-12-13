@@ -1,0 +1,70 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 954,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_light_film",
+      "package_path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 4557,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.start_line_sweep",
+      "package_path": "assets/start_line_sweep.png",
+      "sha256": "557579a9e28c202882c1bede355063a55e7303f95f0b5c6aa7add1b5497f4cc2"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 954,
+      "path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 4557,
+      "path": "assets/start_line_sweep.png",
+      "sha256": "557579a9e28c202882c1bede355063a55e7303f95f0b5c6aa7add1b5497f4cc2"
+    },
+    {
+      "byte_size": 7052,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "cbac03740f1e53fffcb1280f4272e913693e4bdb532f891a7008b761edb8202a"
+    },
+    {
+      "byte_size": 6241,
+      "path": "source/race.start_sweep.vfx.json",
+      "sha256": "a83ab692188071a1cd3526ab0c02f164d9e79f36dcc16c0e8938234b2771097a"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.start_sweep",
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Start Line Sweep",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.start_sweep",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 1,
+      "DETAIL": 2,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 7052,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "cbac03740f1e53fffcb1280f4272e913693e4bdb532f891a7008b761edb8202a",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 6241,
+    "path": "source/race.start_sweep.vfx.json",
+    "sha256": "a83ab692188071a1cd3526ab0c02f164d9e79f36dcc16c0e8938234b2771097a"
+  }
+}
