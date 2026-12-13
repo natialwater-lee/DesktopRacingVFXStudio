@@ -263,7 +263,7 @@
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "start.sparks",
-          "importance": "HERO",
+          "importance": "DETAIL",
           "parameters": {
             "acceleration": [
               0.0,
@@ -320,7 +320,7 @@
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "start.scan",
-          "importance": "HERO",
+          "importance": "DETAIL",
           "modulations": [
             {
               "id": "start.scan.sweep",

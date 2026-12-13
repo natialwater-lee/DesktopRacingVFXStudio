@@ -277,7 +277,7 @@
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "start.sparks",
-          "importance": "HERO",
+          "importance": "DETAIL",
           "modulation_clamps": [],
           "modulations": [],
           "parameters": {
@@ -341,7 +341,7 @@
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "start.scan",
-          "importance": "HERO",
+          "importance": "DETAIL",
           "modulation_clamps": [],
           "modulations": [
             {

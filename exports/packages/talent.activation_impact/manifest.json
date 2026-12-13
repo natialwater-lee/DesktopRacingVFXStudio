@@ -39,14 +39,14 @@
       "sha256": "6dd870d654de51155dd3476b374686031da18a03d6e42d7c880949294d135f53"
     },
     {
-      "byte_size": 12518,
+      "byte_size": 12522,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "ef2bc6270f6bdd890162976a5aabbcb2657d89faaa207fbcfb73edac02a63ec0"
+      "sha256": "d5c132890254bd34b6fff27a92447076fddf1195a9bc00fbe698a1b5741cf688"
     },
     {
-      "byte_size": 11249,
+      "byte_size": 11253,
       "path": "source/talent.activation_impact.vfx.json",
-      "sha256": "a3b36784db113a31434f7f3cdc2518963978e414d5dc2650db6d90b21d5c338c"
+      "sha256": "3ed717c7ac8d262e1a393f71a17de0e2c411c28702864fb56c0be746efbbd896"
     }
   ],
   "package_format_version": 1,
@@ -62,9 +62,8 @@
   "requirements": {
     "importance_summary": {
       "CORE": 2,
-      "DETAIL": 1,
-      "EXTRA": 0,
-      "HERO": 2
+      "DETAIL": 3,
+      "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "CENTER"
@@ -74,14 +73,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 12518,
+    "byte_size": 12522,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "ef2bc6270f6bdd890162976a5aabbcb2657d89faaa207fbcfb73edac02a63ec0",
+    "sha256": "d5c132890254bd34b6fff27a92447076fddf1195a9bc00fbe698a1b5741cf688",
     "version": 2
   },
   "source": {
-    "byte_size": 11249,
+    "byte_size": 11253,
     "path": "source/talent.activation_impact.vfx.json",
-    "sha256": "a3b36784db113a31434f7f3cdc2518963978e414d5dc2650db6d90b21d5c338c"
+    "sha256": "3ed717c7ac8d262e1a393f71a17de0e2c411c28702864fb56c0be746efbbd896"
   }
 }

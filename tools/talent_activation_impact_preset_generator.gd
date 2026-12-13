@@ -8,8 +8,8 @@ extends SceneTree
 #   center flash  CORE  ember sprite x6 over the car (~35 screen px), up in 0.02 s, gone by 0.12 s
 #   impact ring   CORE  RING radius 110 -> 605 (10 -> 55 screen px), 0.4 s, alpha 0.9 -> 0
 #   hex ring      DETAIL hex sprite scale 0.8 -> 1.6, turns 20 deg, fades by 0.45 s
-#   sparks        HERO  BURST 10 embers outward
-#   scan line     HERO  sweeps from the nose to the tail in 0.3 s
+#   sparks        DETAIL BURST 10 embers outward
+#   scan line     DETAIL sweeps from the nose to the tail in 0.3 s
 const OUT := "res://presets/examples/talent.activation_impact.vfx.json"
 const VfxPresetPipelineModel := preload("res://src/app/vfx_preset_pipeline.gd")
 const DURATION := 0.5
@@ -65,7 +65,7 @@ func _start_layers() -> Array:
 		_t_mod("start.hex.fall", "VISUAL_OPACITY_MULTIPLIER", _t(0.15), _t(0.45), 1.0, 0.0),
 	]))
 	out.append({
-		"id": "start.sparks", "type": "PARTICLE", "importance": "HERO", "blend_mode": "ADDITIVE",
+		"id": "start.sparks", "type": "PARTICLE", "importance": "DETAIL", "blend_mode": "ADDITIVE",
 		"render_plane": "OVER_VEHICLE", "anchors": ["CENTER"], "enabled": true, "sort_order": 3.0,
 		"transform": {"offset": [0.0, 0.0], "rotation_degrees": 0.0, "scale": [1.0, 1.0]},
 		"parameters": {"emission_mode": "BURST", "burst_count": 10, "emitter": {"shape": "CIRCLE", "radius": 90.0},
@@ -76,7 +76,7 @@ func _start_layers() -> Array:
 			"rotation_min_degrees": 0.0, "rotation_max_degrees": 0.0,
 			"angular_velocity_min_degrees_per_second": 0.0, "angular_velocity_max_degrees_per_second": 0.0},
 	})
-	out.append(_sprite("start.scan", "HERO", "OVER_VEHICLE", "fx.talent_impact_scan_line", Vector2(0.0, -300.0), Vector2(0.62, 1.0), 0.8, 4, [
+	out.append(_sprite("start.scan", "DETAIL", "OVER_VEHICLE", "fx.talent_impact_scan_line", Vector2(0.0, -300.0), Vector2(0.62, 1.0), 0.8, 4, [
 		_t_mod("start.scan.sweep", "TRANSFORM_OFFSET_Y", _t(0.03), _t(0.33), 0.0, 600.0, "ADD"),
 		_t_mod("start.scan.rise", "VISUAL_OPACITY_MULTIPLIER", _t(0.03), _t(0.08), 0.0, 1.0),
 		_t_mod("start.scan.fall", "VISUAL_OPACITY_MULTIPLIER", _t(0.25), _t(0.33), 1.0, 0.0),
