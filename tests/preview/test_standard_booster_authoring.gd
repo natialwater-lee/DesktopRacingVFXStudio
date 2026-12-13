@@ -4,7 +4,10 @@ const VfxPresetPipelineModel := preload("res://src/app/vfx_preset_pipeline.gd")
 const VfxPreviewAssetRegistryModel := preload("res://src/preview/rendering/vfx_preview_asset_registry.gd")
 const VfxPreviewAssetResolverModel := preload("res://src/preview/rendering/vfx_preview_asset_resolver.gd")
 
-const PRESET_PATH := "res://presets/examples/driving.standard_boost.vfx.json"
+# VFX batch 1 (2026-12-13): the shipped preset is now the plasma ignition built by
+# tools/standard_boost_plasma_preset_generator.gd from this frozen v2 copy. These checks keep the v2 base intact;
+# test_standard_boost_plasma.gd checks the shipped preset.
+const PRESET_PATH := "res://tools/data/driving.standard_boost.v2_base.vfx.json"
 const JET_X := [-66.0, -22.0, 22.0, 66.0]
 const ROOT_Y := 208.0
 const PIVOT := [0.0, -178.0]
