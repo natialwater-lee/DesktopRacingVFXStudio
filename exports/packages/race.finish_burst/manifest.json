@@ -1,0 +1,82 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 81682,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.finish_checker_burst",
+      "package_path": "assets/finish_checker_burst.png",
+      "sha256": "6a58f69996e5e375ab6d8069308387e7aa69bf9957b5a6732b0313b8772dc8a0"
+    },
+    {
+      "byte_size": 468,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.finish_checker_chip",
+      "package_path": "assets/finish_checker_chip.png",
+      "sha256": "df106ab63121f585b16af66d300769f756a6bcee4e1276123c69107ebd874bb2"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 81682,
+      "path": "assets/finish_checker_burst.png",
+      "sha256": "6a58f69996e5e375ab6d8069308387e7aa69bf9957b5a6732b0313b8772dc8a0"
+    },
+    {
+      "byte_size": 468,
+      "path": "assets/finish_checker_chip.png",
+      "sha256": "df106ab63121f585b16af66d300769f756a6bcee4e1276123c69107ebd874bb2"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 10183,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "dc5131ea841fd3c34f42427de2c3bc369a888f0de90524e120befac5c19b615e"
+    },
+    {
+      "byte_size": 8909,
+      "path": "source/race.finish_burst.vfx.json",
+      "sha256": "67d3debe5d98a0fd1732fecee6ffe792c3f16d5f9474dd8b0c1e9b29fa0cff04"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.finish_burst",
+  "preset": {
+    "category": "FINISH",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Finish Checker Burst",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.finish_burst",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 4,
+      "DETAIL": 1,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 10183,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "dc5131ea841fd3c34f42427de2c3bc369a888f0de90524e120befac5c19b615e",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 8909,
+    "path": "source/race.finish_burst.vfx.json",
+    "sha256": "67d3debe5d98a0fd1732fecee6ffe792c3f16d5f9474dd8b0c1e9b29fa0cff04"
+  }
+}

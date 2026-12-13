@@ -1,0 +1,94 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 1848,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_checker_tile",
+      "package_path": "assets/gate_checker_tile.png",
+      "sha256": "2e8fa39c4a523398901707038907fe52bafd3f3e5e30d472685c11c32952b61f"
+    },
+    {
+      "byte_size": 954,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_light_film",
+      "package_path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 11306,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_pillar_emitter",
+      "package_path": "assets/gate_pillar_emitter.png",
+      "sha256": "d4e054f417d13b545b54dbae859afcb59d2aea229092a075dcfb11b1842d8169"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 1848,
+      "path": "assets/gate_checker_tile.png",
+      "sha256": "2e8fa39c4a523398901707038907fe52bafd3f3e5e30d472685c11c32952b61f"
+    },
+    {
+      "byte_size": 954,
+      "path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 11306,
+      "path": "assets/gate_pillar_emitter.png",
+      "sha256": "d4e054f417d13b545b54dbae859afcb59d2aea229092a075dcfb11b1842d8169"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 23983,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "17e72b56ff2433d7251b0e766b5f2561a7d1bc44a697e6f61e5f2ff7a8efc377"
+    },
+    {
+      "byte_size": 20988,
+      "path": "source/race.final_lap_gate.vfx.json",
+      "sha256": "cfa95d690a740059f7df84d2cc3f5d6d89e1a4d4a79be84eb9a48dec5504d317"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.final_lap_gate",
+  "preset": {
+    "category": "FINISH",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Final Lap Gate",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.final_lap_gate",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 14,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 23983,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "17e72b56ff2433d7251b0e766b5f2561a7d1bc44a697e6f61e5f2ff7a8efc377",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 20988,
+    "path": "source/race.final_lap_gate.vfx.json",
+    "sha256": "cfa95d690a740059f7df84d2cc3f5d6d89e1a4d4a79be84eb9a48dec5504d317"
+  }
+}

@@ -591,6 +591,36 @@
       "source_path": "res://assets/vfx/talent_impact_ember.png",
       "package_file_name": "talent_impact_ember.png"
     },
+    "fx.gate_pillar_emitter": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/gate_pillar_emitter.png",
+      "package_file_name": "gate_pillar_emitter.png"
+    },
+    "fx.gate_light_film": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/gate_light_film.png",
+      "package_file_name": "gate_light_film.png"
+    },
+    "fx.gate_checker_tile": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/gate_checker_tile.png",
+      "package_file_name": "gate_checker_tile.png"
+    },
+    "fx.finish_checker_burst": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/finish_checker_burst.png",
+      "package_file_name": "finish_checker_burst.png"
+    },
+    "fx.finish_checker_chip": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/finish_checker_chip.png",
+      "package_file_name": "finish_checker_chip.png"
+    },
     "fx.talent_impact_scan_line": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

@@ -1,0 +1,82 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 954,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_light_film",
+      "package_path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 11306,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.gate_pillar_emitter",
+      "package_path": "assets/gate_pillar_emitter.png",
+      "sha256": "d4e054f417d13b545b54dbae859afcb59d2aea229092a075dcfb11b1842d8169"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 954,
+      "path": "assets/gate_light_film.png",
+      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
+    },
+    {
+      "byte_size": 11306,
+      "path": "assets/gate_pillar_emitter.png",
+      "sha256": "d4e054f417d13b545b54dbae859afcb59d2aea229092a075dcfb11b1842d8169"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 11985,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "f31f04d75ec52109ca78d28984851421514beb3eec6920ebfcdac495fe205f8d"
+    },
+    {
+      "byte_size": 10610,
+      "path": "source/race.finish_gate_pulse.vfx.json",
+      "sha256": "82670cc17b5bc5c490716e7a46326ea3b6a601a27c1ce8039a89d466463eb205"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.finish_gate_pulse",
+  "preset": {
+    "category": "FINISH",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Finish Gate Pulse",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.finish_gate_pulse",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 6,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 11985,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "f31f04d75ec52109ca78d28984851421514beb3eec6920ebfcdac495fe205f8d",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 10610,
+    "path": "source/race.finish_gate_pulse.vfx.json",
+    "sha256": "82670cc17b5bc5c490716e7a46326ea3b6a601a27c1ce8039a89d466463eb205"
+  }
+}
