@@ -8,11 +8,39 @@
       "sha256": "72265fbfe9e9e5d988640799fc331e7807148c2ab88a07d30f0a2df9aded2909"
     },
     {
+      "byte_size": 25289,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.booster_jet_plasma",
+      "package_path": "assets/booster_jet_plasma.png",
+      "sha256": "4f7d7c919e0d3cc6ff991c59058aa448c53726af9cda00265f7cf0c4d4ce71c7"
+    },
+    {
       "byte_size": 19831,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.booster_nozzle_flare",
       "package_path": "assets/booster_nozzle_flare.png",
       "sha256": "aecce41c7b177010702550d6a77f04dbcf43d44de64c254c695f81f621a39667"
+    },
+    {
+      "byte_size": 7414,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.booster_plasma_core",
+      "package_path": "assets/booster_plasma_core.png",
+      "sha256": "4312bceef98b89daafd97db4e08847e9d71636607d6f7f7c9d48056924322293"
+    },
+    {
+      "byte_size": 4682,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.booster_plasma_ember",
+      "package_path": "assets/booster_plasma_ember.png",
+      "sha256": "23f57be8f2115858d8f667526f294be11eed32b9835ee14237e89ebc1bdbbdc3"
+    },
+    {
+      "byte_size": 11436,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.rotor_lift_mist_puff",
+      "package_path": "assets/rotor_lift_mist_puff.png",
+      "sha256": "6172cc404ac5567cf67e1f58ce8d8753fd1e5d7ca56858dc228edd0cd7d65fac"
     }
   ],
   "files": [
@@ -22,19 +50,39 @@
       "sha256": "72265fbfe9e9e5d988640799fc331e7807148c2ab88a07d30f0a2df9aded2909"
     },
     {
+      "byte_size": 25289,
+      "path": "assets/booster_jet_plasma.png",
+      "sha256": "4f7d7c919e0d3cc6ff991c59058aa448c53726af9cda00265f7cf0c4d4ce71c7"
+    },
+    {
       "byte_size": 19831,
       "path": "assets/booster_nozzle_flare.png",
       "sha256": "aecce41c7b177010702550d6a77f04dbcf43d44de64c254c695f81f621a39667"
     },
     {
-      "byte_size": 54997,
-      "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "4ec7cfe2f9fa931a5652d3eb52d1a4c0edd1dbc2aeb0e75c72232f43a5df0255"
+      "byte_size": 7414,
+      "path": "assets/booster_plasma_core.png",
+      "sha256": "4312bceef98b89daafd97db4e08847e9d71636607d6f7f7c9d48056924322293"
     },
     {
-      "byte_size": 51872,
+      "byte_size": 4682,
+      "path": "assets/booster_plasma_ember.png",
+      "sha256": "23f57be8f2115858d8f667526f294be11eed32b9835ee14237e89ebc1bdbbdc3"
+    },
+    {
+      "byte_size": 11436,
+      "path": "assets/rotor_lift_mist_puff.png",
+      "sha256": "6172cc404ac5567cf67e1f58ce8d8753fd1e5d7ca56858dc228edd0cd7d65fac"
+    },
+    {
+      "byte_size": 61454,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "2cce89095008217112c600ab78e8e1136a583e53b6ccf09dd11cf8a91f898eca"
+    },
+    {
+      "byte_size": 57361,
       "path": "source/driving.standard_boost.vfx.json",
-      "sha256": "2fd06ad760f4ca5b8a2cc7aef8365399a804b6722ff9852ac97eb996db9eec2e"
+      "sha256": "f4b79f9121127e1f2e4f58fa0dff38fa7c8cbdc17f64a9f046ab1ede6c838bd4"
     }
   ],
   "package_format_version": 1,
@@ -49,9 +97,10 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 12,
-      "DETAIL": 6,
-      "EXTRA": 6
+      "CORE": 14,
+      "DETAIL": 7,
+      "EXTRA": 4,
+      "HERO": 2
     },
     "required_vehicle_anchors": [
       "CENTER"
@@ -61,14 +110,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 54997,
+    "byte_size": 61454,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "4ec7cfe2f9fa931a5652d3eb52d1a4c0edd1dbc2aeb0e75c72232f43a5df0255",
+    "sha256": "2cce89095008217112c600ab78e8e1136a583e53b6ccf09dd11cf8a91f898eca",
     "version": 2
   },
   "source": {
-    "byte_size": 51872,
+    "byte_size": 57361,
     "path": "source/driving.standard_boost.vfx.json",
-    "sha256": "2fd06ad760f4ca5b8a2cc7aef8365399a804b6722ff9852ac97eb996db9eec2e"
+    "sha256": "f4b79f9121127e1f2e4f58fa0dff38fa7c8cbdc17f64a9f046ab1ede6c838bd4"
   }
 }
