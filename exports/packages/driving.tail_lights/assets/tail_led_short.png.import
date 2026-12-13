@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsbxwgyy42m8c"
-path="res://.godot/imported/tail_led_bar.png-f129c5c9cc606712ac95aaeb55a55ff8.ctex"
+uid="uid://cubkta7u52i7u"
+path="res://.godot/imported/tail_led_short.png-8ae958b0c35f5d61f878240797985bcc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/driving.tail_lights/assets/tail_led_bar.png"
-dest_files=["res://.godot/imported/tail_led_bar.png-f129c5c9cc606712ac95aaeb55a55ff8.ctex"]
+source_file="res://exports/packages/driving.tail_lights/assets/tail_led_short.png"
+dest_files=["res://.godot/imported/tail_led_short.png-8ae958b0c35f5d61f878240797985bcc.ctex"]
 
 [params]
 

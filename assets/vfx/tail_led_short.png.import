@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c23ftqpfyxksp"
-path="res://.godot/imported/tail_light_streak.png-f3c3c1a7eca43073a48aca54a6434049.ctex"
+uid="uid://cf2ha61sbvhs4"
+path="res://.godot/imported/tail_led_short.png-32b8452fa1de326cdbd746b674f5c934.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/driving.tail_lights/assets/tail_light_streak.png"
-dest_files=["res://.godot/imported/tail_light_streak.png-f3c3c1a7eca43073a48aca54a6434049.ctex"]
+source_file="res://assets/vfx/tail_led_short.png"
+dest_files=["res://.godot/imported/tail_led_short.png-32b8452fa1de326cdbd746b674f5c934.ctex"]
 
 [params]
 

@@ -359,6 +359,10 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_plasma_ember.png"
     },
+    "fx.tail_led_short": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/tail_led_short.png"
+    },
     "fx.tail_led_bar": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/tail_led_bar.png"

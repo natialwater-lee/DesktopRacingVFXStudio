@@ -15,35 +15,17 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "end.bar",
+          "id": "end.led_l",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "end.bar.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 0.45,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              -66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -60,35 +42,17 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "end.brake_bar",
+          "id": "end.led_r",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "end.brake_bar.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 0.9,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -107,42 +71,8 @@
           "enabled": true,
           "id": "end.dot_l",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "end.dot_l.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.dot_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -154,8 +84,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -168,42 +98,8 @@
           "enabled": true,
           "id": "end.dot_r",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "end.dot_r.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.dot_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -215,8 +111,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -229,58 +125,8 @@
           "enabled": true,
           "id": "end.road_glow",
           "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "end.road_glow.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.road_glow.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.45,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.road_glow.breath",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.9,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "glow.breath",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.7,
             "texture_asset_ref": "fx.tail_road_glow"
           },
           "render_plane": "UNDER_VEHICLE",
@@ -297,168 +143,6 @@
             ]
           },
           "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "end.tail_l",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "end.tail_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.tail_l.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.tail_l.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              -98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "end.tail_r",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "end.tail_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.tail_r.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "end.tail_r.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
         }
       ]
     },
@@ -470,35 +154,17 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.bar",
+          "id": "loop.led_l",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.bar.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 0.45,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              -66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -515,35 +181,17 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.brake_bar",
+          "id": "loop.led_r",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.brake_bar.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 0.9,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -562,42 +210,8 @@
           "enabled": true,
           "id": "loop.dot_l",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.dot_l.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.dot_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -609,8 +223,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -623,42 +237,8 @@
           "enabled": true,
           "id": "loop.dot_r",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.dot_r.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.dot_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -670,8 +250,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -684,58 +264,8 @@
           "enabled": true,
           "id": "loop.road_glow",
           "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "loop.road_glow.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.road_glow.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.45,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.road_glow.breath",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.9,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "glow.breath",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.7,
             "texture_asset_ref": "fx.tail_road_glow"
           },
           "render_plane": "UNDER_VEHICLE",
@@ -752,168 +282,6 @@
             ]
           },
           "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "loop.tail_l",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "loop.tail_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tail_l.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tail_l.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              -98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "loop.tail_r",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "loop.tail_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tail_r.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tail_r.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
         }
       ]
     },
@@ -926,27 +294,11 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.bar",
+          "id": "start.led_l",
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.bar.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.bar.fade",
+              "id": "start.led_l.fade",
               "mapping": {
                 "input_max": 1.0,
                 "input_min": 0.0,
@@ -963,14 +315,14 @@
             }
           ],
           "parameters": {
-            "opacity": 0.45,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              -66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -987,27 +339,11 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.brake_bar",
+          "id": "start.led_r",
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.brake_bar.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.brake_bar.fade",
+              "id": "start.led_r.fade",
               "mapping": {
                 "input_max": 1.0,
                 "input_min": 0.0,
@@ -1024,14 +360,14 @@
             }
           ],
           "parameters": {
-            "opacity": 0.9,
-            "texture_asset_ref": "fx.tail_led_bar"
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
           "transform": {
             "offset": [
-              0.0,
+              66.0,
               240.0
             ],
             "rotation_degrees": 0.0,
@@ -1052,38 +388,6 @@
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.dot_l.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.dot_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
               "id": "start.dot_l.fade",
               "mapping": {
                 "input_max": 1.0,
@@ -1101,7 +405,7 @@
             }
           ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -1113,8 +417,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -1128,38 +432,6 @@
           "id": "start.dot_r",
           "importance": "CORE",
           "modulations": [
-            {
-              "id": "start.dot_r.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.dot_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.35,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
             {
               "id": "start.dot_r.fade",
               "mapping": {
@@ -1178,7 +450,7 @@
             }
           ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.6,
             "texture_asset_ref": "fx.tail_led_dot"
           },
           "render_plane": "OVER_VEHICLE",
@@ -1190,8 +462,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.60000002384186,
-              1.60000002384186
+              1.39999997615814,
+              1.39999997615814
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -1205,54 +477,6 @@
           "id": "start.road_glow",
           "importance": "DETAIL",
           "modulations": [
-            {
-              "id": "start.road_glow.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.road_glow.brake",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.45,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "brake_active",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.road_glow.breath",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.9,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "glow.breath",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
             {
               "id": "start.road_glow.fade",
               "mapping": {
@@ -1271,7 +495,7 @@
             }
           ],
           "parameters": {
-            "opacity": 1.0,
+            "opacity": 0.7,
             "texture_asset_ref": "fx.tail_road_glow"
           },
           "render_plane": "UNDER_VEHICLE",
@@ -1288,222 +512,19 @@
             ]
           },
           "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "start.tail_l",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "start.tail_l.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tail_l.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tail_l.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tail_l.fade",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "start.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              -98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "start.tail_r",
-          "importance": "HERO",
-          "modulations": [
-            {
-              "id": "start.tail_r.night",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "intensity",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tail_r.speed",
-              "mapping": {
-                "input_max": 0.6,
-                "input_min": 0.1,
-                "output_max": 1.0,
-                "output_min": 0.2,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tail_r.len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.5,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tail_r.fade",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "start.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.tail_light_streak"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -56.0
-            ],
-            "offset": [
-              98.0,
-              373.200012207031
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.39999997615814,
-              2.20000004768372
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
         }
       ]
     }
   },
   "preset_id": "driving.tail_lights",
   "runtime_inputs": [
-    "intensity",
-    "brake_active",
-    "speed_normalized"
+    "intensity"
   ],
   "runtime_modulation_sources": [
     {
       "frequency_hz": 6.66666666666667,
       "id": "start.fade",
       "type": "LINEAR_PHASE"
-    },
-    {
-      "frequency_hz": 1.3,
-      "id": "glow.breath",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
     }
   ],
   "schema_version": 1.0

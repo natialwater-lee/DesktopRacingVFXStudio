@@ -537,6 +537,12 @@
       "source_path": "res://assets/vfx/booster_plasma_ember.png",
       "package_file_name": "booster_plasma_ember.png"
     },
+    "fx.tail_led_short": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/tail_led_short.png",
+      "package_file_name": "tail_led_short.png"
+    },
     "fx.tail_led_bar": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
