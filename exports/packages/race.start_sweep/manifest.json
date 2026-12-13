@@ -1,13 +1,6 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 954,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.gate_light_film",
-      "package_path": "assets/gate_light_film.png",
-      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
-    },
-    {
       "byte_size": 4557,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.start_line_sweep",
@@ -17,24 +10,19 @@
   ],
   "files": [
     {
-      "byte_size": 954,
-      "path": "assets/gate_light_film.png",
-      "sha256": "e01ae9ef8c6b325dfabc1101754486d4a3b1bfa3a30faca1fc7d6f82348e24ad"
-    },
-    {
       "byte_size": 4557,
       "path": "assets/start_line_sweep.png",
       "sha256": "557579a9e28c202882c1bede355063a55e7303f95f0b5c6aa7add1b5497f4cc2"
     },
     {
-      "byte_size": 7052,
+      "byte_size": 3283,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "cbac03740f1e53fffcb1280f4272e913693e4bdb532f891a7008b761edb8202a"
+      "sha256": "3e676d400d226832cc708dc698ce4416bb7a83f37150a17891c682408b2a492b"
     },
     {
-      "byte_size": 6241,
+      "byte_size": 2848,
       "path": "source/race.start_sweep.vfx.json",
-      "sha256": "a83ab692188071a1cd3526ab0c02f164d9e79f36dcc16c0e8938234b2771097a"
+      "sha256": "952789ddfe1b6d11ccc96567a1e4de17b1d4495b0f012f66166aa4b07e645030"
     }
   ],
   "package_format_version": 1,
@@ -50,21 +38,21 @@
   "requirements": {
     "importance_summary": {
       "CORE": 1,
-      "DETAIL": 2,
+      "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [],
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 7052,
+    "byte_size": 3283,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "cbac03740f1e53fffcb1280f4272e913693e4bdb532f891a7008b761edb8202a",
+    "sha256": "3e676d400d226832cc708dc698ce4416bb7a83f37150a17891c682408b2a492b",
     "version": 2
   },
   "source": {
-    "byte_size": 6241,
+    "byte_size": 2848,
     "path": "source/race.start_sweep.vfx.json",
-    "sha256": "a83ab692188071a1cd3526ab0c02f164d9e79f36dcc16c0e8938234b2771097a"
+    "sha256": "952789ddfe1b6d11ccc96567a1e4de17b1d4495b0f012f66166aa4b07e645030"
   }
 }
