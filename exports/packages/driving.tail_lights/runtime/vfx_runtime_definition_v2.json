@@ -1,0 +1,413 @@
+{
+  "coordinate_contract": {
+    "front_axis": "-Y",
+    "origin": "CENTER",
+    "vehicle_source_canvas_size_px": [
+      256,
+      512
+    ]
+  },
+  "phases": [
+    {
+      "duration_seconds": 0.15,
+      "layers": [
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.led_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.led_l.fade",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.fade",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.led_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.led_r.fade",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.fade",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.road_glow",
+          "importance": "DETAIL",
+          "modulation_clamps": [],
+          "modulations": [
+            {
+              "id": "start.road_glow.fade",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "start.fade",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_road_glow"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": -1,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              0.0,
+              356.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.29999995231628,
+              1.60000002384186
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ],
+      "name": "start"
+    },
+    {
+      "layers": [
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.led_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.led_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.road_glow",
+          "importance": "DETAIL",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_road_glow"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": -1,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              0.0,
+              356.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.29999995231628,
+              1.60000002384186
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ],
+      "name": "loop"
+    },
+    {
+      "duration_seconds": 0.15,
+      "layers": [
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.led_l",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.led_r",
+          "importance": "CORE",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_led_short"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 2,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              66.0,
+              240.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              2.20000004768372
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.road_glow",
+          "importance": "DETAIL",
+          "modulation_clamps": [],
+          "modulations": [],
+          "parameters": {
+            "opacity": 0.7,
+            "texture_asset_ref": "fx.tail_road_glow"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": -1,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              0.0,
+              356.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.29999995231628,
+              1.60000002384186
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        }
+      ],
+      "name": "end"
+    }
+  ],
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "LED Tail Lights",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "driving.tail_lights"
+  },
+  "required_vehicle_anchors": [
+    "CENTER"
+  ],
+  "runtime_definition_version": 2,
+  "runtime_inputs": [
+    {
+      "default": 1.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "name": "intensity",
+      "value_type": "number"
+    }
+  ],
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 6.66666666666667,
+      "id": "start.fade",
+      "type": "LINEAR_PHASE"
+    }
+  ]
+}

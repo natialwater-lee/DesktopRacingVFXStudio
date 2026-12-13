@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3awh4incepji"
-path="res://.godot/imported/booster_nozzle_flare.png-80840f0d75105e4d7b1f9907eb896ef5.ctex"
+uid="uid://crn2kxigcsp1e"
+path="res://.godot/imported/talent_impact_ember.png-777090e372e4d74309ef493033a2d442.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/driving.standard_boost/assets/booster_nozzle_flare.png"
-dest_files=["res://.godot/imported/booster_nozzle_flare.png-80840f0d75105e4d7b1f9907eb896ef5.ctex"]
+source_file="res://assets/vfx/talent_impact_ember.png"
+dest_files=["res://.godot/imported/talent_impact_ember.png-777090e372e4d74309ef493033a2d442.ctex"]
 
 [params]
 

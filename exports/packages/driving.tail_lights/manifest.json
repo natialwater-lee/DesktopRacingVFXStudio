@@ -1,0 +1,74 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 1847,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_led_short",
+      "package_path": "assets/tail_led_short.png",
+      "sha256": "29cac4fb282e1c82cf9c7d57d1e0f20e4dd2eea798e3ff8ba1c682adb0ba7557"
+    },
+    {
+      "byte_size": 16848,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_road_glow",
+      "package_path": "assets/tail_road_glow.png",
+      "sha256": "83841ef7a2139029b282b9da5d043ec9f7e4ecbbf448091e5d6b27d43c7a8162"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 1847,
+      "path": "assets/tail_led_short.png",
+      "sha256": "29cac4fb282e1c82cf9c7d57d1e0f20e4dd2eea798e3ff8ba1c682adb0ba7557"
+    },
+    {
+      "byte_size": 16848,
+      "path": "assets/tail_road_glow.png",
+      "sha256": "83841ef7a2139029b282b9da5d043ec9f7e4ecbbf448091e5d6b27d43c7a8162"
+    },
+    {
+      "byte_size": 10422,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "4f9b3abba457cf1a78d8d538428e2edf840cee88c82bc8a669f2372954d94e96"
+    },
+    {
+      "byte_size": 8373,
+      "path": "source/driving.tail_lights.vfx.json",
+      "sha256": "f7da3c65e1d6915f191b93c58de7912a637ac8a4e3200b4b23c0b9aba052a41b"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "driving.tail_lights",
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "LED Tail Lights",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "driving.tail_lights",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 6,
+      "DETAIL": 3,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": [
+      "intensity"
+    ]
+  },
+  "runtime_definition": {
+    "byte_size": 10422,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "4f9b3abba457cf1a78d8d538428e2edf840cee88c82bc8a669f2372954d94e96",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 8373,
+    "path": "source/driving.tail_lights.vfx.json",
+    "sha256": "f7da3c65e1d6915f191b93c58de7912a637ac8a4e3200b4b23c0b9aba052a41b"
+  }
+}

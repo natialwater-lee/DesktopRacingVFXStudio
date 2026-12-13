@@ -113,7 +113,7 @@
     },
     "importance": {
       "type": "string",
-      "enum": ["CORE", "DETAIL", "EXTRA"]
+      "enum": ["CORE", "DETAIL", "EXTRA", "HERO"]
     },
     "blend_mode": {
       "type": "string",

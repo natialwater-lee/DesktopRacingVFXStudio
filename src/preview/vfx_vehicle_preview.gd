@@ -44,6 +44,8 @@ var _render_hosts: Dictionary = {}
 var _preview_status := "PREVIEW — NO VALID PLAN"
 var _preview_phase := ""
 var _preview_lod_level := "HIGH"
+var _preview_as_npc := false # "NPC로 보기": hide HERO layers like the Game does for non-player cars
+var _preview_tint := Color.WHITE # "Tint": Game start option tint_rgb
 var _runtime_input_state: RefCounted
 var _runtime_input_values_by_name: Dictionary = {}
 var _boost_ramp_target := -1.0
@@ -169,6 +171,35 @@ func preview_lod_level() -> String:
 	return _preview_lod_level
 
 
+func set_preview_as_npc(enabled: bool) -> void:
+	_preview_as_npc = enabled
+	var toggle := get_node_or_null("PreviewControls/PerformanceRow/PreviewAsNpc") as CheckBox
+	if toggle != null and toggle.button_pressed != enabled:
+		toggle.set_pressed_no_signal(enabled)
+	_apply_preview_lod()
+
+
+func preview_as_npc() -> bool:
+	return _preview_as_npc
+
+
+# Mirrors the Game start option tint_rgb (talent.activation_impact: white art, coloured per talent): RGB multiplied into
+# every effect render host. Screen UI hosts keep their colour.
+func set_preview_tint(color: Color) -> void:
+	_preview_tint = Color(color.r, color.g, color.b, 1.0)
+	for key in _render_hosts:
+		var host := _render_hosts[key] as Node2D
+		if host != null and not str(key).ends_with(":SCREEN_UI"):
+			host.modulate = _preview_tint
+	var picker := get_node_or_null("PreviewControls/PerformanceRow/PreviewTint") as ColorPickerButton
+	if picker != null and not picker.color.is_equal_approx(_preview_tint):
+		picker.color = _preview_tint
+
+
+func preview_tint() -> Color:
+	return _preview_tint
+
+
 func _apply_preview_lod() -> void:
 	if _base_render_plan == null:
 		return
@@ -177,6 +208,8 @@ func _apply_preview_lod() -> void:
 	else:
 		var filtered: VfxResult = VfxPreviewLodFilterModel.new().filter(_base_render_plan, _preview_lod_level, _performance_policy)
 		_active_render_plan = filtered.value if filtered.success else _base_render_plan
+	if _preview_as_npc:
+		_active_render_plan = VfxPreviewLodFilterModel.new().without_importances(_active_render_plan, ["HERO"])
 	_preview_status = "PREVIEW READY"
 	_rebuild_render_runtime()
 
@@ -528,6 +561,7 @@ func _render_host_for_packet(canvas_name: String, packet: Dictionary) -> Node2D:
 		host = VfxPreviewCanvasRenderHostModel.new()
 		host.name = "RenderHost_%s" % blend_mode
 		host.set_blend_mode(blend_mode)
+		host.modulate = _preview_tint
 		parent.add_child(host)
 		_render_hosts[key] = host
 	return host
@@ -685,6 +719,21 @@ func _ensure_authoring_lod_ui() -> void:
 		lod_select.select(0)
 		lod_select.item_selected.connect(func(index: int) -> void: set_preview_lod_level(lod_select.get_item_text(index)))
 		row.add_child(lod_select)
+		var npc_toggle := CheckBox.new()
+		npc_toggle.name = "PreviewAsNpc"
+		npc_toggle.text = "NPC로 보기 (HERO 숨김)"
+		npc_toggle.button_pressed = _preview_as_npc
+		npc_toggle.toggled.connect(set_preview_as_npc)
+		row.add_child(npc_toggle)
+		var tint_picker := ColorPickerButton.new()
+		tint_picker.name = "PreviewTint"
+		tint_picker.text = "Tint (tint_rgb)"
+		tint_picker.tooltip_text = "Game start option tint_rgb: multiplies the effect colour (white art such as talent.activation_impact)"
+		tint_picker.edit_alpha = false
+		tint_picker.color = _preview_tint
+		tint_picker.custom_minimum_size = Vector2(110, 0)
+		tint_picker.color_changed.connect(set_preview_tint)
+		row.add_child(tint_picker)
 func _on_play_preview_pressed() -> void:
 	if _playback != null:
 		_playback.play(_frame_context())

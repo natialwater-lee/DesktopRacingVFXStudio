@@ -187,7 +187,7 @@ state, a shader, a material, an evaluated bend curve, or any instruction that a
 consumer must infer behavior without a validated binding.
 
 It retains all authoring Layer records, including disabled Layers and their
-`CORE`/`DETAIL`/`EXTRA` importance; Export never bakes Studio LOD filtering.
+`CORE`/`DETAIL`/`EXTRA`/`HERO` importance; Export never bakes Studio LOD filtering.
 It excludes Preview slider values, elapsed time, sampled oscillator values,
 compiled numeric slots, effective states, packets, performance data, Studio or
 game paths, and Godot Node paths.

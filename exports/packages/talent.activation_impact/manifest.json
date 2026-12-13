@@ -1,0 +1,98 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 68433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_hex_disc",
+      "package_path": "assets/talent_impact_hex_disc.png",
+      "sha256": "8f7ab87a2218b244b5a82b35efd55add8e2415d65a14545c703114f000187ed1"
+    },
+    {
+      "byte_size": 1521,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_scan_line",
+      "package_path": "assets/talent_impact_scan_line.png",
+      "sha256": "6dd870d654de51155dd3476b374686031da18a03d6e42d7c880949294d135f53"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 68433,
+      "path": "assets/talent_impact_hex_disc.png",
+      "sha256": "8f7ab87a2218b244b5a82b35efd55add8e2415d65a14545c703114f000187ed1"
+    },
+    {
+      "byte_size": 1521,
+      "path": "assets/talent_impact_scan_line.png",
+      "sha256": "6dd870d654de51155dd3476b374686031da18a03d6e42d7c880949294d135f53"
+    },
+    {
+      "byte_size": 24157,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "14a4b946ca1cb3f2290bc94eb2b4dc800e9099eb2e357421c2d5c0fac3bba5f2"
+    },
+    {
+      "byte_size": 22224,
+      "path": "source/talent.activation_impact.vfx.json",
+      "sha256": "bc65b03e2df9907248991183df942bd1c672689f381f8b42a7cc4a8933d209ec"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "talent.activation_impact",
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Talent Activation Impact",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "talent.activation_impact",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 4,
+      "DETAIL": 5,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": [
+      "intensity"
+    ]
+  },
+  "runtime_definition": {
+    "byte_size": 24157,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "14a4b946ca1cb3f2290bc94eb2b4dc800e9099eb2e357421c2d5c0fac3bba5f2",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 22224,
+    "path": "source/talent.activation_impact.vfx.json",
+    "sha256": "bc65b03e2df9907248991183df942bd1c672689f381f8b42a7cc4a8933d209ec"
+  }
+}

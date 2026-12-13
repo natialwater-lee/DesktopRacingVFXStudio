@@ -56,6 +56,10 @@ func derive(document: VfxPresetDocument) -> VfxResult:
 	for anchor in anchor_order:
 		if enabled_anchor_set.has(str(anchor)):
 			anchors.append(str(anchor))
+	# HERO (player-car only, 2026-12-13) was added after the first packages: list it only when used so existing
+	# packages export byte-identical manifests.
+	if int(importance_counts.get("HERO", 0)) == 0:
+		importance_counts.erase("HERO")
 	var runtime_inputs := _runtime_inputs(data, schema, input_rule)
 	if not runtime_inputs.success:
 		return runtime_inputs
