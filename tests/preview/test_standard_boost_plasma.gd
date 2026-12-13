@@ -3,8 +3,9 @@ extends RefCounted
 # - Valid, START_LOOP_END, and built on the v2 base: every START / LOOP jet keeps the v2 offset (Engineer nozzle rings and
 #   Energy Conversion depend on the nozzle line) and END is the v2 END plus the haze.
 # - New sources that flicker stay at or below 8 Hz (지훈 12-13).
-# - HERO (player car only) is exactly the START compression ring and the extra LOOP ember trail.
-# - The LOOP particles are only the ember road trail (VEHICLE_FOLLOW_WORLD_TRAIL).
+# - No HERO layer and no RING (지훈 12-14: every effect the same on NPC and player; the rear ring is gone).
+# - The LOOP particles are only one ember road trail (VEHICLE_FOLLOW_WORLD_TRAIL) spawned across the 4 jets (BOX >= 132 px).
+# - The ignition (variant A by default) adds only one-shot DETAIL bursts of the plasma ember, gone within 0.3 s.
 
 const VfxPresetPipelineModel := preload("res://src/app/vfx_preset_pipeline.gd")
 const SHIPPED := "res://presets/examples/driving.standard_boost.vfx.json"
@@ -37,16 +38,25 @@ static func run(tests: TestAssert) -> void:
 			slow = slow and float(source.frequency_hz) <= 8.0
 	tests.expect_true(slow, "Plasma boost: new flicker sources stay at or below 8 Hz")
 	var hero := []
+	var rings := []
+	var trails := []
+	var bursts_ok := true
 	var loop_particles_ok := true
 	for phase_name in ["start", "loop", "end"]:
 		for layer in shipped.phases[phase_name].layers:
 			if str(layer.importance) == "HERO": hero.append(str(layer.id))
+			if str(layer.type) == "RING": rings.append(str(layer.id))
+			if phase_name == "start" and str(layer.type) == "PARTICLE":
+				bursts_ok = bursts_ok and str(layer.parameters.emission_mode) == "BURST" and str(layer.importance) == "DETAIL" \
+					and str(layer.parameters.sprite_asset_ref) == "fx.booster_plasma_ember" and float(layer.parameters.lifetime_seconds) <= 0.3
 			if phase_name == "loop" and str(layer.type) == "PARTICLE":
 				loop_particles_ok = loop_particles_ok and str(layer.get("space_mode", "")) == "VEHICLE_FOLLOW_WORLD_TRAIL" \
 					and str(layer.parameters.get("sprite_asset_ref", "")) == "fx.booster_plasma_ember"
-	hero.sort()
-	tests.expect_true(hero == ["loop.plasma_trail_hero", "start.compress_ring"], "Plasma boost: HERO layers are the compression ring and the extra ember trail %s" % [hero])
-	tests.expect_true(loop_particles_ok, "Plasma boost: LOOP particles are only the ember road trail")
+				trails.append(layer)
+	tests.expect_true(hero.is_empty() and rings.is_empty(), "Plasma boost: no HERO layer and no ring %s %s" % [hero, rings])
+	tests.expect_true(loop_particles_ok and trails.size() == 1 and str(trails[0].parameters.emitter.shape) == "BOX" \
+		and float(trails[0].parameters.emitter.size[0]) >= 132.0, "Plasma boost: one ember road trail across the 4 jets")
+	tests.expect_true(bursts_ok, "Plasma boost: ignition bursts are DETAIL plasma embers gone within 0.3 s")
 
 
 static func _data(path: String) -> Dictionary:

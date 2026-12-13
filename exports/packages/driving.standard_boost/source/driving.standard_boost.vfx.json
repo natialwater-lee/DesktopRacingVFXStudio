@@ -1320,67 +1320,11 @@
             ],
             "direction_degrees": 180.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 20.0,
-            "emitter": {
-              "shape": "POINT"
-            },
-            "lifetime_seconds": 0.25,
-            "max_particles": 6.0,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 70.0,
-            "size_start": 100.0,
-            "speed_max": 0.0,
-            "speed_min": 0.0,
-            "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.booster_plasma_ember"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": -1.0,
-          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
-          "transform": {
-            "offset": [
-              0.0,
-              400.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "loop.plasma_trail_hero",
-          "importance": "HERO",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.85,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 180.0,
-            "emission_mode": "CONTINUOUS",
             "emission_rate_per_second": 40.0,
             "emitter": {
               "shape": "BOX",
               "size": [
-                130.0,
+                170.0,
                 24.0
               ]
             },
@@ -1903,29 +1847,49 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.compress_ring",
-          "importance": "HERO",
+          "id": "start.ignite_embers",
+          "importance": "DETAIL",
           "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
             "alpha_end": 0.0,
-            "alpha_start": 0.7,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 12.0,
             "color_rgba": [
               1.0,
-              0.72,
-              0.95,
+              1.0,
+              1.0,
               1.0
             ],
-            "duration_seconds": 0.2,
-            "radius_end": 240.0,
-            "radius_start": 66.0,
-            "repeat_interval_seconds": 0.0,
-            "width": 26.0
+            "direction_degrees": 180.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                150.0,
+                16.0
+              ]
+            },
+            "lifetime_seconds": 0.3,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 50.0,
+            "size_start": 130.0,
+            "speed_max": 1600.0,
+            "speed_min": 1000.0,
+            "spread_degrees": 30.0,
+            "sprite_asset_ref": "fx.booster_plasma_ember"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
+          "sort_order": 3.0,
           "transform": {
             "offset": [
               0.0,
-              292.0
+              282.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -1933,7 +1897,7 @@
               1.0
             ]
           },
-          "type": "RING"
+          "type": "PARTICLE"
         }
       ]
     }

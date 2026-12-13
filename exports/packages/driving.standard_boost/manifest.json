@@ -75,14 +75,14 @@
       "sha256": "6172cc404ac5567cf67e1f58ce8d8753fd1e5d7ca56858dc228edd0cd7d65fac"
     },
     {
-      "byte_size": 61454,
+      "byte_size": 60349,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "2cce89095008217112c600ab78e8e1136a583e53b6ccf09dd11cf8a91f898eca"
+      "sha256": "6c50e8cc0e7930ea4aa45c7f7a0003576c040e6aeb0472572587889d53074ab0"
     },
     {
-      "byte_size": 57361,
+      "byte_size": 56410,
       "path": "source/driving.standard_boost.vfx.json",
-      "sha256": "f4b79f9121127e1f2e4f58fa0dff38fa7c8cbdc17f64a9f046ab1ede6c838bd4"
+      "sha256": "263ed073a1bf87598bf997fd06761351a6a9c619a2432a9356488713e25a3521"
     }
   ],
   "package_format_version": 1,
@@ -98,9 +98,8 @@
   "requirements": {
     "importance_summary": {
       "CORE": 14,
-      "DETAIL": 7,
-      "EXTRA": 4,
-      "HERO": 2
+      "DETAIL": 8,
+      "EXTRA": 4
     },
     "required_vehicle_anchors": [
       "CENTER"
@@ -110,14 +109,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 61454,
+    "byte_size": 60349,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "2cce89095008217112c600ab78e8e1136a583e53b6ccf09dd11cf8a91f898eca",
+    "sha256": "6c50e8cc0e7930ea4aa45c7f7a0003576c040e6aeb0472572587889d53074ab0",
     "version": 2
   },
   "source": {
-    "byte_size": 57361,
+    "byte_size": 56410,
     "path": "source/driving.standard_boost.vfx.json",
-    "sha256": "f4b79f9121127e1f2e4f58fa0dff38fa7c8cbdc17f64a9f046ab1ede6c838bd4"
+    "sha256": "263ed073a1bf87598bf997fd06761351a6a9c619a2432a9356488713e25a3521"
   }
 }
