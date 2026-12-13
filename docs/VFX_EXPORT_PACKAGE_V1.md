@@ -249,6 +249,27 @@ Before consuming a Package, an importer must:
 The importer may decide how to transform this portable semantic data into game
 resources. It must not infer gameplay targeting or activation from the Package.
 
+## Game WORLD_AREA track-position effects (2026-12-14, race flow batch 2)
+
+A package whose every layer is `WORLD_AREA` on the `WORLD` render plane runs in
+the Game through `VfxService.start_world_effect` (a track position, not a car):
+the race flow finish gate, finish burst and gate pulse
+(`tools/race_flow_preset_generator.gd`). Layer units are world px in the effect
+root's frame (origin on the line, local `-Y` = racing direction); the Studio
+Preview draws `WORLD_AREA` the same way. Game support: `TEXTURED_SPRITE`,
+`PARTICLE`, `GLOW`, `RING` only.
+
+Authoring notes:
+- Do not put `anchors` on a `WORLD_AREA` layer (even an empty array fails
+  validation).
+- `LINEAR_PHASE` wraps every period (Game `fposmod`), so a long LOOP must not
+  use the START curve's time source: the gate LOOP uses fixed levels plus an
+  `OSCILLATOR`.
+- `GLOW` layers cannot take modulation (validation rejects it); a fading flare
+  uses the `fx.talent_impact_aura` sprite instead.
+- Start line sweep removed (2026-12-14 지훈: not visible on the start grid, even
+  over the cars at 2x). GO is only the cars' boost ignition (Game side).
+
 ## Determinism and atomic writes
 
 For identical saved source, Schema, policy, asset bytes, and format versions,

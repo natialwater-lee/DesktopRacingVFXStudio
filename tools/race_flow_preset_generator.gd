@@ -1,14 +1,12 @@
 extends SceneTree
 # Race flow track-position effects (VFX batch 2, dev-brief-vfx-batch2-v1, 2026-12-14 지훈). Run:
 #   godot --headless --path <studio> --script res://tools/race_flow_preset_generator.gd
-# Four WORLD_AREA packages (no vehicle anchor, WORLD plane = on the road under the cars). The Game starts them with
+# Three WORLD_AREA packages (no vehicle anchor, WORLD plane = on the road under the cars). The Game starts them with
 # VfxService.start_world_effect at the finish line (RacePath distance 0): root origin on the line, local -Y = the racing
 # direction, +X across the track to the right, root scale = the track's lane_offset_scale (x2 for the winner's burst).
 # Units are world px at track scale 1 (road ~49 px wide, a car ~24 x 49). Every visible line is >= 1.5 screen px.
 # Art is white / grey; the Game colours each start with tint_rgb (blue-white hologram, white checker, gold for the winner).
 # The same on every car (no HERO layer). No screen shake, no full-screen flash; the only pulse is the pillars' 1 Hz breath.
-#   race.start_sweep        GO: a thin translucent scan runs along the start line edge to edge in 0.6 s, over the cars
-#                           (the Game starts it with over_vehicles).
 #   race.final_lap_gate     leader's final lap: two pillars outside the road edges + the film + the checker across the
 #                           road. START 0.5 s strong (rise 0.06 s, fall to the faint level by 0.5 s), LOOP faint to the end
 #                           of the race (pillars breathe at 1 Hz). Started twice: blue-white without the checker layers,
@@ -25,13 +23,10 @@ const PILLAR_X := ROAD_HALF + 10.0 # outside the curb
 const STRIP_SCALE := ROAD_HALF / 256.0 # one 256 px strip covers half the road
 const STRIP_Y := STRIP_SCALE * 1.6 # band ~10 px deep (12-14 mockup: 6.5 px vanished on the painted checker)
 const PILLAR_SCALE := 0.18 # 104 px of glow -> ~19 px
-const SWEEP_BEHIND_LINE := 14.0 # world px behind the line: over the front row of the grid
-const SWEEP_SCALE := 0.085 # 256 x 64 -> ~22 x 5 px (head ~3.7 px)
 const BURST_SCALE := 40.0 / 455.0 # 455 px of art -> 40 px
 
 
 func _init() -> void:
-	_write("race.start_sweep", _start_sweep())
 	_write("race.final_lap_gate", _final_lap_gate())
 	_write("race.finish_burst", _finish_burst())
 	_write("race.finish_gate_pulse", _finish_gate_pulse())
@@ -56,22 +51,6 @@ func _preset(id: String, display: String, category: String, duration: float, sta
 			"end": {"duration_seconds": 0.05, "layers": []},
 		},
 	}
-
-
-# --- race.start_sweep: 0.7 s, all in START (the Game stops it at 0.7 s). Drawn over the cars (the Game's over_vehicles
-# option, 12-14 지훈): one thin translucent scan (opacity 0.55, the cars show through) runs along the start line from one road
-# edge to the other in 0.6 s. No film flash (it would cover the front row).
-func _start_sweep() -> Dictionary:
-	var d := 0.7
-	var t := func(s: float) -> float: return s / d
-	var travel := (ROAD_HALF + 4.0) * 2.0
-	# Half a car behind the line (local +Y): over the front row, off the painted checker (on it the scan vanished, 12-14).
-	var layers: Array = [_sprite("start.sweep", "CORE", "fx.start_line_sweep", Vector2(-travel * 0.5, SWEEP_BEHIND_LINE), Vector2(SWEEP_SCALE, SWEEP_SCALE), 0.55, 2, [
-		_t_mod("start.sweep.move", "TRANSFORM_OFFSET_X", t.call(0.02), t.call(0.62), 0.0, travel, "ADD"),
-		_t_mod("start.sweep.rise", "VISUAL_OPACITY_MULTIPLIER", t.call(0.02), t.call(0.08), 0.0, 1.0),
-		_t_mod("start.sweep.fall", "VISUAL_OPACITY_MULTIPLIER", t.call(0.54), t.call(0.62), 1.0, 0.0),
-	])]
-	return _preset("race.start_sweep", "Race Start Line Sweep", "UTILITY", d, d, layers, [])
 
 
 # --- race.final_lap_gate: START 0.5 s strong, LOOP faint (no start.t in LOOP: LINEAR_PHASE wraps every 0.5 s).

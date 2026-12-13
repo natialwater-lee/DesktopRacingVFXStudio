@@ -621,12 +621,6 @@
       "source_path": "res://assets/vfx/finish_checker_chip.png",
       "package_file_name": "finish_checker_chip.png"
     },
-    "fx.start_line_sweep": {
-      "export_policy": "EXPORTABLE",
-      "kind": "TEXTURE_PNG",
-      "source_path": "res://assets/vfx/start_line_sweep.png",
-      "package_file_name": "start_line_sweep.png"
-    },
     "fx.talent_impact_scan_line": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
