@@ -6,15 +6,13 @@ extends SceneTree
 # Source px (car canvas 256 x 512, +Y = rear bumper at y 256; at race size about 11 source px = 1 screen px).
 #   LED x2 (CORE, over the car): fx.tail_led_short (a third of the old bar, both rounded ends) near each rear corner,
 #     drawn 2.2x tall so the LED reads at race size.
-#   end dots x2 (CORE, over the car): point light at the outer end of each LED.
 #   red road glow (DETAIL, under the car): faint, about the car width.
-# Only START (0.15 s) has modulation (fade in); LOOP and END are plain sprites, so a running tail light costs only its
+# (End dots removed 12-14 by 지훈: no visible difference at race size.) Only START (0.15 s) has modulation (fade in); LOOP and END are plain sprites, so a running tail light costs only its
 # sprite nodes.
 const OUT := "res://presets/examples/driving.tail_lights.vfx.json"
 const VfxPresetPipelineModel := preload("res://src/app/vfx_preset_pipeline.gd")
 const LED_Y := 240.0
 const LED_X := 66.0
-const DOT_X := 98.0
 
 
 func _init() -> void:
@@ -44,9 +42,6 @@ func _layers(phase: String, fade_in: bool) -> Array:
 	for side in [["l", -1.0], ["r", 1.0]]:
 		out.append(_sprite("%s.led_%s" % [phase, side[0]], "CORE", "OVER_VEHICLE", "fx.tail_led_short",
 			Vector2(LED_X * side[1], LED_Y), Vector2(1.0, 2.2), 0.7, 2, fade_in))
-	for side in [["l", -1.0], ["r", 1.0]]:
-		out.append(_sprite("%s.dot_%s" % [phase, side[0]], "CORE", "OVER_VEHICLE", "fx.tail_led_dot",
-			Vector2(DOT_X * side[1], LED_Y), Vector2(1.4, 1.4), 0.6, 3, fade_in))
 	out.append(_sprite(phase + ".road_glow", "DETAIL", "UNDER_VEHICLE", "fx.tail_road_glow",
 		Vector2(0.0, 356.0), Vector2(1.3, 1.6), 0.7, -1, fade_in))
 	return out

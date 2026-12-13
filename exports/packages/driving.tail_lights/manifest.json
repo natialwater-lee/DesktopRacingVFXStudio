@@ -1,13 +1,6 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 2522,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.tail_led_dot",
-      "package_path": "assets/tail_led_dot.png",
-      "sha256": "1dd8c2d02af5c1ece0b74f27ce94d1aaffdbe095b7e5babdb818f3e08dbc3962"
-    },
-    {
       "byte_size": 1847,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.tail_led_short",
@@ -24,11 +17,6 @@
   ],
   "files": [
     {
-      "byte_size": 2522,
-      "path": "assets/tail_led_dot.png",
-      "sha256": "1dd8c2d02af5c1ece0b74f27ce94d1aaffdbe095b7e5babdb818f3e08dbc3962"
-    },
-    {
       "byte_size": 1847,
       "path": "assets/tail_led_short.png",
       "sha256": "29cac4fb282e1c82cf9c7d57d1e0f20e4dd2eea798e3ff8ba1c682adb0ba7557"
@@ -39,14 +27,14 @@
       "sha256": "83841ef7a2139029b282b9da5d043ec9f7e4ecbbf448091e5d6b27d43c7a8162"
     },
     {
-      "byte_size": 16721,
+      "byte_size": 10422,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "3eba8b7dc7593135f1f41d6cd35c02e858262181f09209cb338458ee84ce1255"
+      "sha256": "4f9b3abba457cf1a78d8d538428e2edf840cee88c82bc8a669f2372954d94e96"
     },
     {
-      "byte_size": 13560,
+      "byte_size": 8373,
       "path": "source/driving.tail_lights.vfx.json",
-      "sha256": "1f73890d1e843bc6a4a75745754d841b2f5f586ead712c0484f8c19bd0aa53e4"
+      "sha256": "f7da3c65e1d6915f191b93c58de7912a637ac8a4e3200b4b23c0b9aba052a41b"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +49,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 12,
+      "CORE": 6,
       "DETAIL": 3,
       "EXTRA": 0
     },
@@ -73,14 +61,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 16721,
+    "byte_size": 10422,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "3eba8b7dc7593135f1f41d6cd35c02e858262181f09209cb338458ee84ce1255",
+    "sha256": "4f9b3abba457cf1a78d8d538428e2edf840cee88c82bc8a669f2372954d94e96",
     "version": 2
   },
   "source": {
-    "byte_size": 13560,
+    "byte_size": 8373,
     "path": "source/driving.tail_lights.vfx.json",
-    "sha256": "1f73890d1e843bc6a4a75745754d841b2f5f586ead712c0484f8c19bd0aa53e4"
+    "sha256": "f7da3c65e1d6915f191b93c58de7912a637ac8a4e3200b4b23c0b9aba052a41b"
   }
 }
