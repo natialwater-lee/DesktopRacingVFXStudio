@@ -11,6 +11,8 @@ VFX 작업 전 [공용 작업 안내](../DesktopIdleRacing/docs/VFX_EXPORT_PACKA
 
 Game = `C:\GodotProjects\DesktopIdleRacing`. 9~10월은 주로 Codex가 만들었고(`docs/handoffs/`), 11월부터 Claude가 생성 스크립트로 만든다. 처음 읽을 것: `docs/TALENT_VFX_GUIDELINES.md`(특히 9절 2026-12-13 보충), `docs/VFX_SCHEMA_V1.md`, `docs/contracts/`.
 
+**원칙(2026-12-14 지훈): 모든 효과는 NPC와 플레이어가 똑같이 나온다.** 배포 package에 `HERO` 레이어를 두지 않는다(지침 9절).
+
 ### 폴더
 - `src/`: `app/vfx_preset_pipeline.gd`(decode→normalize→validate), `model/`(schema·validator), `editor/`(화면), `preview/`(차량 미리보기·renderer), `export/`(compiler·writer), `performance/`(LOD).
 - `presets/examples/<id>.vfx.json`: 원본 preset. `exports/packages/<id>/`: `manifest.json`·`runtime/vfx_runtime_definition_v2.json`·`source/`·`assets/*.png`.
@@ -42,7 +44,7 @@ Game = `C:\GodotProjects\DesktopIdleRacing`. 9~10월은 주로 Codex가 만들�
 | space_mode | 전부 | VEHICLE_LOCAL, PARTICLE만 VEHICLE_FOLLOW_WORLD_TRAIL(UNDER_VEHICLE) |
 | render_plane / blend | 전부 | UNDER/OVER_VEHICLE, ALPHA/ADDITIVE |
 | 모듈레이션 대상 | 위치·크기·회전·불투명도·bend·sag | 같음. **색 대상 없음**(색은 레이어 고정 `color_rgba`) |
-| importance | CORE/DETAIL/EXTRA(+HERO, 2026-12 추가) | 불러오기만 함. HERO는 플레이어 차에서만 만듦 |
+| importance | CORE/DETAIL/EXTRA(+HERO, 2026-12 추가) | 불러오기만 함. HERO는 플레이어 차에서만 만듦 — 배포 package에서는 쓰지 않음(아래 원칙) |
 | 입력 | `x_vfx_runtime_inputs` 전부 | 차량 공급: speed_normalized, longitudinal_load, turn_rate_normalized, boost_active, drift_active, battle_engaged(+brake_active 예정) |
 
 ### 주의
