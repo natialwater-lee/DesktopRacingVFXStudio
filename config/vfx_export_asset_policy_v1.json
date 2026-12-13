@@ -519,6 +519,66 @@
       "source_path": "res://assets/vfx/talent_wheel_to_wheel_spark.png",
       "package_file_name": "talent_wheel_to_wheel_spark.png"
     },
+    "fx.booster_plasma_core": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_plasma_core.png",
+      "package_file_name": "booster_plasma_core.png"
+    },
+    "fx.booster_jet_plasma": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_jet_plasma.png",
+      "package_file_name": "booster_jet_plasma.png"
+    },
+    "fx.booster_plasma_ember": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_plasma_ember.png",
+      "package_file_name": "booster_plasma_ember.png"
+    },
+    "fx.tail_led_bar": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/tail_led_bar.png",
+      "package_file_name": "tail_led_bar.png"
+    },
+    "fx.tail_led_dot": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/tail_led_dot.png",
+      "package_file_name": "tail_led_dot.png"
+    },
+    "fx.tail_road_glow": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/tail_road_glow.png",
+      "package_file_name": "tail_road_glow.png"
+    },
+    "fx.tail_light_streak": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/tail_light_streak.png",
+      "package_file_name": "tail_light_streak.png"
+    },
+    "fx.talent_impact_hex_ring": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_impact_hex_ring.png",
+      "package_file_name": "talent_impact_hex_ring.png"
+    },
+    "fx.talent_impact_ember": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_impact_ember.png",
+      "package_file_name": "talent_impact_ember.png"
+    },
+    "fx.talent_impact_scan_line": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_impact_scan_line.png",
+      "package_file_name": "talent_impact_scan_line.png"
+    },
     "fx.wheel_to_wheel_turbulence_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
