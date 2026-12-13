@@ -379,6 +379,14 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/tail_light_streak.png"
     },
+    "fx.talent_impact_hex_disc": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_impact_hex_disc.png"
+    },
+    "fx.talent_impact_aura": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_impact_aura.png"
+    },
     "fx.talent_impact_hex_ring": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_hex_ring.png"

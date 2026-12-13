@@ -567,6 +567,18 @@
       "source_path": "res://assets/vfx/tail_light_streak.png",
       "package_file_name": "tail_light_streak.png"
     },
+    "fx.talent_impact_hex_disc": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_impact_hex_disc.png",
+      "package_file_name": "talent_impact_hex_disc.png"
+    },
+    "fx.talent_impact_aura": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_impact_aura.png",
+      "package_file_name": "talent_impact_aura.png"
+    },
     "fx.talent_impact_hex_ring": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
