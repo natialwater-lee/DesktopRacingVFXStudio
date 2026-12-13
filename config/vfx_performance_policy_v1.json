@@ -3,7 +3,7 @@
   "calibration_state": "UNCALIBRATED",
   "scope": "VEHICLE_STRESS",
   "lod_levels": {
-    "HIGH": ["CORE", "DETAIL", "EXTRA"],
+    "HIGH": ["CORE", "DETAIL", "EXTRA", "HERO"],
     "MEDIUM": ["CORE", "DETAIL"],
     "LOW": ["CORE"]
   },

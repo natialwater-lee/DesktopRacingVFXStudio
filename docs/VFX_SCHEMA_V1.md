@@ -77,7 +77,7 @@ Each phase permits an empty Layer array, but `PRESET_HAS_LAYER` requires at leas
 
 Required Layer fields are `id`, `type`, `importance`, `blend_mode`, `render_plane`, and `parameters`. `enabled`, `sort_order`, and `transform` have Schema defaults. `space_mode` and `anchors` are optional.
 
-Layer `id` uses the same namespaced-ID pattern as Preset IDs and is unique across every Phase in the Preset. `importance` is `CORE`, `DETAIL`, or `EXTRA`. `blend_mode` is `ALPHA` or `ADDITIVE`.
+Layer `id` uses the same namespaced-ID pattern as Preset IDs and is unique across every Phase in the Preset. `importance` is `CORE`, `DETAIL`, `EXTRA`, or `HERO`. `HERO` (2026-12-13) marks a Layer for the player's car only: the Game builds no renderer for it on other cars, and the manifest `importance_summary` lists `HERO` only when a Layer uses it. Preview shows it unless "NPC로 보기" is on. `blend_mode` is `ALPHA` or `ADDITIVE`.
 
 Anchors are `CENTER`, `FRONT`, `REAR_CENTER`, `REAR_LEFT`, `REAR_RIGHT`, `LEFT_SIDE`, `RIGHT_SIDE`, `TIRE_FL`, `TIRE_FR`, `TIRE_RL`, `TIRE_RR`, `EQUIPMENT_CENTER`, `WING_LEFT`, or `WING_RIGHT`.
 

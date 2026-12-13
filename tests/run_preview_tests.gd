@@ -26,6 +26,7 @@ const SuperBoosterV2AuthoringTests := preload("res://tests/preview/test_super_bo
 const RotorLiftDownwashAuthoringTests := preload("res://tests/preview/test_rotor_lift_downwash_authoring.gd")
 const SpecialEquipmentPreviewTests := preload("res://tests/preview/test_special_equipment_preview.gd")
 const RuntimeModulationProgramTests := preload("res://tests/preview/test_runtime_modulation_program.gd")
+const HeroImportanceTests := preload("res://tests/preview/test_hero_importance.gd")
 const SoloRunAuthoringTests := preload("res://tests/preview/test_solo_run_authoring.gd")
 
 
@@ -62,6 +63,7 @@ func _run() -> void:
 	SpecialEquipmentPreviewTests.run(tests)
 	preload("res://tests/preview/test_equipment_deploy_preroll.gd").run(tests)
 	RuntimeModulationProgramTests.run(tests)
+	HeroImportanceTests.run(tests)
 	preload("res://tests/preview/test_photosynthesis_authoring.gd").run(tests)
 	preload("res://tests/preview/test_rain_surfer_authoring.gd").run(tests)
 	preload("res://tests/preview/test_wind_racer_authoring.gd").run(tests)
