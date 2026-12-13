@@ -1,0 +1,101 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 2194,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_led_bar",
+      "package_path": "assets/tail_led_bar.png",
+      "sha256": "cf0c2bf531e5cf04d845506bfae1cd77dfcca748dd3979714156247076260cb8"
+    },
+    {
+      "byte_size": 2522,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_led_dot",
+      "package_path": "assets/tail_led_dot.png",
+      "sha256": "1dd8c2d02af5c1ece0b74f27ce94d1aaffdbe095b7e5babdb818f3e08dbc3962"
+    },
+    {
+      "byte_size": 1987,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_light_streak",
+      "package_path": "assets/tail_light_streak.png",
+      "sha256": "e4170a02f4455ea392b06bdb16f88eb34e349422498279d0af9dc9e14fa9900a"
+    },
+    {
+      "byte_size": 16848,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.tail_road_glow",
+      "package_path": "assets/tail_road_glow.png",
+      "sha256": "83841ef7a2139029b282b9da5d043ec9f7e4ecbbf448091e5d6b27d43c7a8162"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 2194,
+      "path": "assets/tail_led_bar.png",
+      "sha256": "cf0c2bf531e5cf04d845506bfae1cd77dfcca748dd3979714156247076260cb8"
+    },
+    {
+      "byte_size": 2522,
+      "path": "assets/tail_led_dot.png",
+      "sha256": "1dd8c2d02af5c1ece0b74f27ce94d1aaffdbe095b7e5babdb818f3e08dbc3962"
+    },
+    {
+      "byte_size": 1987,
+      "path": "assets/tail_light_streak.png",
+      "sha256": "e4170a02f4455ea392b06bdb16f88eb34e349422498279d0af9dc9e14fa9900a"
+    },
+    {
+      "byte_size": 16848,
+      "path": "assets/tail_road_glow.png",
+      "sha256": "83841ef7a2139029b282b9da5d043ec9f7e4ecbbf448091e5d6b27d43c7a8162"
+    },
+    {
+      "byte_size": 46439,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "de995dd515a90d077e01d705a08a468b854ea9bedf158ccf7354ee511f15305a"
+    },
+    {
+      "byte_size": 42888,
+      "path": "source/driving.tail_lights.vfx.json",
+      "sha256": "a638935f0ec9f28932c2e69276c4deb7f4bd6dcbc524b41b386105287d7e77c4"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "driving.tail_lights",
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "LED Tail Lights",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "driving.tail_lights",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 12,
+      "DETAIL": 3,
+      "EXTRA": 0,
+      "HERO": 6
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": [
+      "intensity",
+      "brake_active",
+      "speed_normalized"
+    ]
+  },
+  "runtime_definition": {
+    "byte_size": 46439,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "de995dd515a90d077e01d705a08a468b854ea9bedf158ccf7354ee511f15305a",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 42888,
+    "path": "source/driving.tail_lights.vfx.json",
+    "sha256": "a638935f0ec9f28932c2e69276c4deb7f4bd6dcbc524b41b386105287d7e77c4"
+  }
+}

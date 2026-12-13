@@ -181,6 +181,21 @@ step = 0.01
 layout_mode = 2
 tooltip_text = "Ramp battle_engaged like the Game (rise 0.1 s, fall 0.4 s)"
 
+[node name="BrakeActiveLabel" type="Label" parent="PreviewControls/RuntimeInputsRow"]
+layout_mode = 2
+text = "Brake"
+
+[node name="BrakeActiveSlider" type="HSlider" parent="PreviewControls/RuntimeInputsRow"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="BrakeActiveToggle" type="CheckButton" parent="PreviewControls/RuntimeInputsRow"]
+layout_mode = 2
+tooltip_text = "Ramp brake_active like the Game (rise 0.05 s, fall 0.25 s)"
+
 [node name="EffectRadiusLabel" type="Label" parent="PreviewControls/RuntimeInputsRow"]
 layout_mode = 2
 text = "Radius"
