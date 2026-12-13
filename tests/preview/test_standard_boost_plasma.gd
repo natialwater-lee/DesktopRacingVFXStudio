@@ -5,7 +5,7 @@ extends RefCounted
 # - New sources that flicker stay at or below 8 Hz (지훈 12-13).
 # - No HERO layer and no RING (지훈 12-14: every effect the same on NPC and player; the rear ring is gone).
 # - The LOOP particles are only one ember road trail (VEHICLE_FOLLOW_WORLD_TRAIL) spawned across the 4 jets (BOX >= 132 px).
-# - The ignition (variant A by default) adds only one-shot DETAIL bursts of the plasma ember, gone within 0.3 s.
+# - The ignition (shipped variant B, shock diamonds) adds only one-shot DETAIL bursts of the plasma ember, gone within 0.3 s.
 
 const VfxPresetPipelineModel := preload("res://src/app/vfx_preset_pipeline.gd")
 const SHIPPED := "res://presets/examples/driving.standard_boost.vfx.json"

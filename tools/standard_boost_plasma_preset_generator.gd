@@ -1,7 +1,7 @@
 extends SceneTree
 # Standard boost "plasma ignition" (VFX batch 1, 2026-12-13, 지훈 approved step 1; reworked 2026-12-14). Run:
 #   godot --headless --path <studio> --script res://tools/standard_boost_plasma_preset_generator.gd [-- A|B]
-# Every layer is the same on NPC and player cars (no HERO). Ignition variant (지훈 picks after captures, default A):
+# Every layer is the same on NPC and player cars (no HERO). Ignition variant (지훈 12-14 chose B; A kept for comparison):
 #   A ember burst: at ignition 12 plasma embers spray back from the jet roots in a narrow fan, gone within 0.3 s.
 #   B shock diamonds: 3 bright nodes per jet (12) pushed back along each jet and fading during 0.25 s.
 # Reads the frozen v2 preset (tools/data/driving.standard_boost.v2_base.vfx.json, = Game package before this change) and
@@ -22,9 +22,9 @@ const NOZZLE_Y := 262.0
 const JET_ROOT_Y := 208.0 # base jet: offset y 314.8 with pivot -178 at scale_y 0.6
 const OUTER_JETS := ["jet_1", "jet_4"]
 const JET_X := [-66.0, -22.0, 22.0, 66.0]
-const TRAIL_RATE := 40.0 # embers per second per car (지훈: between 20/6 and 60/18; set by the load measurement)
-const TRAIL_MAX := 12.0
-var variant := "A"
+const TRAIL_RATE := 30.0 # embers per second per car (지훈 12-14: 30/s max 9)
+const TRAIL_MAX := 9.0
+var variant := "B"
 
 
 func _init() -> void:
