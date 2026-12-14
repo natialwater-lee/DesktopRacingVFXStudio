@@ -1,0 +1,84 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 871,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.wheel_to_wheel_spark",
+      "package_path": "assets/talent_wheel_to_wheel_spark.png",
+      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
+    },
+    {
+      "byte_size": 49800,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.wheel_to_wheel_spark_fan_l",
+      "package_path": "assets/talent_wheel_to_wheel_spark_fan_l.png",
+      "sha256": "af976b141c88340585e3c4d68d385aa97678bd114269a9b95e1241351ed3b1ae"
+    },
+    {
+      "byte_size": 49906,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.wheel_to_wheel_spark_fan_r",
+      "package_path": "assets/talent_wheel_to_wheel_spark_fan_r.png",
+      "sha256": "574c6eb32898ec04b9dd95c32413482f8722a045d8ed8ed14b93ca61f1167349"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 871,
+      "path": "assets/talent_wheel_to_wheel_spark.png",
+      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
+    },
+    {
+      "byte_size": 49800,
+      "path": "assets/talent_wheel_to_wheel_spark_fan_l.png",
+      "sha256": "af976b141c88340585e3c4d68d385aa97678bd114269a9b95e1241351ed3b1ae"
+    },
+    {
+      "byte_size": 49906,
+      "path": "assets/talent_wheel_to_wheel_spark_fan_r.png",
+      "sha256": "574c6eb32898ec04b9dd95c32413482f8722a045d8ed8ed14b93ca61f1167349"
+    },
+    {
+      "byte_size": 8332,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "ab7bf751f32c5500faee1c940290bb584038f30644dc5865591718f0cde40bcb"
+    },
+    {
+      "byte_size": 7531,
+      "path": "source/race.big_slip_sparks.vfx.json",
+      "sha256": "56868f35bc36dfd59523f86d9a036be21d8dabc937b4f2f6c4adcf4257600de0"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.big_slip_sparks",
+  "preset": {
+    "category": "SLIP",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Race Big Slip Sparks",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.big_slip_sparks",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 4,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 8332,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "ab7bf751f32c5500faee1c940290bb584038f30644dc5865591718f0cde40bcb",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 7531,
+    "path": "source/race.big_slip_sparks.vfx.json",
+    "sha256": "56868f35bc36dfd59523f86d9a036be21d8dabc937b4f2f6c4adcf4257600de0"
+  }
+}
