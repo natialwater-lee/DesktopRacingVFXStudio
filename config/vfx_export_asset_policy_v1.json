@@ -603,6 +603,30 @@
       "source_path": "res://assets/vfx/talent_impact_hex_ring.png",
       "package_file_name": "talent_impact_hex_ring.png"
     },
+    "fx.talent_spark_star": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_star.png",
+      "package_file_name": "talent_spark_star.png"
+    },
+    "fx.talent_spark_blade": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_blade.png",
+      "package_file_name": "talent_spark_blade.png"
+    },
+    "fx.talent_spark_comet": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_comet.png",
+      "package_file_name": "talent_spark_comet.png"
+    },
+    "fx.talent_spark_outline": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_outline.png",
+      "package_file_name": "talent_spark_outline.png"
+    },
     "fx.talent_impact_ember": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
