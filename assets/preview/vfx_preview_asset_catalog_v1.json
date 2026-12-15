@@ -455,14 +455,6 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_road_glow_blue.png"
     },
-    "fx.booster_jet_long": {
-      "source": "TEXTURE",
-      "texture_path": "res://assets/vfx/booster_jet_long.png"
-    },
-    "fx.booster_heat_mark": {
-      "source": "TEXTURE",
-      "texture_path": "res://assets/vfx/booster_heat_mark.png"
-    },
     "fx.booster_flame_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_flame_a.png"

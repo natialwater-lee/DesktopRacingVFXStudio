@@ -1,46 +1,32 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 30379,
+      "byte_size": 44705,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.booster_blast_ring_a",
       "package_path": "assets/booster_blast_ring_a.png",
-      "sha256": "88602d95f4483b7f69b2ac945e5c5a068044a1d68962b10eaead6f0f13a30fe3"
+      "sha256": "6dad9a9ee0cda15515ce2349756a08a5743e54fa21a1f088b2d1f25662c125f7"
     },
     {
-      "byte_size": 31147,
+      "byte_size": 46645,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.booster_blast_ring_b",
       "package_path": "assets/booster_blast_ring_b.png",
-      "sha256": "fe324638fc2256763e76b65bf6feff70be7b6deb1f6d514ad749c733c225b60e"
+      "sha256": "fef77ad09d76920b64b6dc1f4dfb2169d716277ae4e5834a432cdd0613d11124"
     },
     {
-      "byte_size": 21131,
+      "byte_size": 22813,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.booster_flame_a",
       "package_path": "assets/booster_flame_a.png",
-      "sha256": "fb248c38fa960eb6e5ffa543741da2f1ddd987445da7918250ddbd77511d1eaf"
+      "sha256": "fa39bb51664da9f448d24e780be5356b4978cedd9d5aa09ca1b1b6e664b3e0f9"
     },
     {
-      "byte_size": 21464,
+      "byte_size": 24485,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.booster_flame_b",
       "package_path": "assets/booster_flame_b.png",
-      "sha256": "c57e61bb5a7acb5408e21afa62030f42197dea26c2643236f80db340bdbd2f65"
-    },
-    {
-      "byte_size": 489,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.booster_heat_mark",
-      "package_path": "assets/booster_heat_mark.png",
-      "sha256": "550a75af7ebeb3f6298fefcc0778fff664365aaabb10f611af78c9fdb34ea857"
-    },
-    {
-      "byte_size": 5509,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.booster_jet_long",
-      "package_path": "assets/booster_jet_long.png",
-      "sha256": "ba4b1015eea2e9a6959232caa7fa0c25a3e5dde1f0f6e5e9ef9e92d51ad9e2e5"
+      "sha256": "1701813f0ac829cbb3c707ce6c9ff460306e17563b62d175b9cb68500f8785a1"
     },
     {
       "byte_size": 21494,
@@ -55,6 +41,13 @@
       "logical_id": "fx.energy_mist_b",
       "package_path": "assets/talent_energy_mist_b.png",
       "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 17821,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_b",
+      "package_path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
     },
     {
       "byte_size": 15433,
@@ -87,34 +80,24 @@
   ],
   "files": [
     {
-      "byte_size": 30379,
+      "byte_size": 44705,
       "path": "assets/booster_blast_ring_a.png",
-      "sha256": "88602d95f4483b7f69b2ac945e5c5a068044a1d68962b10eaead6f0f13a30fe3"
+      "sha256": "6dad9a9ee0cda15515ce2349756a08a5743e54fa21a1f088b2d1f25662c125f7"
     },
     {
-      "byte_size": 31147,
+      "byte_size": 46645,
       "path": "assets/booster_blast_ring_b.png",
-      "sha256": "fe324638fc2256763e76b65bf6feff70be7b6deb1f6d514ad749c733c225b60e"
+      "sha256": "fef77ad09d76920b64b6dc1f4dfb2169d716277ae4e5834a432cdd0613d11124"
     },
     {
-      "byte_size": 21131,
+      "byte_size": 22813,
       "path": "assets/booster_flame_a.png",
-      "sha256": "fb248c38fa960eb6e5ffa543741da2f1ddd987445da7918250ddbd77511d1eaf"
+      "sha256": "fa39bb51664da9f448d24e780be5356b4978cedd9d5aa09ca1b1b6e664b3e0f9"
     },
     {
-      "byte_size": 21464,
+      "byte_size": 24485,
       "path": "assets/booster_flame_b.png",
-      "sha256": "c57e61bb5a7acb5408e21afa62030f42197dea26c2643236f80db340bdbd2f65"
-    },
-    {
-      "byte_size": 489,
-      "path": "assets/booster_heat_mark.png",
-      "sha256": "550a75af7ebeb3f6298fefcc0778fff664365aaabb10f611af78c9fdb34ea857"
-    },
-    {
-      "byte_size": 5509,
-      "path": "assets/booster_jet_long.png",
-      "sha256": "ba4b1015eea2e9a6959232caa7fa0c25a3e5dde1f0f6e5e9ef9e92d51ad9e2e5"
+      "sha256": "1701813f0ac829cbb3c707ce6c9ff460306e17563b62d175b9cb68500f8785a1"
     },
     {
       "byte_size": 64861,
@@ -132,6 +115,11 @@
       "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
     },
     {
+      "byte_size": 17821,
+      "path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
       "byte_size": 14207,
       "path": "assets/talent_impact_aura.png",
       "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
@@ -147,14 +135,14 @@
       "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 84707,
+      "byte_size": 68022,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "b1533ea3f4d5acf3d7c346f124838bca92178a57d19eb800f5351b02b5fb1ece"
+      "sha256": "ec8234e62ac28cf24d067c5af040bcd5dd95c70c3212e0cdd3d1877e498c2de5"
     },
     {
-      "byte_size": 78610,
+      "byte_size": 62344,
       "path": "source/equipment.super_booster.mk4.vfx.json",
-      "sha256": "2c22db3e39907ebbfebece8c467f813a0b780d27153abcdf8e49e17b1b2c8e30"
+      "sha256": "7eb0c390206688c3a51e9a01734d5082f21ba612b430d01f688d48e47a59b7a4"
     }
   ],
   "package_format_version": 1,
@@ -169,26 +157,24 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 39,
+      "CORE": 34,
       "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "REAR_CENTER"
     ],
-    "runtime_inputs": [
-      "turn_rate_normalized"
-    ]
+    "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 84707,
+    "byte_size": 68022,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "b1533ea3f4d5acf3d7c346f124838bca92178a57d19eb800f5351b02b5fb1ece",
+    "sha256": "ec8234e62ac28cf24d067c5af040bcd5dd95c70c3212e0cdd3d1877e498c2de5",
     "version": 2
   },
   "source": {
-    "byte_size": 78610,
+    "byte_size": 62344,
     "path": "source/equipment.super_booster.mk4.vfx.json",
-    "sha256": "2c22db3e39907ebbfebece8c467f813a0b780d27153abcdf8e49e17b1b2c8e30"
+    "sha256": "7eb0c390206688c3a51e9a01734d5082f21ba612b430d01f688d48e47a59b7a4"
   }
 }
