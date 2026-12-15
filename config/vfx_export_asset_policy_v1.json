@@ -693,24 +693,6 @@
       "source_path": "res://assets/vfx/talent_air_wave_b.png",
       "package_file_name": "talent_air_wave_b.png"
     },
-    "fx.wake_arm_l": {
-      "export_policy": "EXPORTABLE",
-      "kind": "TEXTURE_PNG",
-      "source_path": "res://assets/vfx/talent_wake_arm_l.png",
-      "package_file_name": "talent_wake_arm_l.png"
-    },
-    "fx.wake_arm_r": {
-      "export_policy": "EXPORTABLE",
-      "kind": "TEXTURE_PNG",
-      "source_path": "res://assets/vfx/talent_wake_arm_r.png",
-      "package_file_name": "talent_wake_arm_r.png"
-    },
-    "fx.light_beam": {
-      "export_policy": "EXPORTABLE",
-      "kind": "TEXTURE_PNG",
-      "source_path": "res://assets/vfx/talent_light_beam.png",
-      "package_file_name": "talent_light_beam.png"
-    },
     "fx.shockwave_ground_rings": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

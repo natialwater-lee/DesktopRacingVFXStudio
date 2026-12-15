@@ -7,7 +7,7 @@ extends SceneTree
 #   3 particles    embers, sparks and mist that stay on the road (VEHICLE_FOLLOW_WORLD_TRAIL), random size / speed / turn
 #   4 variety      several pictures and layers with different rates, so no pattern repeats
 # Each talent moves in its own way: Solo Run / Furious Overtake flow, Wheel to Wheel pushes air sideways, Sandwich Escape
-# opens a bow wave, Shockwave spreads rings once around the car, the car it hit flickers with blue electricity.
+# pushes its neighbours away and leaves afterimages, Shockwave spreads rings once around the car, the car it hit flickers with blue electricity.
 # CURVE_FLOW packages hold LOOP ribbons only, so each talent is two packages started and ended together by the Game:
 #   talent.solo_run.static_ribbon (ribbons) + talent.solo_run_aura        (everything else, START and END)
 #   talent.furious_overtake (everything else, START and END)       + talent.furious_overtake_flow (ribbons, red)
@@ -236,36 +236,19 @@ func _air(side: float, alpha: float, size: float, size_end: float, slow: float, 
 		"rotation_min_degrees": turn - 14.0, "rotation_max_degrees": turn + 14.0}
 
 
-# --- Sandwich Escape: cuts through a narrow gap like a ship's bow. Draft A (default): yellow bow waves open from the nose, left
-# on the road, and light brushes over the body. Draft B (--sandwich-b): no waves, the Game leaves car-shaped afterimages.
+# --- Sandwich Escape: slips out of a narrow gap. The neighbours are pushed away with yellow light, yellow light stays under the
+# car; the Game leaves car-shaped yellow afterimages on the road (a package cannot: the picture is the car's own).
 
 const YELLOW := [1.0, 0.8, 0.12, 1.0]
 const PALE_YELLOW := [1.0, 0.94, 0.45, 1.0]
 
 func _sandwich() -> Dictionary:
-	var draft_b := OS.get_cmdline_user_args().has("--sandwich-b")
 	var start := [
 		_glow("start.body", Vector2.ZERO, Vector2(740, 960), 0, 1.0, "fx.road_glow_yellow", [_tm("start.body.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)]),
 		_once("start.flash", AURA, Vector2.ZERO, 1, 1.0, 0.55, {"size_start": 260.0, "size_end": 620.0, "alpha_start": 0.9, "color_rgba": YELLOW})]
 	var loop := [_glow("loop.body", Vector2.ZERO, Vector2(740, 960), 0, 1.0, "fx.road_glow_yellow", _breathe("loop.body", 0.6))]
 	var end := [_once("end.flash", AURA, Vector2.ZERO, 1, 1.0, 0.7, {"size_start": 420.0, "size_end": 520.0, "alpha_start": 0.7, "color_rgba": YELLOW})]
-	if not draft_b:
-		for phase in [["start", start], ["loop", loop]]:
-			for side in [["l", -1.0], ["r", 1.0]]: # both arms with one rate: they always open as a V
-				var key: String = phase[0] + ".%s_" + side[0]
-				phase[1].append(_world(key % "wave", "fx.wake_arm_" + side[0], Vector2(135.0 * side[1], -60.0), 4, 4.6, 0.8, _wake(side[1], 180.0, 350.0, 420.0)))
-				var bow := _particle(key % "bow", "fx.wake_arm_" + side[0], Vector2(100.0 * side[1], -165.0), 5, _wake(side[1], 130.0, 230.0, 330.0))
-				bow["parameters"].merge({"emission_mode": "CONTINUOUS", "emission_rate_per_second": 4.6, "max_particles": 3.0, "lifetime_seconds": 0.36}, true)
-				phase[1].append(bow)
-				# the yellow stripes of the cut-in: light brushing over the body from nose to tail
-				var sweep := _particle(key % "sweep", "fx.light_beam", Vector2(42.0 * side[1], -190.0), 6, {"emission_mode": "CONTINUOUS", "emission_rate_per_second": 2.9 if side[1] < 0.0 else 2.5,
-					"max_particles": 2.0, "lifetime_seconds": 0.4, "size_start": 150.0, "size_end": 170.0, "color_rgba": PALE_YELLOW, "alpha_start": 1.0, "alpha_end": 0.3,
-					"direction_degrees": 180.0, "speed_min": 880.0, "speed_max": 880.0})
-				sweep["render_plane"] = "OVER_VEHICLE"
-				phase[1].append(sweep)
-			phase[1].append(_world(phase[0] + ".spray", "fx.talent_impact_ember", Vector2(0.0, -170.0), 5, 13.0, 0.7, _spray()))
 	for side in [["l", -1.0], ["r", 1.0]]:
-		if not draft_b: end.append(_once("end.wave_" + side[0], "fx.wake_arm_" + side[0], Vector2(135.0 * side[1], -60.0), 4, 1.0, 0.9, _wake(side[1], 200.0, 430.0, 520.0)))
 		# the neighbours are pushed away: two fast yellow walls and sparks thrown straight sideways
 		var wall := _air(side[1], 1.0, 210.0, 560.0, 500.0, 1250.0)
 		wall.merge({"color_rgba": YELLOW, "spread_degrees": 8.0, "emitter": {"shape": "BOX", "size": [20.0, 70.0]}}, true)
@@ -274,18 +257,6 @@ func _sandwich() -> Dictionary:
 		thrown.merge({"direction_degrees": fposmod(90.0 * side[1], 360.0), "spread_degrees": 50.0, "emitter": {"shape": "BOX", "size": [40.0, 380.0]}, "speed_min": 300.0, "speed_max": 1500.0}, true)
 		start.append(_once("start.sparks_" + side[0], "fx.talent_impact_ember", Vector2(90.0 * side[1], 0.0), 5, 10.0, 0.7, thrown))
 	return _phases(START_SEC, start, loop, 0.9, end)
-
-
-## One arm of the V: opens outwards and grows.
-func _wake(side: float, size: float, size_end: float, speed: float) -> Dictionary:
-	return {"size_start": size, "size_end": size_end, "color_rgba": YELLOW, "direction_degrees": fposmod(108.0 * side, 360.0), "speed_min": speed, "speed_max": speed}
-
-
-## Drops of light thrown off the bow to both sides.
-func _spray() -> Dictionary:
-	var p := _shot_spark()
-	p.merge({"emitter": {"shape": "BOX", "size": [120.0, 80.0]}, "spread_degrees": 360.0, "speed_min": 150.0, "speed_max": 750.0}, true)
-	return p
 
 
 func _shot_spark() -> Dictionary:
