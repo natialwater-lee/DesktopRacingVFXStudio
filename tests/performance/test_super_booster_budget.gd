@@ -10,7 +10,7 @@ const VfxPreviewRenderPlanBuilderModel := preload("res://src/preview/rendering/v
 const EXPECTED := {
 	"equipment.super_booster": {"HIGH": [9, 7, 5, 57], "MEDIUM": [5, 5, 0, 47], "LOW": [1, 1, 0, 19]},
 	"equipment.super_booster.dual": {"HIGH": [14, 11, 6, 94], "MEDIUM": [8, 8, 0, 78], "LOW": [2, 2, 0, 38]},
-	"equipment.super_booster.mk4": {"HIGH": [17, 14, 6, 117], "MEDIUM": [11, 11, 0, 101], "LOW": [4, 4, 0, 52]}
+	"equipment.super_booster.mk4": {"HIGH": [16, 2, 94, 15], "MEDIUM": [16, 2, 94, 15], "LOW": [16, 2, 94, 15]} # batch 4-B: particles left on the road, every layer CORE
 }
 
 
@@ -37,7 +37,7 @@ static func _test_lod_budget(tests: TestAssert, preset_id: String) -> void:
 		matches = matches and workload != null and workload.expanded_instance_count() == values[0] \
 			and workload.persistent_textured_sprite_instance_count() == values[1] and workload.continuous_particle_capacity() == values[2] \
 			and filtered.value.runtime_modulation_program().binding_count() == values[3]
-	tests.expect_true(matches, "%s keeps its documented renderer, sprite, particle-capacity and binding inventory at HIGH/MEDIUM/LOW (EXTRA sparks and pulses drop at MEDIUM, only the CORE jets stay at LOW)" % preset_id)
+	tests.expect_true(matches, "%s keeps its documented renderer, sprite, particle-capacity and binding inventory at HIGH/MEDIUM/LOW (Single and Dual: EXTRA sparks and pulses drop at MEDIUM, only the CORE jets stay at LOW)" % preset_id)
 
 
 static func _test_twenty_vehicle_projection_stays_safe(tests: TestAssert, preset_id: String) -> void:

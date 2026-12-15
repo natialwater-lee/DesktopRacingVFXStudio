@@ -15,8 +15,7 @@ const REAR_CENTER_Y := 220.0
 # Nozzle roots follow the Game flame sockets (see tools/super_booster_preset_generator.gd): REAR_CENTER + root_y.
 const PRESETS := {
 	"equipment.super_booster": {"root_y": 83.1, "xs": [0.0], "jet": "fx.super_booster_jet_single", "gold": false},
-	"equipment.super_booster.dual": {"root_y": 74.67, "xs": [-74.66, 72.88], "jet": "fx.super_booster_jet_twin", "gold": false},
-	"equipment.super_booster.mk4": {"root_y": 86.67, "xs": [-72.0, 70.22], "jet": "fx.super_booster_jet_twin", "gold": true}
+	"equipment.super_booster.dual": {"root_y": 74.67, "xs": [-74.66, 72.88], "jet": "fx.super_booster_jet_twin", "gold": false}
 }
 const TEXTURE_SIZES := {
 	"fx.super_booster_jet_single": Vector2i(256, 640),
@@ -36,7 +35,7 @@ static func run(tests: TestAssert) -> void:
 		_test_structure_and_routing(tests, preset_id)
 		_test_bend_roots_and_turn_contract(tests, preset_id)
 		_test_charge_burst_timeline(tests, preset_id)
-	_test_dual_and_mk4_differ_from_single(tests)
+	_test_dual_differs_from_single(tests)
 	_test_equipment_deploy_preview(tests)
 
 
@@ -194,13 +193,11 @@ static func _test_charge_burst_timeline(tests: TestAssert, preset_id: String) ->
 	tests.expect_true(charge_ok and handoff_ok and burst_ok, "%s charges, squeezes and flashes in START, hands the flash to the nozzle glow, then the jet overshoots at LOOP start and settles (the one-shot ramps hold their end values)" % preset_id)
 
 
-static func _test_dual_and_mk4_differ_from_single(tests: TestAssert) -> void:
+static func _test_dual_differs_from_single(tests: TestAssert) -> void:
 	var single := _load("equipment.super_booster")
 	var dual := _load("equipment.super_booster.dual")
-	var mk4 := _load("equipment.super_booster.mk4")
 	var single_loop := _by_id(_layers(single, "loop"))
 	var dual_loop := _by_id(_layers(dual, "loop"))
-	var mk4_loop := _by_id(_layers(mk4, "loop"))
 	var single_jet: Dictionary = single_loop["loop.jet"]
 	var dual_jet: Dictionary = dual_loop["l.loop.jet"]
 	var single_width := float(single_jet["transform"]["scale"][0]) * 91.0
@@ -213,11 +210,7 @@ static func _test_dual_and_mk4_differ_from_single(tests: TestAssert) -> void:
 		and dual_start.has("start.bridge_a") and dual_start.has("start.bridge_b") and dual_loop.has("loop.bridge") \
 		and not single_loop.has("loop.bridge") \
 		and dual_loop.has("l.loop.pulse") and dual_loop.has("r.loop.pulse")
-	var gold_ok: bool = mk4_loop.has("l.loop.gold_core") and mk4_loop.has("r.loop.gold_core") and mk4_loop.has("loop.big_pulse") \
-		and not dual_loop.has("l.loop.gold_core") and not dual_loop.has("loop.big_pulse") \
-		and _by_id(_layers(mk4, "start")).has("start.center_ring") and _by_id(_layers(mk4, "end")).has("l.end.gold_core") \
-		and float(mk4_loop["l.loop.jet"]["transform"]["scale"][1]) > float(dual_jet["transform"]["scale"][1])
-	tests.expect_true(dual_ok and gold_ok, "Dual uses the twin-helix jets (each narrower than the Single lance, together wider) with a lightning bridge, and Mk.IV adds the gold core, centre charge ring and big thrust pulse at a larger size")
+	tests.expect_true(dual_ok, "Dual uses the twin-helix jets (each narrower than the Single lance, together wider) with a lightning bridge")
 
 
 static func _test_equipment_deploy_preview(tests: TestAssert) -> void:

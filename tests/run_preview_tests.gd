@@ -71,6 +71,7 @@ func _run() -> void:
 	preload("res://tests/preview/test_wind_racer_authoring.gd").run(tests)
 	preload("res://tests/preview/test_furious_overtake_authoring.gd").run(tests)
 	preload("res://tests/preview/test_sandwich_escape_authoring.gd").run(tests)
+	preload("res://tests/preview/test_equipment_v2_authoring.gd").run(tests)
 	preload("res://tests/preview/test_snow_boarder_authoring.gd").run(tests)
 	preload("res://tests/preview/test_energy_conversion_authoring.gd").run(tests)
 	preload("res://tests/preview/test_engineer_authoring.gd").run(tests)

@@ -1,7 +1,7 @@
 extends SceneTree
-# Generator for the Super Booster v2 presets (single / dual / mk4). The presets are authored here; run:
+# Generator for the Super Booster v2 presets (single / dual; mk4 is made by equipment_v2_preset_generator.gd). The presets are authored here; run:
 #   godot --headless --path <studio> --script <this file>
-# Output: presets/examples/equipment.super_booster{,.dual,.mk4}.vfx.json
+# Output: presets/examples/equipment.super_booster{,.dual}.vfx.json
 
 const OUT_DIR := "res://presets/examples/"
 # Nozzle root relative to REAR_CENTER (source-local y 220). Set per kind in _build from the Game flame
@@ -21,7 +21,6 @@ func ph(t: float) -> float:
 func _initialize() -> void:
 	_write("equipment.super_booster", _build("single"))
 	_write("equipment.super_booster.dual", _build("dual"))
-	_write("equipment.super_booster.mk4", _build("mk4"))
 	quit()
 
 

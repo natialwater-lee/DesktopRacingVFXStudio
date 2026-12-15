@@ -28,7 +28,15 @@ const FLOW_CORE := [1.0, 0.5, 0.36]
 const FLOW_HALO := [1.0, 0.1, 0.06]
 
 
+var category := "RACE_TALENT"
+
+
 func _init() -> void:
+	quit(0 if _generate() else 1)
+
+
+## tools/equipment_v2_preset_generator.gd builds the equipment with the same parts.
+func _generate() -> bool:
 	var ok := _write_ribbon("talent.solo_run.static_ribbon", "Solo Run Static Ribbon", _solo_lanes())
 	ok = _write("talent.solo_run_aura", "Solo Run Aura", _solo_aura(), [], _breath()) and ok
 	ok = _write_ribbon("talent.furious_overtake_flow", "Furious Overtake Flow", _furious_lanes()) and ok
@@ -39,7 +47,7 @@ func _init() -> void:
 	ok = _write("talent.sandwich_escape", "Sandwich Escape", _sandwich(), [], _breath()) and ok
 	ok = _write("talent.shockwave", "Shockwave", _shockwave(), [], []) and ok
 	ok = _write("talent.shockwave_impact", "Shockwave Impact", _impact(), [], [_osc("slow", 1.7), _osc("flutter", 4.3, 40.0), _osc("shiver", 2.9, 200.0)]) and ok
-	quit(0 if ok else 1)
+	return ok
 
 
 # --- Solo Run
@@ -423,7 +431,7 @@ func _write_ribbon(id: String, display_name: String, lanes: Array) -> bool:
 
 
 func _write(id: String, display_name: String, phases: Dictionary, inputs: Array, sources: Array) -> bool:
-	return _save({"schema_version": 1, "preset_id": id, "display_name": display_name, "category": "RACE_TALENT",
+	return _save({"schema_version": 1, "preset_id": id, "display_name": display_name, "category": category,
 		"default_space_mode": "VEHICLE_LOCAL", "lifecycle": {"mode": "START_LOOP_END"}, "runtime_inputs": inputs,
 		"runtime_modulation_sources": [_phase("t", 1.0 / PERIOD)] + sources, "phases": phases})
 
