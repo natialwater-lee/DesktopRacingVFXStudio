@@ -83,6 +83,18 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/headlight_beam_soft.png"
     },
+    "fx.race_road_smoke_puff": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/race_road_smoke_puff.png"
+    },
+    "fx.race_road_smoke_trail": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/race_road_smoke_trail.png"
+    },
+    "fx.race_rain_spray_mist": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/race_rain_spray_mist.png"
+    },
     "fx.speed_wind_streak": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/speed_wind_streak.png"

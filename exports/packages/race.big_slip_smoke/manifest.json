@@ -1,0 +1,118 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 32962,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.race_rain_spray_mist",
+      "package_path": "assets/race_rain_spray_mist.png",
+      "sha256": "69cdfdf79b0b0e7eade228e0f07d42f5ea346940db386a93d85e9c3eaeade5c5"
+    },
+    {
+      "byte_size": 72582,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.race_road_smoke_puff",
+      "package_path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
+    },
+    {
+      "byte_size": 21382,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.race_road_smoke_trail",
+      "package_path": "assets/race_road_smoke_trail.png",
+      "sha256": "e72e5e71ff22d1f0e92ee150ffed94586313759b46cdc9af40b3e1e74a2a72b3"
+    },
+    {
+      "byte_size": 31454,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.snow_boarder_powder_fan",
+      "package_path": "assets/talent_snow_boarder_powder_fan.png",
+      "sha256": "272d93c6819a4e5d6fa6ba314ad581c67cb330f97325b26c4fd4fefdb2b55241"
+    },
+    {
+      "byte_size": 777,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.weather_rain_droplet",
+      "package_path": "assets/weather_rain_droplet.png",
+      "sha256": "8885cceb3ba555031bb9c9134af42f65cfabd05b0a9fc8586daaf040761d4fe0"
+    },
+    {
+      "byte_size": 1530,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.weather_snow_chunk",
+      "package_path": "assets/weather_snow_chunk.png",
+      "sha256": "3600f98305a6dc9a358f17dd877277eb7da3f7802919261d7007b5423500f04c"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 32962,
+      "path": "assets/race_rain_spray_mist.png",
+      "sha256": "69cdfdf79b0b0e7eade228e0f07d42f5ea346940db386a93d85e9c3eaeade5c5"
+    },
+    {
+      "byte_size": 72582,
+      "path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
+    },
+    {
+      "byte_size": 21382,
+      "path": "assets/race_road_smoke_trail.png",
+      "sha256": "e72e5e71ff22d1f0e92ee150ffed94586313759b46cdc9af40b3e1e74a2a72b3"
+    },
+    {
+      "byte_size": 31454,
+      "path": "assets/talent_snow_boarder_powder_fan.png",
+      "sha256": "272d93c6819a4e5d6fa6ba314ad581c67cb330f97325b26c4fd4fefdb2b55241"
+    },
+    {
+      "byte_size": 777,
+      "path": "assets/weather_rain_droplet.png",
+      "sha256": "8885cceb3ba555031bb9c9134af42f65cfabd05b0a9fc8586daaf040761d4fe0"
+    },
+    {
+      "byte_size": 1530,
+      "path": "assets/weather_snow_chunk.png",
+      "sha256": "3600f98305a6dc9a358f17dd877277eb7da3f7802919261d7007b5423500f04c"
+    },
+    {
+      "byte_size": 70992,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "da4e8ecedb61e96c51f6a28c9f3ebfb34ddd0b3352b4fd54d6b89d80e74c8c30"
+    },
+    {
+      "byte_size": 68775,
+      "path": "source/race.big_slip_smoke.vfx.json",
+      "sha256": "a7ee885e10c650dab85c85cb8a857d83598d22cc4ad47ba5f4f7d7bb57a761ab"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "race.big_slip_smoke",
+  "preset": {
+    "category": "SLIP",
+    "default_space_mode": "WORLD_AREA",
+    "display_name": "Race Big Slip Smoke",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "race.big_slip_smoke",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 18,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 70992,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "da4e8ecedb61e96c51f6a28c9f3ebfb34ddd0b3352b4fd54d6b89d80e74c8c30",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 68775,
+    "path": "source/race.big_slip_smoke.vfx.json",
+    "sha256": "a7ee885e10c650dab85c85cb8a857d83598d22cc4ad47ba5f4f7d7bb57a761ab"
+  }
+}
