@@ -1,0 +1,110 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 3512,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.flow_glint",
+      "package_path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
+    },
+    {
+      "byte_size": 39350,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.solo_run_road_lines",
+      "package_path": "assets/talent_solo_run_road_lines.png",
+      "sha256": "9844b343a2d84b502c796d2136101a5640547a11c13b41f27088abd599fcf61c"
+    },
+    {
+      "byte_size": 93549,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.solo_run_strands_l",
+      "package_path": "assets/talent_solo_run_strands_l.png",
+      "sha256": "203495641260e80df2cc498c732447de942682600d1f83e4551f15bd7d4a6b2c"
+    },
+    {
+      "byte_size": 93660,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.solo_run_strands_r",
+      "package_path": "assets/talent_solo_run_strands_r.png",
+      "sha256": "5597313b2fbc2ed3af31d364b14397a72765dcf82fb11239f00eb9513678e788"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 3512,
+      "path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 39350,
+      "path": "assets/talent_solo_run_road_lines.png",
+      "sha256": "9844b343a2d84b502c796d2136101a5640547a11c13b41f27088abd599fcf61c"
+    },
+    {
+      "byte_size": 93549,
+      "path": "assets/talent_solo_run_strands_l.png",
+      "sha256": "203495641260e80df2cc498c732447de942682600d1f83e4551f15bd7d4a6b2c"
+    },
+    {
+      "byte_size": 93660,
+      "path": "assets/talent_solo_run_strands_r.png",
+      "sha256": "5597313b2fbc2ed3af31d364b14397a72765dcf82fb11239f00eb9513678e788"
+    },
+    {
+      "byte_size": 30997,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "7857155de8c1fbdcbdb528f98fbad35c4ab4962c849b0eeef8dad83173668672"
+    },
+    {
+      "byte_size": 28751,
+      "path": "source/talent.solo_run.vfx.json",
+      "sha256": "016fc34628f937de60babf411b2da50dde138d1ca34e6652167ffbebfee0ca72"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "talent.solo_run",
+  "preset": {
+    "category": "RACE_TALENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Solo Run",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "talent.solo_run",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 14,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": [
+      "turn_rate_normalized"
+    ]
+  },
+  "runtime_definition": {
+    "byte_size": 30997,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "7857155de8c1fbdcbdb528f98fbad35c4ab4962c849b0eeef8dad83173668672",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 28751,
+    "path": "source/talent.solo_run.vfx.json",
+    "sha256": "016fc34628f937de60babf411b2da50dde138d1ca34e6652167ffbebfee0ca72"
+  }
+}

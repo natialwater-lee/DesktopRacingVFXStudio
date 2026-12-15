@@ -7,8 +7,241 @@
   },
   "phases": {
     "end": {
-      "duration_seconds": 0.3,
-      "layers": []
+      "duration_seconds": 0.45,
+      "layers": [
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.beam_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 1.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 0.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.4,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 380.0,
+            "size_multiplier_max": 1.0,
+            "size_multiplier_min": 1.0,
+            "size_start": 380.0,
+            "speed_max": 650.0,
+            "speed_min": 650.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.sandwich_escape_side_beam_l"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "offset": [
+              -118.0,
+              -130.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.glint_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 2.0,
+            "color_rgba": [
+              1.0,
+              0.85,
+              0.25,
+              1.0
+            ],
+            "direction_degrees": 0.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                50.0,
+                260.0
+              ]
+            },
+            "lifetime_seconds": 0.4,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 90.0,
+            "size_multiplier_max": 1.0,
+            "size_multiplier_min": 1.0,
+            "size_start": 150.0,
+            "speed_max": 1400.0,
+            "speed_min": 1100.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.flow_glint"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4,
+          "transform": {
+            "offset": [
+              -158.0,
+              -60.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.beam_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 1.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 0.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.4,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 380.0,
+            "size_multiplier_max": 1.0,
+            "size_multiplier_min": 1.0,
+            "size_start": 380.0,
+            "speed_max": 650.0,
+            "speed_min": 650.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.sandwich_escape_side_beam_r"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "offset": [
+              118.0,
+              -130.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.glint_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 2.0,
+            "color_rgba": [
+              1.0,
+              0.85,
+              0.25,
+              1.0
+            ],
+            "direction_degrees": 0.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                50.0,
+                260.0
+              ]
+            },
+            "lifetime_seconds": 0.4,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 90.0,
+            "size_multiplier_max": 1.0,
+            "size_multiplier_min": 1.0,
+            "size_start": 150.0,
+            "speed_max": 1400.0,
+            "speed_min": 1100.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.flow_glint"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4,
+          "transform": {
+            "offset": [
+              158.0,
+              -60.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        }
+      ]
     },
     "loop": {
       "layers": [
@@ -18,7 +251,72 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.chevrons",
+          "id": "loop.beam_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.beam_l.pulse",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.8,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.pulse",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.beam_l.reach",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.05,
+                "output_min": 0.95,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.pulse",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.75,
+            "texture_asset_ref": "fx.sandwich_escape_side_beam_l"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "modulation_pivot_local": [
+              58.0,
+              250.0
+            ],
+            "offset": [
+              -118.0,
+              -130.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.796875,
+              1.484375
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.glint_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -26,40 +324,40 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.55,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "color_rgba": [
               1.0,
-              1.0,
-              1.0,
+              0.97,
+              0.8,
               1.0
             ],
             "direction_degrees": 0.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 3.5,
+            "emission_rate_per_second": 1.8,
             "emitter": {
               "shape": "POINT"
             },
-            "lifetime_seconds": 0.75,
-            "max_particles": 3.0,
+            "lifetime_seconds": 0.5,
+            "max_particles": 2.0,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 108.0,
+            "size_end": 120.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 144.0,
-            "speed_max": 600.0,
-            "speed_min": 600.0,
+            "size_start": 150.0,
+            "speed_max": 1000.0,
+            "speed_min": 1000.0,
             "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_chevron"
+            "sprite_asset_ref": "fx.flow_glint"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
+          "sort_order": 4,
           "transform": {
             "offset": [
-              0.0,
-              -185.625
+              -158.0,
+              60.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -75,56 +373,64 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.path_left",
+          "id": "loop.beam_r",
           "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.45,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 0.0,
-            "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 2.5,
-            "emitter": {
-              "shape": "POINT"
+          "modulations": [
+            {
+              "id": "loop.beam_r.pulse",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.8,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.pulse",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             },
-            "lifetime_seconds": 1.0,
-            "max_particles": 3.0,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 264.0,
-            "size_multiplier_max": 1.0,
-            "size_multiplier_min": 1.0,
-            "size_start": 240.0,
-            "speed_max": 120.0,
-            "speed_min": 120.0,
-            "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_path"
+            {
+              "id": "loop.beam_r.reach",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.05,
+                "output_min": 0.95,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.pulse",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.75,
+            "texture_asset_ref": "fx.sandwich_escape_side_beam_r"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
+          "sort_order": 2,
           "transform": {
+            "modulation_pivot_local": [
+              -58.0,
+              250.0
+            ],
             "offset": [
-              -55.0,
-              -348.333333333333
+              118.0,
+              -130.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.0,
-              1.0
+              1.796875,
+              1.484375
             ]
           },
-          "type": "PARTICLE"
+          "type": "TEXTURED_SPRITE"
         },
         {
           "anchors": [
@@ -132,7 +438,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.path_right",
+          "id": "loop.glint_r",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -140,40 +446,40 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.45,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "color_rgba": [
               1.0,
-              1.0,
-              1.0,
+              0.97,
+              0.8,
               1.0
             ],
             "direction_degrees": 0.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 2.5,
+            "emission_rate_per_second": 1.8,
             "emitter": {
               "shape": "POINT"
             },
-            "lifetime_seconds": 1.0,
-            "max_particles": 3.0,
+            "lifetime_seconds": 0.5,
+            "max_particles": 2.0,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 264.0,
+            "size_end": 120.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 240.0,
-            "speed_max": 120.0,
-            "speed_min": 120.0,
+            "size_start": 150.0,
+            "speed_max": 1000.0,
+            "speed_min": 1000.0,
             "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_path"
+            "sprite_asset_ref": "fx.flow_glint"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
+          "sort_order": 4,
           "transform": {
             "offset": [
-              55.0,
-              -348.333333333333
+              158.0,
+              60.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -186,7 +492,7 @@
       ]
     },
     "start": {
-      "duration_seconds": 0.4,
+      "duration_seconds": 1.0,
       "layers": [
         {
           "anchors": [
@@ -194,7 +500,201 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.thrust",
+          "id": "start.beam_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.beam_l.in",
+              "mapping": {
+                "input_max": 0.256,
+                "input_min": 0.096,
+                "output_max": 1.0,
+                "output_min": 0.12,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.beam_l.settle",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.52,
+                "output_max": 0.75,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.beam_l.open",
+              "mapping": {
+                "input_max": 0.32,
+                "input_min": 0.08,
+                "output_max": 1.0,
+                "output_min": 0.3,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.beam_l.run",
+              "mapping": {
+                "input_max": 0.36,
+                "input_min": 0.08,
+                "output_max": 1.0,
+                "output_min": 0.2,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.sandwich_escape_side_beam_l"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "modulation_pivot_local": [
+              58.0,
+              250.0
+            ],
+            "offset": [
+              -118.0,
+              -130.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.796875,
+              1.484375
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.beam_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.beam_r.in",
+              "mapping": {
+                "input_max": 0.256,
+                "input_min": 0.096,
+                "output_max": 1.0,
+                "output_min": 0.12,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.beam_r.settle",
+              "mapping": {
+                "input_max": 0.8,
+                "input_min": 0.52,
+                "output_max": 0.75,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.beam_r.open",
+              "mapping": {
+                "input_max": 0.32,
+                "input_min": 0.08,
+                "output_max": 1.0,
+                "output_min": 0.3,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.beam_r.run",
+              "mapping": {
+                "input_max": 0.36,
+                "input_min": 0.08,
+                "output_max": 1.0,
+                "output_min": 0.2,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            }
+          ],
+          "parameters": {
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.sandwich_escape_side_beam_r"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "modulation_pivot_local": [
+              -58.0,
+              250.0
+            ],
+            "offset": [
+              118.0,
+              -130.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.796875,
+              1.484375
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.under_glow",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -202,39 +702,39 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 1.0,
+            "alpha_start": 0.9,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
             "color_rgba": [
               1.0,
-              1.0,
-              1.0,
+              0.85,
+              0.25,
               1.0
             ],
-            "direction_degrees": 180.0,
+            "direction_degrees": 0.0,
             "emission_mode": "BURST",
             "emitter": {
               "shape": "POINT"
             },
-            "lifetime_seconds": 0.5,
+            "lifetime_seconds": 0.7,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 260.0,
+            "size_end": 300.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 220.0,
+            "size_start": 110.0,
             "speed_max": 0.0,
             "speed_min": 0.0,
             "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_thrust"
+            "sprite_asset_ref": "fx.talent_impact_aura"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
+          "sort_order": 1,
           "transform": {
             "offset": [
               0.0,
-              418.333333333333
+              60.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -250,7 +750,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.chevron",
+          "id": "start.path",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -273,81 +773,24 @@
             "emitter": {
               "shape": "POINT"
             },
-            "lifetime_seconds": 0.6,
+            "lifetime_seconds": 0.7,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 110.0,
+            "size_end": 330.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 150.0,
-            "speed_max": 700.0,
-            "speed_min": 700.0,
+            "size_start": 250.0,
+            "speed_max": 420.0,
+            "speed_min": 420.0,
             "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_chevron"
+            "sprite_asset_ref": "fx.sandwich_escape_path"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
+          "sort_order": 1,
           "transform": {
             "offset": [
               0.0,
-              -172.03125
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "start.chevron_follow",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.7,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 0.0,
-            "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 5.0,
-            "emitter": {
-              "shape": "POINT"
-            },
-            "lifetime_seconds": 0.75,
-            "max_particles": 2.0,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 95.0,
-            "size_multiplier_max": 1.0,
-            "size_multiplier_min": 1.0,
-            "size_start": 130.0,
-            "speed_max": 600.0,
-            "speed_min": 600.0,
-            "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.sandwich_escape_chevron"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "transform": {
-            "offset": [
-              0.0,
-              -181.09375
+              -300.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -362,5 +805,19 @@
   },
   "preset_id": "talent.sandwich_escape",
   "runtime_inputs": [],
-  "schema_version": 1.0
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 0.8,
+      "id": "source.t",
+      "type": "LINEAR_PHASE"
+    },
+    {
+      "frequency_hz": 1.2,
+      "id": "source.pulse",
+      "phase_degrees": 0.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    }
+  ],
+  "schema_version": 1
 }

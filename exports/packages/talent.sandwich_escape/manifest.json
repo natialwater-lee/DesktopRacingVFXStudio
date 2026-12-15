@@ -1,11 +1,11 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 14007,
+      "byte_size": 3512,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.sandwich_escape_chevron",
-      "package_path": "assets/talent_sandwich_escape_chevron.png",
-      "sha256": "7aee0a45d33507756c5d733d4fb7af30b813d75c57874656d86cec40b4a3c28d"
+      "logical_id": "fx.flow_glint",
+      "package_path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
     },
     {
       "byte_size": 11179,
@@ -15,18 +15,37 @@
       "sha256": "1c9067f85d18ce2fbef16de2ddc7ab0c4062742d7c29d8793437ad12638ea0a1"
     },
     {
-      "byte_size": 20878,
+      "byte_size": 47186,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.sandwich_escape_thrust",
-      "package_path": "assets/talent_sandwich_escape_thrust.png",
-      "sha256": "d4bd35a224b8665777537fdef6e90d079519d77dd28b7c707751970798e2f9fb"
+      "logical_id": "fx.sandwich_escape_side_beam_l",
+      "package_path": "assets/talent_sandwich_escape_side_beam_l.png",
+      "sha256": "1f3f1c43eb840957f6ade806c0db4a56e3376d53222f9fc3ce17dc4e96aae5ac"
+    },
+    {
+      "byte_size": 46700,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.sandwich_escape_side_beam_r",
+      "package_path": "assets/talent_sandwich_escape_side_beam_r.png",
+      "sha256": "c719baa9a02f65d10824134197623d4f5bc0fb85d4705a5247d6b6fb43b6ae67"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     }
   ],
   "files": [
     {
-      "byte_size": 14007,
-      "path": "assets/talent_sandwich_escape_chevron.png",
-      "sha256": "7aee0a45d33507756c5d733d4fb7af30b813d75c57874656d86cec40b4a3c28d"
+      "byte_size": 3512,
+      "path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     },
     {
       "byte_size": 11179,
@@ -34,19 +53,24 @@
       "sha256": "1c9067f85d18ce2fbef16de2ddc7ab0c4062742d7c29d8793437ad12638ea0a1"
     },
     {
-      "byte_size": 20878,
-      "path": "assets/talent_sandwich_escape_thrust.png",
-      "sha256": "d4bd35a224b8665777537fdef6e90d079519d77dd28b7c707751970798e2f9fb"
+      "byte_size": 47186,
+      "path": "assets/talent_sandwich_escape_side_beam_l.png",
+      "sha256": "1f3f1c43eb840957f6ade806c0db4a56e3376d53222f9fc3ce17dc4e96aae5ac"
     },
     {
-      "byte_size": 10565,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "6131f1e400609484e6224ab940ccc1fde6a9297235d06220c67a52c3d67c5a76"
+      "byte_size": 46700,
+      "path": "assets/talent_sandwich_escape_side_beam_r.png",
+      "sha256": "c719baa9a02f65d10824134197623d4f5bc0fb85d4705a5247d6b6fb43b6ae67"
     },
     {
-      "byte_size": 10068,
+      "byte_size": 24904,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "2ae238adcd77811c94ae18432309ec425a751859ad397781560908eaa6332189"
+    },
+    {
+      "byte_size": 22785,
       "path": "source/talent.sandwich_escape.vfx.json",
-      "sha256": "22b840a60cd5ab55583eb751dd9937aae896c9468dc67fc9c42fa7f5636d1b75"
+      "sha256": "31d210a38324000a8a638d7d0173e1c8733e9943d6610ec8ba673ce6fb1d4b49"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +85,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
+      "CORE": 12,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -71,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 10565,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "6131f1e400609484e6224ab940ccc1fde6a9297235d06220c67a52c3d67c5a76",
-    "version": 1
+    "byte_size": 24904,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "2ae238adcd77811c94ae18432309ec425a751859ad397781560908eaa6332189",
+    "version": 2
   },
   "source": {
-    "byte_size": 10068,
+    "byte_size": 22785,
     "path": "source/talent.sandwich_escape.vfx.json",
-    "sha256": "22b840a60cd5ab55583eb751dd9937aae896c9468dc67fc9c42fa7f5636d1b75"
+    "sha256": "31d210a38324000a8a638d7d0173e1c8733e9943d6610ec8ba673ce6fb1d4b49"
   }
 }

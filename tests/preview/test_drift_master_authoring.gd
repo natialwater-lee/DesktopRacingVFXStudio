@@ -23,8 +23,8 @@ static func run(t: TestAssert) -> void:
 	var loop := _by_id(phases.get("loop", {}).get("layers", []))
 	t.expect_true(
 		d.get("preset_id") == "talent.drift_master" and d.get("lifecycle", {}).get("mode") == "START_LOOP_END" \
-		and d.get("runtime_inputs", []) == ["turn_rate_normalized", "drift_active"] and loop.size() == 6,
-		"Drift Master declares turn_rate + drift_active and keeps LOOP to six sprites"
+		and d.get("runtime_inputs", []) == ["turn_rate_normalized", "drift_active"] and loop.size() == 8 and loop.has("loop.wheel_l") and loop.has("loop.wheel_r"),
+		"Drift Master declares turn_rate + drift_active and keeps LOOP to eight sprites with both wheel rings"
 	)
 	var ok := true
 	for s in ["l", "r"]:
@@ -45,8 +45,8 @@ static func run(t: TestAssert) -> void:
 	var manifest: Dictionary = plan.value.manifest_data() if plan.success else {}
 	var ids: Array = manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
 	ids.sort()
-	t.expect_true(plan.success and ids == ["fx.drift_master_drift_smoke", "fx.drift_master_neon_tail", "fx.drift_master_tail_haze"],
-		"Drift Master compiles to a package with its three textures")
+	t.expect_true(plan.success and ids == ["fx.drift_master_drift_smoke", "fx.drift_master_neon_tail", "fx.drift_master_tail_haze", "fx.drift_master_wheel_ring"],
+		"Drift Master compiles to a package with its four textures")
 
 
 static func _check_assets(t: TestAssert) -> void:

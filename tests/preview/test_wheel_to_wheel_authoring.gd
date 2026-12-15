@@ -24,40 +24,33 @@ static func run(t: TestAssert) -> void:
 	if main.is_empty() or surge.is_empty() or left.is_empty() or right.is_empty():
 		return
 	var loop: Array = main.phases.loop.layers
-	# Sustain v2 (section 11): four flowing wisp streams (bent by their own sine beat, flowing back) and two lemon ember
-	# streams; no sprite and no runtime input (the battle_engaged road haze was removed 11-28). Particles take only bend.
-	var sprites := loop.filter(func(l: Dictionary) -> bool: return l.type == "TEXTURED_SPRITE")
+	# Batch 4-A (2026-12-15): a white pressure arc on each side (mirrored) and one backward wisp stream per side; END
+	# streams the arcs and wisps back. No runtime input.
+	var arcs := loop.filter(func(l: Dictionary) -> bool: return l.type == "TEXTURED_SPRITE" and str(l.parameters.texture_asset_ref).begins_with("fx.wheel_to_wheel_pressure_arc_"))
 	var wisps := loop.filter(func(l: Dictionary) -> bool: return l.type == "PARTICLE" and str(l.parameters.sprite_asset_ref).begins_with("fx.wheel_to_wheel_turbulence_"))
-	var embers := loop.filter(func(l: Dictionary) -> bool: return l.type == "PARTICLE" and l.parameters.sprite_asset_ref == "fx.wheel_to_wheel_spark")
-	var beats := {}
-	var wisps_ok: bool = wisps.size() == 4 and wisps.all(func(l: Dictionary) -> bool:
-		var p: Dictionary = l.parameters
-		return p.emission_mode == "CONTINUOUS" and is_equal_approx(float(p.direction_degrees), 180.0) and l.has("visual_bend") \
-			and l.modulations.size() == 1 and l.modulations[0].target == "VISUAL_BEND_OFFSET_X" and l.modulations[0].source.type == "PRESET_SOURCE")
-	for l in wisps:
-		beats[l.modulations[0].source.source_id] = true
-	var left_n: int = wisps.filter(func(l: Dictionary) -> bool: return float(l.transform.offset[0]) < 0.0).size()
-	t.expect_true(main.lifecycle.mode == "START_LOOP_END" and main.runtime_inputs.is_empty() and sprites.is_empty() and wisps_ok \
-		and beats.size() == 4 and left_n == 2 and embers.size() == 2 and loop.size() == 6 and main.phases.end.layers.is_empty(),
-		"Wheel to Wheel LOOP: 4 backward wisp streams (2 a side, each its own sway beat) + 2 ember streams, no haze, empty END")
+	var mirrored := func(layers: Array) -> bool: return layers.size() == 2 and is_equal_approx(float(layers[0].transform.offset[0]), -float(layers[1].transform.offset[0]))
+	var wisps_ok: bool = wisps.all(func(l: Dictionary) -> bool: return l.parameters.emission_mode == "CONTINUOUS" and is_equal_approx(float(l.parameters.direction_degrees), 180.0) and l.has("visual_bend"))
+	t.expect_true(main.lifecycle.mode == "START_LOOP_END" and main.runtime_inputs.is_empty() and mirrored.call(arcs) and mirrored.call(wisps) \
+		and wisps_ok and loop.size() == 4 and main.phases.end.layers.size() == 3,
+		"Wheel to Wheel LOOP: one pressure arc and one backward wisp stream per side; END streams them back")
 	var moments_ok := true
 	for m in [surge, left, right]:
 		moments_ok = moments_ok and m.lifecycle.mode == "START_LOOP_END" and m.runtime_inputs.is_empty() and not m.phases.start.layers.is_empty() \
 			and m.phases.loop.layers.is_empty() and m.phases.end.layers.is_empty() and float(m.phases.end.duration_seconds) > 0.0
 	t.expect_true(moments_ok, "Surge and grind are input-free moment packages: START only, empty LOOP/END (the Game stops them after START)")
-	# Grind mirrors: sparks at the front corner on the opponent's side (left = -x), kick wave out on the other side.
+	# Grind mirrors: sparks and the brightened arc on the opponent's side (left = -x).
 	var l_fan := _layer(left, "one_shot.spark_fan")
 	var r_fan := _layer(right, "one_shot.spark_fan")
-	var l_kick := _layer(left, "one_shot.kick_body")
-	var r_kick := _layer(right, "one_shot.kick_body")
+	var l_arc := _layer(left, "one_shot.arc")
+	var r_arc := _layer(right, "one_shot.arc")
 	t.expect_true(l_fan.parameters.texture_asset_ref == "fx.wheel_to_wheel_spark_fan_l" and r_fan.parameters.texture_asset_ref == "fx.wheel_to_wheel_spark_fan_r" \
-		and float(l_fan.transform.offset[0]) < 0.0 and float(r_fan.transform.offset[0]) > 0.0 \
-		and float(l_kick.transform.offset[0]) > 0.0 and float(r_kick.transform.offset[0]) < 0.0 \
-		and is_equal_approx(float(l_kick.transform.rotation_degrees), 90.0) and is_equal_approx(float(r_kick.transform.rotation_degrees), -90.0),
-		"Grind left/right mirror: sparks on the opponent's side, kick wave bulging out on the escape side")
-	var expected := {"talent.wheel_to_wheel": ["fx.wheel_to_wheel_spark", "fx.wheel_to_wheel_turbulence_a", "fx.wheel_to_wheel_turbulence_b", "fx.wheel_to_wheel_wave_body", "fx.wheel_to_wheel_wave_rim"],
+		and l_arc.parameters.texture_asset_ref == "fx.wheel_to_wheel_pressure_arc_l" and r_arc.parameters.texture_asset_ref == "fx.wheel_to_wheel_pressure_arc_r" \
+		and float(l_fan.transform.offset[0]) < 0.0 and is_equal_approx(float(l_fan.transform.offset[0]), -float(r_fan.transform.offset[0])) \
+		and float(l_arc.transform.offset[0]) < 0.0 and is_equal_approx(float(l_arc.transform.offset[0]), -float(r_arc.transform.offset[0])),
+		"Grind left/right mirror: sparks and the bright arc on the opponent's side")
+	var expected := {"talent.wheel_to_wheel": ["fx.wheel_to_wheel_pressure_arc_l", "fx.wheel_to_wheel_pressure_arc_r", "fx.wheel_to_wheel_turbulence_a", "fx.wheel_to_wheel_turbulence_b", "fx.wheel_to_wheel_wave_body", "fx.wheel_to_wheel_wave_rim"],
 		"talent.wheel_to_wheel_surge": ["fx.wheel_to_wheel_contact_flash", "fx.wheel_to_wheel_spark", "fx.wheel_to_wheel_wave_body", "fx.wheel_to_wheel_wave_rim"],
-		"talent.wheel_to_wheel_grind_left": ["fx.wheel_to_wheel_contact_flash", "fx.wheel_to_wheel_spark", "fx.wheel_to_wheel_spark_fan_l", "fx.wheel_to_wheel_wave_body", "fx.wheel_to_wheel_wave_rim"]}
+		"talent.wheel_to_wheel_grind_left": ["fx.wheel_to_wheel_contact_flash", "fx.wheel_to_wheel_pressure_arc_l", "fx.wheel_to_wheel_spark", "fx.wheel_to_wheel_spark_fan_l"]}
 	var ok := true
 	for id in expected:
 		var plan: VfxResult = Export.new().validate_saved_source(DIR + id + ".vfx.json")

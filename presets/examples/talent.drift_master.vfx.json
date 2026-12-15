@@ -23,7 +23,7 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.9,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
@@ -54,7 +54,7 @@
           "sort_order": 3,
           "transform": {
             "offset": [
-              -95.0,
+              -52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
@@ -79,7 +79,7 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.765,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
@@ -110,7 +110,7 @@
           "sort_order": 4,
           "transform": {
             "offset": [
-              -95.0,
+              -52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -135,7 +135,7 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.9,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
@@ -166,7 +166,7 @@
           "sort_order": 3,
           "transform": {
             "offset": [
-              95.0,
+              52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
@@ -191,7 +191,7 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.765,
+            "alpha_start": 1.0,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
@@ -222,7 +222,7 @@
           "sort_order": 4,
           "transform": {
             "offset": [
-              95.0,
+              52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -247,8 +247,8 @@
           "importance": "CORE",
           "modulation_clamps": [
             {
-              "max_effective": 75.0,
-              "min_effective": -75.0,
+              "max_effective": 107.142857142857,
+              "min_effective": -107.142857142857,
               "target": "VISUAL_BEND_OFFSET_X"
             }
           ],
@@ -338,8 +338,8 @@
               "mapping": {
                 "input_max": 0.1,
                 "input_min": -0.1,
-                "output_max": 75.0,
-                "output_min": -75.0,
+                "output_max": 107.142857142857,
+                "output_min": -107.142857142857,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
@@ -378,12 +378,12 @@
               -240.0
             ],
             "offset": [
-              -95.0,
+              -52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              2.0,
+              1.4,
               1.7
             ]
           },
@@ -568,7 +568,7 @@
               -240.0
             ],
             "offset": [
-              -95.0,
+              -52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -584,6 +584,55 @@
             "span_source_px": 420.0,
             "start_ratio": 0.1
           }
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.wheel_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.wheel_l.drift",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "drift_active",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.55,
+            "texture_asset_ref": "fx.drift_master_wheel_ring"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5,
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -84.0,
+              160.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.25,
+              1.015625
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
         },
         {
           "anchors": [
@@ -692,8 +741,8 @@
           "importance": "CORE",
           "modulation_clamps": [
             {
-              "max_effective": 75.0,
-              "min_effective": -75.0,
+              "max_effective": 107.142857142857,
+              "min_effective": -107.142857142857,
               "target": "VISUAL_BEND_OFFSET_X"
             }
           ],
@@ -783,8 +832,8 @@
               "mapping": {
                 "input_max": 0.1,
                 "input_min": -0.1,
-                "output_max": 75.0,
-                "output_min": -75.0,
+                "output_max": 107.142857142857,
+                "output_min": -107.142857142857,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
@@ -823,12 +872,12 @@
               -240.0
             ],
             "offset": [
-              95.0,
+              52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              2.0,
+              1.4,
               1.7
             ]
           },
@@ -1013,7 +1062,7 @@
               -240.0
             ],
             "offset": [
-              95.0,
+              52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -1029,6 +1078,55 @@
             "span_source_px": 420.0,
             "start_ratio": 0.1
           }
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.wheel_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.wheel_r.drift",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "drift_active",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.55,
+            "texture_asset_ref": "fx.drift_master_wheel_ring"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5,
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              84.0,
+              160.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.25,
+              1.015625
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
         },
         {
           "anchors": [
@@ -1242,7 +1340,7 @@
           "sort_order": 2,
           "transform": {
             "offset": [
-              -95.0,
+              -52.0,
               225.0
             ],
             "rotation_degrees": 0.0,
@@ -1263,8 +1361,8 @@
           "importance": "CORE",
           "modulation_clamps": [
             {
-              "max_effective": 75.0,
-              "min_effective": -75.0,
+              "max_effective": 107.142857142857,
+              "min_effective": -107.142857142857,
               "target": "VISUAL_BEND_OFFSET_X"
             }
           ],
@@ -1386,8 +1484,8 @@
               "mapping": {
                 "input_max": 0.1,
                 "input_min": -0.1,
-                "output_max": 75.0,
-                "output_min": -75.0,
+                "output_max": 107.142857142857,
+                "output_min": -107.142857142857,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
@@ -1426,12 +1524,12 @@
               -240.0
             ],
             "offset": [
-              -95.0,
+              -52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              2.0,
+              1.4,
               1.7
             ]
           },
@@ -1648,7 +1746,7 @@
               -240.0
             ],
             "offset": [
-              -95.0,
+              -52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -1664,6 +1762,71 @@
             "span_source_px": 420.0,
             "start_ratio": 0.1
           }
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.wheel_l",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.wheel_l.drift",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "drift_active",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.wheel_l.in",
+              "mapping": {
+                "input_max": 0.4,
+                "input_min": 0.1,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "drift.intro",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.55,
+            "texture_asset_ref": "fx.drift_master_wheel_ring"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5,
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              -84.0,
+              160.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.25,
+              1.015625
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
         },
         {
           "anchors": [
@@ -1710,7 +1873,7 @@
           "sort_order": 2,
           "transform": {
             "offset": [
-              95.0,
+              52.0,
               225.0
             ],
             "rotation_degrees": 0.0,
@@ -1731,8 +1894,8 @@
           "importance": "CORE",
           "modulation_clamps": [
             {
-              "max_effective": 75.0,
-              "min_effective": -75.0,
+              "max_effective": 107.142857142857,
+              "min_effective": -107.142857142857,
               "target": "VISUAL_BEND_OFFSET_X"
             }
           ],
@@ -1854,8 +2017,8 @@
               "mapping": {
                 "input_max": 0.1,
                 "input_min": -0.1,
-                "output_max": 75.0,
-                "output_min": -75.0,
+                "output_max": 107.142857142857,
+                "output_min": -107.142857142857,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
@@ -1894,12 +2057,12 @@
               -240.0
             ],
             "offset": [
-              95.0,
+              52.0,
               613.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              2.0,
+              1.4,
               1.7
             ]
           },
@@ -2116,7 +2279,7 @@
               -240.0
             ],
             "offset": [
-              95.0,
+              52.0,
               589.0
             ],
             "rotation_degrees": 0.0,
@@ -2132,6 +2295,71 @@
             "span_source_px": 420.0,
             "start_ratio": 0.1
           }
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.wheel_r",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.wheel_r.drift",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.8,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "drift_active",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "start.wheel_r.in",
+              "mapping": {
+                "input_max": 0.4,
+                "input_min": 0.1,
+                "output_max": 1.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "drift.intro",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.55,
+            "texture_asset_ref": "fx.drift_master_wheel_ring"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5,
+          "transform": {
+            "modulation_pivot_local": [
+              0.0,
+              0.0
+            ],
+            "offset": [
+              84.0,
+              160.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.25,
+              1.015625
+            ]
+          },
+          "type": "TEXTURED_SPRITE"
         }
       ]
     }

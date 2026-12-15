@@ -603,6 +603,84 @@
       "source_path": "res://assets/vfx/talent_impact_hex_ring.png",
       "package_file_name": "talent_impact_hex_ring.png"
     },
+    "fx.wheel_to_wheel_pressure_arc_l": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_wheel_to_wheel_pressure_arc_l.png",
+      "package_file_name": "talent_wheel_to_wheel_pressure_arc_l.png"
+    },
+    "fx.wheel_to_wheel_pressure_arc_r": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_wheel_to_wheel_pressure_arc_r.png",
+      "package_file_name": "talent_wheel_to_wheel_pressure_arc_r.png"
+    },
+    "fx.solo_run_strands_l": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_solo_run_strands_l.png",
+      "package_file_name": "talent_solo_run_strands_l.png"
+    },
+    "fx.solo_run_strands_r": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_solo_run_strands_r.png",
+      "package_file_name": "talent_solo_run_strands_r.png"
+    },
+    "fx.solo_run_road_lines": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_solo_run_road_lines.png",
+      "package_file_name": "talent_solo_run_road_lines.png"
+    },
+    "fx.shockwave_ground_rings": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shockwave_ground_rings.png",
+      "package_file_name": "talent_shockwave_ground_rings.png"
+    },
+    "fx.shockwave_broken_ring_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shockwave_broken_ring_a.png",
+      "package_file_name": "talent_shockwave_broken_ring_a.png"
+    },
+    "fx.shockwave_broken_ring_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shockwave_broken_ring_b.png",
+      "package_file_name": "talent_shockwave_broken_ring_b.png"
+    },
+    "fx.shockwave_broken_ring_shade": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shockwave_broken_ring_shade.png",
+      "package_file_name": "talent_shockwave_broken_ring_shade.png"
+    },
+    "fx.sandwich_escape_side_beam_l": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_sandwich_escape_side_beam_l.png",
+      "package_file_name": "talent_sandwich_escape_side_beam_l.png"
+    },
+    "fx.sandwich_escape_side_beam_r": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_sandwich_escape_side_beam_r.png",
+      "package_file_name": "talent_sandwich_escape_side_beam_r.png"
+    },
+    "fx.flow_glint": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_flow_glint.png",
+      "package_file_name": "talent_flow_glint.png"
+    },
+    "fx.drift_master_wheel_ring": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_drift_master_wheel_ring.png",
+      "package_file_name": "talent_drift_master_wheel_ring.png"
+    },
     "fx.talent_spark_star": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

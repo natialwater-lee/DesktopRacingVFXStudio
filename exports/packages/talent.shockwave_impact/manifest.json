@@ -1,52 +1,76 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 1082,
+      "byte_size": 3512,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.furious_overtake_spark",
-      "package_path": "assets/talent_furious_overtake_spark.png",
-      "sha256": "869f6adcc994ee1b5ef863aedcadf21d1a7948e9a8a8fa04612f3458c3f0bbb9"
+      "logical_id": "fx.flow_glint",
+      "package_path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
     },
     {
-      "byte_size": 14007,
+      "byte_size": 21382,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.sandwich_escape_chevron",
-      "package_path": "assets/talent_sandwich_escape_chevron.png",
-      "sha256": "7aee0a45d33507756c5d733d4fb7af30b813d75c57874656d86cec40b4a3c28d"
+      "logical_id": "fx.race_road_smoke_trail",
+      "package_path": "assets/race_road_smoke_trail.png",
+      "sha256": "e72e5e71ff22d1f0e92ee150ffed94586313759b46cdc9af40b3e1e74a2a72b3"
     },
     {
-      "byte_size": 17173,
+      "byte_size": 200995,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.shockwave_impact_frag",
-      "package_path": "assets/talent_shockwave_impact_frag.png",
-      "sha256": "d8cf2b1611d899a5e2fa78a8a0ff95624f2d96d8399ea28bc1c5029a5d4544b6"
+      "logical_id": "fx.shockwave_broken_ring_a",
+      "package_path": "assets/talent_shockwave_broken_ring_a.png",
+      "sha256": "41f20fe37b84f7e0e282c10c1b6f9e6d4d8ef04109c883579cd4d1f1cf57c5cc"
+    },
+    {
+      "byte_size": 213117,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shockwave_broken_ring_b",
+      "package_path": "assets/talent_shockwave_broken_ring_b.png",
+      "sha256": "e1284062ec71082791b160b6768632d203cbf18fc7e5db191793ac5239491fcd"
+    },
+    {
+      "byte_size": 46610,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shockwave_broken_ring_shade",
+      "package_path": "assets/talent_shockwave_broken_ring_shade.png",
+      "sha256": "f5b5cb13038cfafbafda933e9b9e1d404c09594b6529ba8019b01edcf1aebe39"
     }
   ],
   "files": [
     {
-      "byte_size": 1082,
-      "path": "assets/talent_furious_overtake_spark.png",
-      "sha256": "869f6adcc994ee1b5ef863aedcadf21d1a7948e9a8a8fa04612f3458c3f0bbb9"
+      "byte_size": 21382,
+      "path": "assets/race_road_smoke_trail.png",
+      "sha256": "e72e5e71ff22d1f0e92ee150ffed94586313759b46cdc9af40b3e1e74a2a72b3"
     },
     {
-      "byte_size": 14007,
-      "path": "assets/talent_sandwich_escape_chevron.png",
-      "sha256": "7aee0a45d33507756c5d733d4fb7af30b813d75c57874656d86cec40b4a3c28d"
+      "byte_size": 3512,
+      "path": "assets/talent_flow_glint.png",
+      "sha256": "c525b3f53b83c0e99e04b112e03a787a6f35f4df7f1b24b9e836736c81bf12ee"
     },
     {
-      "byte_size": 17173,
-      "path": "assets/talent_shockwave_impact_frag.png",
-      "sha256": "d8cf2b1611d899a5e2fa78a8a0ff95624f2d96d8399ea28bc1c5029a5d4544b6"
+      "byte_size": 200995,
+      "path": "assets/talent_shockwave_broken_ring_a.png",
+      "sha256": "41f20fe37b84f7e0e282c10c1b6f9e6d4d8ef04109c883579cd4d1f1cf57c5cc"
     },
     {
-      "byte_size": 10793,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "96164273275cb1c0b84435e8cd2c45b1f940bb90a4c5d3c5a72c6ebcb7ce2733"
+      "byte_size": 213117,
+      "path": "assets/talent_shockwave_broken_ring_b.png",
+      "sha256": "e1284062ec71082791b160b6768632d203cbf18fc7e5db191793ac5239491fcd"
     },
     {
-      "byte_size": 10296,
+      "byte_size": 46610,
+      "path": "assets/talent_shockwave_broken_ring_shade.png",
+      "sha256": "f5b5cb13038cfafbafda933e9b9e1d404c09594b6529ba8019b01edcf1aebe39"
+    },
+    {
+      "byte_size": 20831,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "301e35a767ff4902c312fc9c5d2813e4a0ab7ed4443b99f4361345e9782890c4"
+    },
+    {
+      "byte_size": 19344,
       "path": "source/talent.shockwave_impact.vfx.json",
-      "sha256": "42446a5f046e355b07c0ce4f552438cfadb1a70bbb4fd9e364487c83b2d06ae0"
+      "sha256": "4de598049330a8d68c11ca43238fd1404c0278eb265aa30ad5e1c16add09c97e"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +85,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
+      "CORE": 10,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -71,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 10793,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "96164273275cb1c0b84435e8cd2c45b1f940bb90a4c5d3c5a72c6ebcb7ce2733",
-    "version": 1
+    "byte_size": 20831,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "301e35a767ff4902c312fc9c5d2813e4a0ab7ed4443b99f4361345e9782890c4",
+    "version": 2
   },
   "source": {
-    "byte_size": 10296,
+    "byte_size": 19344,
     "path": "source/talent.shockwave_impact.vfx.json",
-    "sha256": "42446a5f046e355b07c0ce4f552438cfadb1a70bbb4fd9e364487c83b2d06ae0"
+    "sha256": "4de598049330a8d68c11ca43238fd1404c0278eb265aa30ad5e1c16add09c97e"
   }
 }

@@ -8,11 +8,11 @@ extends SceneTree
 # Drift moment: drift_active (Game-smoothed 0..1) flares the tails and blooms pink tyre smoke.
 # Texel units: transform pivots, bend span/offset are texture texels; offsets are vehicle source px.
 const OUT := "res://presets/examples/talent.drift_master.vfx.json"
-const HEAD := Vector2(95.0, 205.0)     # tail head (source px), just behind and outside the rear wheel (84, 160)
+const HEAD := Vector2(52.0, 205.0)     # tail head (source px), behind the rear wheel (84, 160); batch 4-A: 95 -> 52, the pair stays inside the car width
 const HEAD_TEXEL_Y := -240.0           # both tail textures start at texel y 16 of 512
 const TAIL_SPAN := 420.0               # texels from head to the faded tail end
 const TAIL := [2.1, 1.6, 0.85]         # neon tail [scale X, scale Y, opacity]
-const HAZE := [2.0, 1.7, 1.0]          # neon body: fills between the two strands and glows past them
+const HAZE := [1.4, 1.7, 1.0]          # neon body: fills between the two strands and glows past them
 # Measured 2026-11-26 in a real race: corner |turn| median 0.046, p90 0.1, so 0.1 is full scale (the old
 # 0.2 full scale followed only ~13 % of the driven path). Bend is capped by the textures' side padding (haze ~160 px),
 # so the whole tail also turns about its head; together the tip moves ~290 source px at full scale.
@@ -23,6 +23,9 @@ const SMOKE := Vector2(110.0, 340.0)   # drift smoke centre (source px), behind 
 const SMOKE_SCALE := 1.7
 const SMOKE_OPACITY := 0.85
 const SMOKE_OUTWARD := 45.0            # smoke pushed to the outside of the corner (source px)
+const WHEEL := Vector2(84.0, 160.0)    # rear wheel: a flat pink ring of light (batch 4-A, after the cut-in)
+const WHEEL_SIZE := Vector2(80.0, 130.0)
+const WHEEL_OPACITY := 0.55            # brighter while drifting
 const START_SEC := 0.6
 const END_SEC := 0.4
 
@@ -70,6 +73,13 @@ func _init() -> void:
 			var target: Array = start_layers if intro else loop_layers
 			target.append(haze)
 			target.append(tail)
+			var wid := "%s.wheel_%s" % [phase, s]
+			var wheel_mods := [_mod(wid + ".drift", _input("drift_active"), 0.0, 1.0, 1.0, 1.8, "MULTIPLY", "VISUAL_OPACITY_MULTIPLIER")]
+			if intro:
+				wheel_mods.append(_mod(wid + ".in", _src("drift.intro"), 0.1, 0.4, 0.0, 1.0, "MULTIPLY", "VISUAL_OPACITY_MULTIPLIER"))
+			var ring := _sprite(wid, "fx.drift_master_wheel_ring", [WHEEL.x * sx, WHEEL.y], [WHEEL_SIZE.x / 64.0, WHEEL_SIZE.y / 128.0], [0.0, 0.0], "ADDITIVE", 5, WHEEL_OPACITY, wheel_mods)
+			ring["render_plane"] = "OVER_VEHICLE" # the wheels are inside the body outline
+			target.append(ring)
 		# LOOP: drift smoke, invisible until drift_active rises; pushed to the outside of the corner
 		var mid := "loop.smoke_" + s
 		loop_layers.append(_sprite(mid, "fx.drift_master_drift_smoke", smoke, [SMOKE_SCALE, SMOKE_SCALE], [0.0, 0.0], "ALPHA", 2, SMOKE_OPACITY, [
@@ -79,8 +89,8 @@ func _init() -> void:
 			_mod(mid + ".outward", _input("turn_rate_normalized"), -TURN_FULL, TURN_FULL, SMOKE_OUTWARD, -SMOKE_OUTWARD, "ADD", "TRANSFORM_OFFSET_X")]))
 		# END: TEXTURED_SPRITE cannot ramp in END (effect-local time is unknown there), so fade particle copies.
 		# PARTICLE size is half of the texture's longest displayed side; particles are not bent.
-		end_layers.append(_particle("end.haze_" + s, "fx.drift_master_tail_haze", "ADDITIVE", haze_centre, 3, _fade(256.0 * HAZE[1], HAZE[2] * 0.9)))
-		end_layers.append(_particle("end.tail_" + s, "fx.drift_master_neon_tail", "ADDITIVE", tail_centre, 4, _fade(256.0 * TAIL[1], TAIL[2] * 0.9)))
+		end_layers.append(_particle("end.haze_" + s, "fx.drift_master_tail_haze", "ADDITIVE", haze_centre, 3, _fade(256.0 * HAZE[1], 1.0)))
+		end_layers.append(_particle("end.tail_" + s, "fx.drift_master_neon_tail", "ADDITIVE", tail_centre, 4, _fade(256.0 * TAIL[1], 1.0)))
 	var preset := {
 		"schema_version": 1.0,
 		"preset_id": "talent.drift_master",

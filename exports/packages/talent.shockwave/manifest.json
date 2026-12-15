@@ -1,6 +1,13 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 315785,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shockwave_ground_rings",
+      "package_path": "assets/talent_shockwave_ground_rings.png",
+      "sha256": "9cddea30e84d2944ad79cd932b9a4aa97cf40bcf47453b2ec02b38451398d7f7"
+    },
+    {
       "byte_size": 361661,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.shockwave_ring",
@@ -10,19 +17,24 @@
   ],
   "files": [
     {
+      "byte_size": 315785,
+      "path": "assets/talent_shockwave_ground_rings.png",
+      "sha256": "9cddea30e84d2944ad79cd932b9a4aa97cf40bcf47453b2ec02b38451398d7f7"
+    },
+    {
       "byte_size": 361661,
       "path": "assets/talent_shockwave_ring.png",
       "sha256": "04e02fffb299464949986a092c251f17bac02966b6405ffc6db36fc93a3c36a5"
     },
     {
-      "byte_size": 7882,
+      "byte_size": 17411,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "bdf3a9c9a0a89c86de1bfc27eb71089105a212d7a0121a0d2b08640a66450994"
+      "sha256": "d37b8ab42f17be4d8afccad2932ead28d25228275a6a14ac5ccb365fc9d9efb8"
     },
     {
-      "byte_size": 7059,
+      "byte_size": 16050,
       "path": "source/talent.shockwave.vfx.json",
-      "sha256": "4da83945d85a3aa6ee2bcd87c4e04e79ce1eff9625279b64f74a7b29b26e3a32"
+      "sha256": "728f9f31c6234bfcda1e38db73f71c18144e222f21460ace4c63b9b9923eb5a1"
     }
   ],
   "package_format_version": 1,
@@ -37,7 +49,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 3,
+      "CORE": 7,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -49,14 +61,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 7882,
+    "byte_size": 17411,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "bdf3a9c9a0a89c86de1bfc27eb71089105a212d7a0121a0d2b08640a66450994",
+    "sha256": "d37b8ab42f17be4d8afccad2932ead28d25228275a6a14ac5ccb365fc9d9efb8",
     "version": 2
   },
   "source": {
-    "byte_size": 7059,
+    "byte_size": 16050,
     "path": "source/talent.shockwave.vfx.json",
-    "sha256": "4da83945d85a3aa6ee2bcd87c4e04e79ce1eff9625279b64f74a7b29b26e3a32"
+    "sha256": "728f9f31c6234bfcda1e38db73f71c18144e222f21460ace4c63b9b9923eb5a1"
   }
 }

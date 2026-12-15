@@ -403,6 +403,58 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_hex_ring.png"
     },
+    "fx.wheel_to_wheel_pressure_arc_l": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_wheel_to_wheel_pressure_arc_l.png"
+    },
+    "fx.wheel_to_wheel_pressure_arc_r": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_wheel_to_wheel_pressure_arc_r.png"
+    },
+    "fx.solo_run_strands_l": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_solo_run_strands_l.png"
+    },
+    "fx.solo_run_strands_r": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_solo_run_strands_r.png"
+    },
+    "fx.solo_run_road_lines": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_solo_run_road_lines.png"
+    },
+    "fx.shockwave_ground_rings": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_ground_rings.png"
+    },
+    "fx.shockwave_broken_ring_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_broken_ring_a.png"
+    },
+    "fx.shockwave_broken_ring_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_broken_ring_b.png"
+    },
+    "fx.shockwave_broken_ring_shade": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_broken_ring_shade.png"
+    },
+    "fx.sandwich_escape_side_beam_l": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_sandwich_escape_side_beam_l.png"
+    },
+    "fx.sandwich_escape_side_beam_r": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_sandwich_escape_side_beam_r.png"
+    },
+    "fx.flow_glint": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flow_glint.png"
+    },
+    "fx.drift_master_wheel_ring": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_drift_master_wheel_ring.png"
+    },
     "fx.talent_spark_star": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_spark_star.png"

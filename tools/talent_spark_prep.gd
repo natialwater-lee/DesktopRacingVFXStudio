@@ -1,22 +1,21 @@
 extends SceneTree
-# Talent activation spark art (VFX batch 4-A, 2026-12-15, draft E), made by script (no GPT art). White only: the Game tints the
+# Talent activation spark art (VFX batch 4-A, 2026-12-15), made by script (no GPT art). White only: the Game tints the
 # whole effect per talent (tint_rgb).
 #   assets/vfx/talent_spark_star.png (256 x 256): glint with a long vertical and a shorter horizontal needle and a hot core.
 #   assets/vfx/talent_spark_bar.png  (128 x 64): soft light band across the car, bright front edge (top), fading tail.
 #   assets/vfx/talent_spark_sweep_1..4.png (192 x 320, SCALE source px per texel): one car outline cut into four overlapping
 #     steps by the distance from the driver's seat, each step with its front and rear part. Lit 1 -> 4, the light runs from the
 #     seat to the nose and the tail at once.
-# Run: godot --headless --path <studio> --script res://tools/talent_spark_prep.gd [-- thick]   (thick = drafts E3 / E4)
+# Run: godot --headless --path <studio> --script res://tools/talent_spark_prep.gd
 const DIR := "res://assets/vfx/"
 const SEAT_Y := -75.0 # source px, about a third of the car from the nose; one value for every car
 const SCALE := 2.2
 const HALF := Vector2(104.0, 236.0) # outline half size, source px
-var line := 9.0 # hot line half width, source px (11 = 1 screen px)
+const LINE := 17.0 # hot line half width, source px (11 = 1 screen px)
 var step := 0
 
 
 func _init() -> void:
-	if "thick" in OS.get_cmdline_user_args(): line = 17.0
 	_draw("talent_spark_star", Vector2i(256, 256), _star)
 	_draw("talent_spark_bar", Vector2i(128, 64), _bar)
 	for i in 4:
@@ -62,7 +61,7 @@ func _sweep(p: Vector2) -> float:
 	var half := Vector2(HALF.x * lerpf(0.84, 1.0, clampf((s.y + HALF.y) / 170.0, 0.0, 1.0)), HALF.y)
 	var q := s.abs() - half + Vector2.ONE * 62.0
 	var d := absf(Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length() + minf(maxf(q.x, q.y), 0.0) - 62.0)
-	var light := exp(-pow(d / line, 2.0)) + 0.4 * exp(-pow(d / (line * 2.6), 2.0))
+	var light := exp(-pow(d / LINE, 2.0)) + 0.4 * exp(-pow(d / (LINE * 2.6), 2.0))
 	# 0 at the seat, 1 at the nose and at the tail
 	var away := (SEAT_Y - s.y) / (HALF.y + SEAT_Y) if s.y < SEAT_Y else (s.y - SEAT_Y) / (HALF.y - SEAT_Y)
 	var width := 1.0 / 3.0 # neighbours overlap to a constant sum
