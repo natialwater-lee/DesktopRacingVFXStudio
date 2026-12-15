@@ -8,8 +8,7 @@ const SOURCE_PATH = "res://presets/examples/talent.shockwave.vfx.json"
 const IMPACT_PATH = "res://presets/examples/talent.shockwave_impact.vfx.json"
 const ASSETS := {
 	"fx.shockwave_ring": Vector2i(512, 512),
-	"fx.shockwave_ground_rings": Vector2i(512, 512),
-	"fx.shockwave_broken_ring_a": Vector2i(512, 512),
+	"fx.shockwave_impact_frag": Vector2i(96, 208),
 }
 # Bright core radius of the ring texture (texels); the wave scale is effect_radius / this.
 const RING_REFERENCE_RADIUS := 231.0
@@ -35,7 +34,7 @@ static func _check_assets(t: TestAssert) -> void:
 		var texture: Texture2D = resolved.value.get("texture") as Texture2D if resolved.success else null
 		ok = ok and resolved.success and not resolved.value.get("is_fallback", true) \
 			and texture != null and Vector2i(texture.get_size()) == ASSETS[asset_id]
-	t.expect_true(ok, "Shockwave resolves its ring, ground ring and broken ring textures without fallback")
+	t.expect_true(ok, "Shockwave resolves its ring and impact fragment textures without fallback")
 
 
 static func _check_source(t: TestAssert, d: Dictionary) -> void:
@@ -54,8 +53,8 @@ static func _check_source(t: TestAssert, d: Dictionary) -> void:
 				and is_equal_approx(float(mapping.get("output_min", -1.0)), 0.0):
 				radius_axes += 1
 	var clamped: bool = wave.get("modulation_clamps", []).any(func(clamp: Dictionary) -> bool: return str(clamp.get("target", "")).begins_with("TRANSFORM_SCALE"))
-	# LOOP is length-agnostic (Game owns it): sprites or continuous emission, never a burst.
-	var loop_continuous := loop.has("loop.rings") and loop.values().all(func(layer: Dictionary) -> bool: return layer.get("parameters", {}).get("emission_mode") != "BURST")
+	# LOOP is length-agnostic (Game owns it): continuous emission only.
+	var loop_continuous := loop.values().all(func(layer: Dictionary) -> bool: return layer.get("parameters", {}).get("emission_mode") == "CONTINUOUS")
 	t.expect_true(
 		d.get("preset_id") == "talent.shockwave" and d.get("runtime_inputs", []) == ["effect_radius"] \
 		and wave.get("type") == "TEXTURED_SPRITE" and radius_axes == 2 and not clamped and loop_continuous \
@@ -65,15 +64,23 @@ static func _check_source(t: TestAssert, d: Dictionary) -> void:
 
 
 static func _check_impact(t: TestAssert, d: Dictionary) -> void:
-	# Batch 4-A (2026-12-15): a broken ring around the hit car (two break patterns in turn over a dark edge) + white smoke.
-	var loop := _by_id(d.get("phases", {}).get("loop", {}).get("layers", []))
-	var order: Array = loop.keys()
+	var phases: Dictionary = d.get("phases", {})
+	var start := _by_id(phases.get("start", {}).get("layers", []))
+	var loop := _by_id(phases.get("loop", {}).get("layers", []))
+	var sparks: Dictionary = loop.get("loop.body_sparks", {})
+	var emitter: Dictionary = sparks.get("parameters", {}).get("emitter", {})
+	var start_duration := float(phases.get("start", {}).get("duration_seconds", 0.0))
+	var first_arc := start_duration + 1.0 / float(loop.get("loop.frag", {}).get("parameters", {}).get("emission_rate_per_second", 0.001))
+	var sprite_budget := 0
+	for layer in loop.values():
+		sprite_budget += int(layer.get("parameters", {}).get("max_particles", 0))
 	t.expect_true(
 		d.get("preset_id") == "talent.shockwave_impact" and d.get("runtime_inputs", []).is_empty() \
-		and order == ["loop.shade", "loop.ring_a", "loop.ring_b", "loop.smoke"] \
-		and loop["loop.shade"].get("blend_mode") == "ALPHA" and loop["loop.smoke"].get("blend_mode") == "ALPHA" \
-		and loop.values().all(func(layer: Dictionary) -> bool: return layer.get("type") == "TEXTURED_SPRITE" and layer.get("render_plane") == "UNDER_VEHICLE"),
-		"Shockwave impact holds a broken ring with a dark edge and white smoke, four sprites and no particles"
+		and sparks.get("render_plane") == "OVER_VEHICLE" and emitter.get("shape") == "BOX" \
+		and float(start.get("start.hit_frag", {}).get("parameters", {}).get("lifetime_seconds", 0.0)) >= first_arc \
+		and sprite_budget <= 12 \
+		and loop.values().all(func(layer: Dictionary) -> bool: return layer.get("parameters", {}).get("emission_mode") == "CONTINUOUS"),
+		"Shockwave impact shows debuff-coloured broken lightning fragments with falling sparks, rear slip sparks and a sinking chevron, light enough for many targets"
 	)
 
 
@@ -88,8 +95,8 @@ static func _check_export_plans(t: TestAssert) -> void:
 		source_plan.success and impact_plan.success \
 		and source_manifest.get("requirements", {}).get("runtime_inputs", []) == ["effect_radius"] \
 		and int(source_manifest.get("runtime_definition", {}).get("version", 0)) == 2 \
-		and impact_ids == ["fx.flow_glint", "fx.race_road_smoke_trail", "fx.shockwave_broken_ring_a", "fx.shockwave_broken_ring_b", "fx.shockwave_broken_ring_shade"],
-		"Shockwave compiles to a Runtime v2 source package with effect_radius and an impact package with its broken ring, glint and smoke textures"
+		and impact_ids == ["fx.furious_overtake_spark", "fx.sandwich_escape_chevron", "fx.shockwave_impact_frag"],
+		"Shockwave compiles to a Runtime v2 source package with effect_radius and an impact package with its lightning and spark textures"
 	)
 
 

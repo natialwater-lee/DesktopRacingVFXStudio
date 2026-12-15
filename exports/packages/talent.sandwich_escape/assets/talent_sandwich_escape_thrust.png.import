@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ghh744odg14a"
-path="res://.godot/imported/talent_flow_glint.png-f3339fb5c8eed0660255589303655a0a.ctex"
+uid="uid://dqwnd4ph1b2lo"
+path="res://.godot/imported/talent_sandwich_escape_thrust.png-03d294e6bef9fb70ce7943de3f881946.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/talent_flow_glint.png"
-dest_files=["res://.godot/imported/talent_flow_glint.png-f3339fb5c8eed0660255589303655a0a.ctex"]
+source_file="res://exports/packages/talent.sandwich_escape/assets/talent_sandwich_escape_thrust.png"
+dest_files=["res://.godot/imported/talent_sandwich_escape_thrust.png-03d294e6bef9fb70ce7943de3f881946.ctex"]
 
 [params]
 

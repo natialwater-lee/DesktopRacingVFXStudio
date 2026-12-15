@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cslcpu3kmxbbg"
-path="res://.godot/imported/talent_wheel_to_wheel_pressure_arc_l.png-7f970acfbe7020d24c0a0d75f4e13136.ctex"
+uid="uid://nh0hpiftyxhi"
+path="res://.godot/imported/talent_shockwave_ring.png-cb1cc8860f81d4eacda14bcb76cde019.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/talent_wheel_to_wheel_pressure_arc_l.png"
-dest_files=["res://.godot/imported/talent_wheel_to_wheel_pressure_arc_l.png-7f970acfbe7020d24c0a0d75f4e13136.ctex"]
+source_file="res://exports/packages/talent.shockwave/assets/talent_shockwave_ring.png"
+dest_files=["res://.godot/imported/talent_shockwave_ring.png-cb1cc8860f81d4eacda14bcb76cde019.ctex"]
 
 [params]
 

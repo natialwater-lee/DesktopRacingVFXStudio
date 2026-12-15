@@ -7,221 +7,11 @@
   },
   "phases": {
     "end": {
-      "duration_seconds": 0.45,
-      "layers": [
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "end.rings",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 1.0,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "burst_count": 1.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 0.0,
-            "emission_mode": "BURST",
-            "emitter": {
-              "shape": "POINT"
-            },
-            "lifetime_seconds": 0.4,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 476.0,
-            "size_multiplier_max": 1.0,
-            "size_multiplier_min": 1.0,
-            "size_start": 350.0,
-            "speed_max": 0.0,
-            "speed_min": 0.0,
-            "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.shockwave_ground_rings"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 2.0,
-          "transform": {
-            "offset": [
-              0.0,
-              0.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "end.wave",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 1.0,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "burst_count": 1.0,
-            "color_rgba": [
-              0.45,
-              0.72,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 0.0,
-            "emission_mode": "BURST",
-            "emitter": {
-              "shape": "POINT"
-            },
-            "lifetime_seconds": 0.45,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 560.0,
-            "size_multiplier_max": 1.0,
-            "size_multiplier_min": 1.0,
-            "size_start": 200.0,
-            "speed_max": 0.0,
-            "speed_min": 0.0,
-            "spread_degrees": 0.0,
-            "sprite_asset_ref": "fx.shockwave_ring"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "transform": {
-            "offset": [
-              0.0,
-              0.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        }
-      ]
+      "duration_seconds": 0.3,
+      "layers": []
     },
     "loop": {
       "layers": [
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
-          "id": "loop.rings",
-          "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.rings.pulse",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.8,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.pulse",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.rings.turn",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 360.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "source.turn",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.rings.breathe_x",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.04,
-                "output_min": 0.96,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.pulse",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_X"
-            },
-            {
-              "id": "loop.rings.breathe_y",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.04,
-                "output_min": 0.96,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.pulse",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.85,
-            "texture_asset_ref": "fx.shockwave_ground_rings"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 2.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              0.0
-            ],
-            "offset": [
-              0.0,
-              0.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.3671875,
-              1.3671875
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
         {
           "anchors": [
             "CENTER"
@@ -236,29 +26,29 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 1.0,
+            "alpha_start": 0.75,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "color_rgba": [
-              0.6,
-              0.85,
+              0.55,
+              0.75,
               1.0,
               1.0
             ],
             "direction_degrees": 0.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 0.625,
+            "emission_rate_per_second": 0.8,
             "emitter": {
               "shape": "POINT"
             },
-            "lifetime_seconds": 2.4,
+            "lifetime_seconds": 1.2,
             "max_particles": 2.0,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 430.0,
+            "size_end": 330.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 130.0,
+            "size_start": 120.0,
             "speed_max": 0.0,
             "speed_min": 0.0,
             "spread_degrees": 0.0,
@@ -282,7 +72,7 @@
       ]
     },
     "start": {
-      "duration_seconds": 1.0,
+      "duration_seconds": 0.7,
       "layers": [
         {
           "anchors": [
@@ -310,22 +100,6 @@
               "target": "TRANSFORM_SCALE_X"
             },
             {
-              "id": "start.wave.expand_x",
-              "mapping": {
-                "input_max": 0.52,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.t",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_X"
-            },
-            {
               "id": "start.wave.radius_y",
               "mapping": {
                 "input_max": 231.0,
@@ -342,9 +116,9 @@
               "target": "TRANSFORM_SCALE_Y"
             },
             {
-              "id": "start.wave.expand_y",
+              "id": "start.wave.expand_x",
               "mapping": {
-                "input_max": 0.52,
+                "input_max": 0.93,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 0.15,
@@ -352,7 +126,23 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "source.t",
+                "source_id": "wave.intro",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "start.wave.expand_y",
+              "mapping": {
+                "input_max": 0.93,
+                "input_min": 0.0,
+                "output_max": 1.0,
+                "output_min": 0.15,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "wave.intro",
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_SCALE_Y"
@@ -360,15 +150,15 @@
             {
               "id": "start.wave.fade",
               "mapping": {
-                "input_max": 0.56,
-                "input_min": 0.08,
-                "output_max": 0.0,
+                "input_max": 0.93,
+                "input_min": 0.0,
+                "output_max": 0.15,
                 "output_min": 1.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "source.t",
+                "source_id": "wave.intro",
                 "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
@@ -403,103 +193,6 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.rings",
-          "importance": "CORE",
-          "modulations": [
-            {
-              "id": "start.rings.in",
-              "mapping": {
-                "input_max": 0.256,
-                "input_min": 0.096,
-                "output_max": 1.0,
-                "output_min": 0.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.t",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.rings.settle",
-              "mapping": {
-                "input_max": 0.8,
-                "input_min": 0.52,
-                "output_max": 0.85,
-                "output_min": 1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.t",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.rings.grow_x",
-              "mapping": {
-                "input_max": 0.44,
-                "input_min": 0.08,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.t",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_X"
-            },
-            {
-              "id": "start.rings.grow_y",
-              "mapping": {
-                "input_max": 0.44,
-                "input_min": 0.08,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "source.t",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            }
-          ],
-          "parameters": {
-            "opacity": 1.0,
-            "texture_asset_ref": "fx.shockwave_ground_rings"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 2.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              0.0
-            ],
-            "offset": [
-              0.0,
-              0.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.3671875,
-              1.3671875
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ADDITIVE",
-          "enabled": true,
           "id": "start.core_flash",
           "importance": "CORE",
           "parameters": {
@@ -513,8 +206,8 @@
             "angular_velocity_min_degrees_per_second": 0.0,
             "burst_count": 1.0,
             "color_rgba": [
-              0.45,
-              0.72,
+              0.7,
+              0.85,
               1.0,
               1.0
             ],
@@ -526,7 +219,7 @@
             "lifetime_seconds": 0.5,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 220.0,
+            "size_end": 200.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
             "size_start": 60.0,
@@ -559,20 +252,8 @@
   ],
   "runtime_modulation_sources": [
     {
-      "frequency_hz": 0.8,
-      "id": "source.t",
-      "type": "LINEAR_PHASE"
-    },
-    {
-      "frequency_hz": 0.8,
-      "id": "source.pulse",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 0.08,
-      "id": "source.turn",
+      "frequency_hz": 1.3333,
+      "id": "wave.intro",
       "type": "LINEAR_PHASE"
     }
   ],

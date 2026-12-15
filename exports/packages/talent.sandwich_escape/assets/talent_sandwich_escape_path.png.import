@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://derrmw5xu0gjn"
-path="res://.godot/imported/talent_sandwich_escape_side_beam_r.png-c3ad5f551c1a1e3da3a9fcf681706888.ctex"
+uid="uid://s0usmwlrxpru"
+path="res://.godot/imported/talent_sandwich_escape_path.png-346b77ef93d9005b622fbedba473c79b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/talent_sandwich_escape_side_beam_r.png"
-dest_files=["res://.godot/imported/talent_sandwich_escape_side_beam_r.png-c3ad5f551c1a1e3da3a9fcf681706888.ctex"]
+source_file="res://exports/packages/talent.sandwich_escape/assets/talent_sandwich_escape_path.png"
+dest_files=["res://.godot/imported/talent_sandwich_escape_path.png-346b77ef93d9005b622fbedba473c79b.ctex"]
 
 [params]
 

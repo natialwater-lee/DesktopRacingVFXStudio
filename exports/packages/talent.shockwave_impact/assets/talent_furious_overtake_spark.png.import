@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://06epdb6rywtp"
-path="res://.godot/imported/talent_sandwich_escape_side_beam_l.png-f08cb44b13c6015d9777ed5d6d7c5596.ctex"
+uid="uid://dc50wv6morpr0"
+path="res://.godot/imported/talent_furious_overtake_spark.png-c1c1cc73c14c08fe266a88d7f56c978a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/talent_sandwich_escape_side_beam_l.png"
-dest_files=["res://.godot/imported/talent_sandwich_escape_side_beam_l.png-f08cb44b13c6015d9777ed5d6d7c5596.ctex"]
+source_file="res://exports/packages/talent.shockwave_impact/assets/talent_furious_overtake_spark.png"
+dest_files=["res://.godot/imported/talent_furious_overtake_spark.png-c1c1cc73c14c08fe266a88d7f56c978a.ctex"]
 
 [params]
 

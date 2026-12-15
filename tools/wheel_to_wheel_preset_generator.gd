@@ -4,38 +4,34 @@ extends SceneTree
 # Output: presets/examples/talent.wheel_to_wheel{,_surge,_grind_left,_grind_right}.vfx.json
 # Design: docs/superpowers/specs/2026-11-26-talent-wheel-to-wheel-design.md (1 screen px ~ 12.4 source px in game)
 #
-# Main (talent duration), batch 4-A (2026-12-15, after the cut-in): a white pressure arc on each side pushed outwards (slow
-#   1.2 Hz pulse) + short turbulence wisps flowing straight back along both flanks. END: the arcs flare and stream back.
-#   No input tells the opponent's side, so both sides are equal.
+# Main (talent duration): sustain v2 — short warm-white turbulence wisps flow straight back along both flanks and open
+#   slightly behind the tail, with a few lemon embers. No battle_engaged layer: the road haze traced the old crescent (11-28).
 # Surge (battle_start, moment package): a pressure wave thrown forward from the nose + nose flash + corner sparks.
-# Grind (hold_resisted, moment package): the pressure arc on the opponent's side lights up and a big orange spark fountain +
-#   flash burst at that front corner. left/right = side the opponent is on.
+# Grind (hold_resisted, moment package): spark fountain + flash at the front corner on the opponent's side, and a pressure
+#   wave kicking out to the other side (the side the car escapes to). left/right = side the opponent is on.
 # Units: offsets are vehicle source px (canvas 256 x 512, front -Y); pivots are texture texels from the centre.
 const OUT_DIR := "res://presets/examples/"
 # Sustain v2 (Jihoon 11-27: the white crescents are too crisp and static, a white blob in a pack): no fixed band. Short
 # warm-white turbulence wisps are born beside the front doors and flow back past the tail. The faint road haze that
 # battle_engaged used to lift is gone (its art was the old crescent edge blurred, 11-28): the grind moment shows the battle.
 const WISP_TEX := ["fx.wheel_to_wheel_turbulence_a", "fx.wheel_to_wheel_turbulence_b"]   # GPT wisps widened x4 (tools/wheel_to_wheel_turbulence_prep.gd)
-const WISP_ORIGIN := Vector2(170.0, 40.0)     # where the arc ends (car body half width ~100)
+const WISP_ORIGIN := Vector2(128.0, -60.0)    # beside the front door, a little behind the nose (car body half width ~100)
 const WISP_BOX := [12.0, 60.0]           # narrow birth lane beside the door (was 25 wide)
 const WISP_SPEED := [650.0, 950.0]       # x 0.45 s -> 290..430 source px back (past the tail, ~25..35 screen px)
 const WISP_LIFE := 0.45
-const WISP_SIZE := [100.0, 150.0]        # half long side: ~18 -> ~27 screen px long (batch 4-A: one stream a side, bigger)
+const WISP_SIZE := [60.0, 100.0]         # half long side: ~10 -> ~16 screen px long
 const WISP_ALPHA := 0.6                  # 0.3 (the art README's 30 %) was barely visible; 0.45 still weak on the bright bridge (Jihoon 11-27)
 const WISP_RATE := 6.0                   # per layer; 2 layers a side -> ~12 alive per car
 const WISP_TINT := [1.0, 0.97, 0.9, 1.0]
 const WISP_SCATTER := 20.0               # small outward drift: straight back, only a slight opening at the tail (Jihoon 11-27: no sprinkler look; was 120)
 const WISP_BEND := 5.0                   # +- texels of sine bend: a gentle waver, not a sway (was 8)
 # [texture index, bend frequency Hz, phase degrees] per layer; left/right use different beats so they never sway together.
-const WISP_LAYERS := {"l": [[0, 1.3, 0.0]], "r": [[1, 1.6, 200.0]]}
-const ARC := {"at": Vector2(150.0, -105.0), "size": Vector2(130.0, 480.0), "turn": 26.0}   # one side of a bow wave: meets before the nose, open at the rear (not a closed shield)
-const ARC_HOLD := 0.8
-const ARC_PULSE_HZ := 1.2
-const ORANGE := [1.0, 0.58, 0.18, 1.0]
+const WISP_LAYERS := {"l": [[0, 1.3, 0.0], [1, 1.9, 120.0]], "r": [[0, 1.6, 200.0], [1, 2.2, 300.0]]}
+const EMBER_RATE := 2.0
 const FRONT_CORNER := Vector2(100.0, -215.0)
 const FAN_ORIGIN_R := Vector2(-80.0, -80.0)   # spark origin texel (48, 48) from the 256 px image centre
 const LEMON := [1.0, 0.9, 0.45, 1.0]     # spark tint (white-hot copy of the Furious Overtake spark; Chain Bind uses amber)
-const START_SEC := 1.0                 # 0.2 s longer than the common activation
+const START_SEC := 0.5
 const END_SEC := 0.4
 const SURGE_SEC := 0.9
 const GRIND_SEC := 0.9
@@ -49,8 +45,8 @@ const HIT_SETTLE_LEVEL := 0.55
 const HIT_FADE_END_SEC := 0.88
 const HIT_BURST_SEC := 0.15           # waves / fan reach most of their size and travel in this time
 const HIT_WAVE_SCALE := 0.75          # surge wave (was 0.65)
-const HIT_FAN_SCALE := 2.6            # grind spark fan (batch 4-A: x1.8, was 1.45)
-const HIT_CONTACT_SCALE := 1.15        # grind contact flash
+const HIT_KICK_SCALE := 0.85          # grind kick-out wave (was 0.75)
+const HIT_FAN_SCALE := 1.45           # grind spark fan (was 1.3)
 const HIT_FLASH_SCALE := 1.1          # nose / contact flash (was 0.85)
 
 
@@ -69,45 +65,17 @@ func _main() -> Dictionary:
 		for i in WISP_LAYERS[side].size():
 			var spec: Array = WISP_LAYERS[side][i]
 			sources.append({"id": "wheel_to_wheel.sway_%s%d" % [side, i], "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": spec[1], "phase_degrees": spec[2]})
-	sources.append({"id": "wheel_to_wheel.arc_pulse", "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": ARC_PULSE_HZ, "phase_degrees": 0.0})
-	# START: weak under the activation star (0.15 s), then both arcs are pushed out from the body; one pressure wave off the nose.
+	# START: the wisps start flowing at once (their particles drain into LOOP) + one small pressure wave off the nose.
 	var start := _wisps("start")
-	start += _wave("start.wave", intro, [0.0, -200.0], 0.0, [0.0, -160.0], 0.45, 0.1, 0.6)
+	start += _wave("start.wave", intro, [0.0, -200.0], 0.0, [0.0, -160.0], 0.45, 0.0, 0.8)
+	# LOOP: flowing wisps + embers. END: empty; the LOOP wisps stop emitting and drain on their own (~0.45 s).
 	var loop := _wisps("loop")
-	# END: a sprite cannot ramp in END (its local time is unknown), so particle copies: brighter than LOOP, then streaming back.
-	var end := [_particle("end.wisps", WISP_TEX[0], "CENTER", [0.0, 0.0], "OVER_VEHICLE", "ADDITIVE", 3, {
-		"emission_mode": "BURST", "burst_count": 6.0, "lifetime_seconds": END_SEC, "emitter": {"shape": "BOX", "size": [340.0, 260.0]},
-		"direction_degrees": 180.0, "spread_degrees": 16.0, "speed_min": 600.0, "speed_max": 950.0,
-		"size_start": 90.0, "size_end": 130.0, "alpha_start": 0.9, "alpha_end": 0.0, "color_rgba": WISP_TINT})]
-	for side in [-1.0, 1.0]:
-		var id := "start.arc_" + ("l" if side < 0.0 else "r")
-		var mods := [_mod(id + ".in", intro, 0.12, 0.3, 0.12, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
-			_mod(id + ".settle", intro, 0.6, 1.0, 1.0, ARC_HOLD, "VISUAL_OPACITY_MULTIPLIER"),
-			_mod(id + ".push", intro, 0.1, 0.35, -90.0 * side, 22.0 * side, "TRANSFORM_OFFSET_X"),
-			_mod(id + ".rest", intro, 0.35, 0.8, 0.0, -22.0 * side, "TRANSFORM_OFFSET_X")]
-		start.append(_arc(id, side, 1.0, mods))
-		id = "loop.arc_" + ("l" if side < 0.0 else "r")
-		loop.append(_arc(id, side, ARC_HOLD, [
-			_mod(id + ".pulse", "wheel_to_wheel.arc_pulse", -1.0, 1.0, 0.75, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
-			_mod(id + ".breathe", "wheel_to_wheel.arc_pulse", -1.0, 1.0, -7.0 * side, 7.0 * side, "TRANSFORM_OFFSET_X")]))
-		end.append(_particle("end.arc_" + ("l" if side < 0.0 else "r"), "fx.wheel_to_wheel_pressure_arc_" + ("l" if side < 0.0 else "r"), "CENTER",
-			[ARC.at.x * side, ARC.at.y], "OVER_VEHICLE", "ADDITIVE", 4, {"emission_mode": "BURST", "burst_count": 1.0, "lifetime_seconds": END_SEC,
-			"size_start": ARC.size.y * 0.5, "size_end": ARC.size.y * 0.56, "alpha_start": 1.0, "alpha_end": 0.0,
-			"rotation_min_degrees": -ARC.turn * side, "rotation_max_degrees": -ARC.turn * side,
-			"direction_degrees": 180.0 - 25.0 * side, "speed_min": 380.0, "speed_max": 380.0}))
+	var end := []
 	return _preset("talent.wheel_to_wheel", "Wheel to Wheel", "START_LOOP_END", [], sources,
 		{"start": {"duration_seconds": START_SEC, "layers": start}, "loop": {"layers": loop}, "end": {"duration_seconds": END_SEC, "layers": end}})
 
 
-## Pressure arc of one side (-1 left, +1 right).
-func _arc(id: String, side: float, opacity: float, mods: Array) -> Dictionary:
-	var layer := _sprite(id, "fx.wheel_to_wheel_pressure_arc_" + ("l" if side < 0.0 else "r"), "CENTER", [ARC.at.x * side, ARC.at.y],
-		[ARC.size.x / 256.0, ARC.size.y / 512.0], "ADDITIVE", "OVER_VEHICLE", 4, opacity, mods)
-	layer["transform"]["rotation_degrees"] = -ARC.turn * side
-	return layer
-
-
-## One wisp stream per side (different art, speed spread and sway beat).
+## Two wisp streams per side (different art, speed spread and sway beat) + a few lemon embers per side.
 func _wisps(phase: String) -> Array:
 	var out := []
 	for side in WISP_LAYERS:
@@ -131,6 +99,11 @@ func _wisps(phase: String) -> Array:
 				"mapping": {"type": "LINEAR_RANGE", "input_min": -1.0, "input_max": 1.0, "output_min": -WISP_BEND, "output_max": WISP_BEND}}]
 			layer["modulation_clamps"] = [{"target": "VISUAL_BEND_OFFSET_X", "min_effective": -WISP_BEND, "max_effective": WISP_BEND}]
 			out.append(layer)
+		out.append(_particle("%s.ember_%s" % [phase, side], "fx.wheel_to_wheel_spark", "CENTER", origin, "OVER_VEHICLE", "ADDITIVE", 4, {
+			"emission_mode": "CONTINUOUS", "emission_rate_per_second": EMBER_RATE, "max_particles": 2.0, "lifetime_seconds": 0.4,
+			"emitter": {"shape": "BOX", "size": WISP_BOX}, "direction_degrees": 180.0, "spread_degrees": 3.0,
+			"speed_min": 500.0, "speed_max": 800.0, "acceleration": [WISP_SCATTER * sx, 0.0],
+			"size_start": 36.0, "size_end": 12.0, "alpha_start": 0.5, "alpha_end": 0.0, "color_rgba": LEMON}))
 	return out
 
 
@@ -160,10 +133,10 @@ func _grind(side: float) -> Dictionary:
 		fan_mods.append(_mod("%s.spread_%s" % [fan_id, axis.to_lower()], t, HIT_BURST_SEC / GRIND_SEC, HIT_FADE_END_SEC / GRIND_SEC, 1.0, 1.25 / 1.15, "TRANSFORM_SCALE_" + axis))
 	var layers := [
 		_sprite(fan_id, fan_tex, "CENTER", fan_centre, [HIT_FAN_SCALE, HIT_FAN_SCALE], "ADDITIVE", "OVER_VEHICLE", 4, 1.0, fan_mods, [origin.x, origin.y]),
-		_hit_flash("one_shot.contact_flash", t, GRIND_SEC, corner, HIT_CONTACT_SCALE),
-		_sparks("one_shot.sparks", corner, 125.0 * side, 9.0, 0.75, 60.0, ORANGE, 1.8),
-		_sparks("one_shot.sparks_back", [corner[0] * 1.1, corner[1] + 90.0], 165.0 * side, 6.0, 0.6, 30.0, ORANGE, 1.4),
-		_arc("one_shot.arc", side, 1.0, _hit_opacity("one_shot.arc", t, GRIND_SEC))]
+		_hit_flash("one_shot.contact_flash", t, GRIND_SEC, corner),
+		_sparks("one_shot.sparks", corner, 125.0 * side, 9.0, 0.75, 60.0)]
+	# Kick-out wave on the escape side: crescent rotated to bulge outward, pushed ~10 screen px out (same end point as before).
+	layers += _hit_wave("one_shot.kick", t, GRIND_SEC, [-250.0 * side, -60.0], -90.0 * side, [-150.0 * side, 0.0], HIT_KICK_SCALE)
 	var label := "Left" if side < 0.0 else "Right"
 	return _preset("talent.wheel_to_wheel_grind_" + label.to_lower(), "Wheel to Wheel Grind " + label, "START_LOOP_END", [],
 		[{"id": t, "type": "LINEAR_PHASE", "frequency_hz": 1.0 / GRIND_SEC}], _moment(GRIND_SEC, layers))
@@ -230,20 +203,20 @@ func _hit_wave(id: String, source: String, seconds: float, offset: Array, rotati
 
 
 ## Moment flash: swells x1.15 at the peak, then shrinks to x0.8 while it lingers as a glow.
-func _hit_flash(id: String, source: String, seconds: float, offset: Array, scale := HIT_FLASH_SCALE) -> Dictionary:
+func _hit_flash(id: String, source: String, seconds: float, offset: Array) -> Dictionary:
 	var mods := _hit_opacity(id, source, seconds)
 	for axis in ["X", "Y"]:
 		mods.append(_mod("%s.swell_%s" % [id, axis.to_lower()], source, 0.0, HIT_PEAK_SEC / seconds, 0.9, 1.15, "TRANSFORM_SCALE_" + axis))
 		mods.append(_mod("%s.shrink_%s" % [id, axis.to_lower()], source, HIT_PEAK_SEC / seconds, HIT_FADE_END_SEC / seconds, 1.0, 0.8 / 1.15, "TRANSFORM_SCALE_" + axis))
-	return _sprite(id, "fx.wheel_to_wheel_contact_flash", "CENTER", offset, [scale, scale], "ADDITIVE", "OVER_VEHICLE", 5, 1.0, mods)
+	return _sprite(id, "fx.wheel_to_wheel_contact_flash", "CENTER", offset, [HIT_FLASH_SCALE, HIT_FLASH_SCALE], "ADDITIVE", "OVER_VEHICLE", 5, 1.0, mods)
 
 
 ## Lemon sparks (white-hot copy of the Furious Overtake spark, tinted): direction degrees clockwise from forward (0 forward, 90 right, 180 back).
 ## Hit v1: longer life at lower speed (about the same reach), a bit bigger.
-func _sparks(id: String, offset: Array, direction: float, count: float, life: float, spread: float, color: Array = LEMON, size := 1.0) -> Dictionary:
+func _sparks(id: String, offset: Array, direction: float, count: float, life: float, spread: float) -> Dictionary:
 	return _particle(id, "fx.wheel_to_wheel_spark", "CENTER", offset, "OVER_VEHICLE", "ADDITIVE", 8, {
-		"emission_mode": "BURST", "burst_count": count, "lifetime_seconds": life, "size_start": 120.0 * size, "size_end": 36.0 * size,
-		"alpha_start": 1.0, "alpha_end": 0.0, "color_rgba": color, "direction_degrees": fposmod(direction, 360.0),
+		"emission_mode": "BURST", "burst_count": count, "lifetime_seconds": life, "size_start": 120.0, "size_end": 36.0,
+		"alpha_start": 1.0, "alpha_end": 0.0, "color_rgba": LEMON, "direction_degrees": fposmod(direction, 360.0),
 		"spread_degrees": spread, "speed_min": 180.0, "speed_max": 380.0, "rotation_min_degrees": 0.0, "rotation_max_degrees": 360.0})
 
 

@@ -8,13 +8,6 @@
       "sha256": "8c7caa82d840b7bdd141e8fda34966c0d85662b0dacf2ca7d765b5ea4a9fb6ed"
     },
     {
-      "byte_size": 111705,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_pressure_arc_r",
-      "package_path": "assets/talent_wheel_to_wheel_pressure_arc_r.png",
-      "sha256": "cda7aab92180b32af7ac0d7da4fceebcb073cc06fec85361141c9e24261b50a9"
-    },
-    {
       "byte_size": 871,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.wheel_to_wheel_spark",
@@ -22,11 +15,25 @@
       "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
     },
     {
-      "byte_size": 48225,
+      "byte_size": 49906,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.wheel_to_wheel_spark_fan_r",
       "package_path": "assets/talent_wheel_to_wheel_spark_fan_r.png",
-      "sha256": "916f1eaf808e887c2822f8c96c0abd4c150e36a5d9291481a1d0df4acbd3d1c9"
+      "sha256": "574c6eb32898ec04b9dd95c32413482f8722a045d8ed8ed14b93ca61f1167349"
+    },
+    {
+      "byte_size": 87664,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.wheel_to_wheel_wave_body",
+      "package_path": "assets/talent_wheel_to_wheel_wave_body.png",
+      "sha256": "cbcfe7931429e2b2161c1c428943cc676935abe8b907681fab376635fb33f9eb"
+    },
+    {
+      "byte_size": 30848,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.wheel_to_wheel_wave_rim",
+      "package_path": "assets/talent_wheel_to_wheel_wave_rim.png",
+      "sha256": "bca68d712080a78b6e23c6efe1dcae0ba1992d8bf7889de4248aacbe2911c86a"
     }
   ],
   "files": [
@@ -36,29 +43,34 @@
       "sha256": "8c7caa82d840b7bdd141e8fda34966c0d85662b0dacf2ca7d765b5ea4a9fb6ed"
     },
     {
-      "byte_size": 111705,
-      "path": "assets/talent_wheel_to_wheel_pressure_arc_r.png",
-      "sha256": "cda7aab92180b32af7ac0d7da4fceebcb073cc06fec85361141c9e24261b50a9"
-    },
-    {
       "byte_size": 871,
       "path": "assets/talent_wheel_to_wheel_spark.png",
       "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
     },
     {
-      "byte_size": 48225,
+      "byte_size": 49906,
       "path": "assets/talent_wheel_to_wheel_spark_fan_r.png",
-      "sha256": "916f1eaf808e887c2822f8c96c0abd4c150e36a5d9291481a1d0df4acbd3d1c9"
+      "sha256": "574c6eb32898ec04b9dd95c32413482f8722a045d8ed8ed14b93ca61f1167349"
     },
     {
-      "byte_size": 16507,
+      "byte_size": 87664,
+      "path": "assets/talent_wheel_to_wheel_wave_body.png",
+      "sha256": "cbcfe7931429e2b2161c1c428943cc676935abe8b907681fab376635fb33f9eb"
+    },
+    {
+      "byte_size": 30848,
+      "path": "assets/talent_wheel_to_wheel_wave_rim.png",
+      "sha256": "bca68d712080a78b6e23c6efe1dcae0ba1992d8bf7889de4248aacbe2911c86a"
+    },
+    {
+      "byte_size": 23827,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "db291daca9ac742720d7e19f669557377e9cee5f022dd2c8494c5aa53f1981a4"
+      "sha256": "8dcf7cf1a090163c2dd8f4982fd62e93bef66e18758b621c9b2a9a7ca3caf014"
     },
     {
-      "byte_size": 15632,
+      "byte_size": 23073,
       "path": "source/talent.wheel_to_wheel_grind_right.vfx.json",
-      "sha256": "f88519d175f247e9161fb34d08d730d64631c98000b2a0d20df5e039df74ef69"
+      "sha256": "9d0a502d026ed5ce6835fb3baf43cec326f6b2da5245208d420e61fa7f41732c"
     }
   ],
   "package_format_version": 1,
@@ -83,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 16507,
+    "byte_size": 23827,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "db291daca9ac742720d7e19f669557377e9cee5f022dd2c8494c5aa53f1981a4",
+    "sha256": "8dcf7cf1a090163c2dd8f4982fd62e93bef66e18758b621c9b2a9a7ca3caf014",
     "version": 2
   },
   "source": {
-    "byte_size": 15632,
+    "byte_size": 23073,
     "path": "source/talent.wheel_to_wheel_grind_right.vfx.json",
-    "sha256": "f88519d175f247e9161fb34d08d730d64631c98000b2a0d20df5e039df74ef69"
+    "sha256": "9d0a502d026ed5ce6835fb3baf43cec326f6b2da5245208d420e61fa7f41732c"
   }
 }

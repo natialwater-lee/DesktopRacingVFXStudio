@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3fwga3gkm6n"
-path="res://.godot/imported/talent_shockwave_ground_rings.png-7794e020ae1fb1c782ef5894af9bc138.ctex"
+uid="uid://5eb3141cp2qs"
+path="res://.godot/imported/talent_sandwich_escape_chevron.png-405fde467e5eed6382fe31cfae5257f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/talent_shockwave_ground_rings.png"
-dest_files=["res://.godot/imported/talent_shockwave_ground_rings.png-7794e020ae1fb1c782ef5894af9bc138.ctex"]
+source_file="res://exports/packages/talent.sandwich_escape/assets/talent_sandwich_escape_chevron.png"
+dest_files=["res://.godot/imported/talent_sandwich_escape_chevron.png-405fde467e5eed6382fe31cfae5257f1.ctex"]
 
 [params]
 

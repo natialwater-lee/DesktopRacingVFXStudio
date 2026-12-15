@@ -1,18 +1,11 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 111835,
+      "byte_size": 871,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_pressure_arc_l",
-      "package_path": "assets/talent_wheel_to_wheel_pressure_arc_l.png",
-      "sha256": "ba4e76796f365c1e834167d963775d517831a729f76222ad9d2f0b330a6b080e"
-    },
-    {
-      "byte_size": 111705,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_pressure_arc_r",
-      "package_path": "assets/talent_wheel_to_wheel_pressure_arc_r.png",
-      "sha256": "cda7aab92180b32af7ac0d7da4fceebcb073cc06fec85361141c9e24261b50a9"
+      "logical_id": "fx.wheel_to_wheel_spark",
+      "package_path": "assets/talent_wheel_to_wheel_spark.png",
+      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
     },
     {
       "byte_size": 14665,
@@ -45,14 +38,9 @@
   ],
   "files": [
     {
-      "byte_size": 111835,
-      "path": "assets/talent_wheel_to_wheel_pressure_arc_l.png",
-      "sha256": "ba4e76796f365c1e834167d963775d517831a729f76222ad9d2f0b330a6b080e"
-    },
-    {
-      "byte_size": 111705,
-      "path": "assets/talent_wheel_to_wheel_pressure_arc_r.png",
-      "sha256": "cda7aab92180b32af7ac0d7da4fceebcb073cc06fec85361141c9e24261b50a9"
+      "byte_size": 871,
+      "path": "assets/talent_wheel_to_wheel_spark.png",
+      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
     },
     {
       "byte_size": 14665,
@@ -75,14 +63,14 @@
       "sha256": "bca68d712080a78b6e23c6efe1dcae0ba1992d8bf7889de4248aacbe2911c86a"
     },
     {
-      "byte_size": 34407,
+      "byte_size": 38036,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "579d4ef5c082d705f36779536ed192f4592f48ca9bfe40fb8c7e9d49b17f8662"
+      "sha256": "9dc4dcf81f40d75a0af4dbd2078896970c5c68f2144dd80d91ee6ace00c48f2c"
     },
     {
-      "byte_size": 32959,
+      "byte_size": 36533,
       "path": "source/talent.wheel_to_wheel.vfx.json",
-      "sha256": "d7e2987a7c570d372335a4d4a49f39439ab7b8c8c247e84f434e616b015218a2"
+      "sha256": "89628493c2fd8736bd675bf517cd15290cd8c9e494dddbc90d41a0418bf8d9b0"
     }
   ],
   "package_format_version": 1,
@@ -97,7 +85,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 13,
+      "CORE": 14,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -107,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 34407,
+    "byte_size": 38036,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "579d4ef5c082d705f36779536ed192f4592f48ca9bfe40fb8c7e9d49b17f8662",
+    "sha256": "9dc4dcf81f40d75a0af4dbd2078896970c5c68f2144dd80d91ee6ace00c48f2c",
     "version": 2
   },
   "source": {
-    "byte_size": 32959,
+    "byte_size": 36533,
     "path": "source/talent.wheel_to_wheel.vfx.json",
-    "sha256": "d7e2987a7c570d372335a4d4a49f39439ab7b8c8c247e84f434e616b015218a2"
+    "sha256": "89628493c2fd8736bd675bf517cd15290cd8c9e494dddbc90d41a0418bf8d9b0"
   }
 }
