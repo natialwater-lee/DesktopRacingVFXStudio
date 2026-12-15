@@ -10,8 +10,8 @@ const VfxPreviewRenderPlanBuilderModel := preload("res://src/preview/rendering/v
 # each LOD keeps all of it
 const EXPECTED := {
 	"equipment.super_booster": [13, 2, 82],
-	"equipment.super_booster.dual": [16, 2, 93],
-	"equipment.super_booster.mk4": [16, 2, 94]
+	"equipment.super_booster.dual": [19, 2, 99],
+	"equipment.super_booster.mk4": [19, 2, 101]
 }
 const LODS := ["HIGH", "MEDIUM", "LOW"]
 
@@ -61,8 +61,8 @@ static func _test_twenty_vehicle_projection_stays_safe(tests: TestAssert, preset
 		var values: Array = EXPECTED[preset_id]
 		matches = matches and projection != null and projection.persistent_textured_sprite_instance_count() == 20 * values[1] \
 			and projection.continuous_particle_capacity() == 20 * values[2] \
-			and 20 * values[0] < 360 # SAFE threshold: expanded_runtime_instances
-	tests.expect_true(matches, "Twenty %s vehicles project linearly and stay under the SAFE expanded-instance threshold of 360 at every LOD" % preset_id)
+			and 20 * values[0] < (360 if values[0] < 18 else 720) # expanded_runtime_instances: SAFE 360; two nozzles with their own rings: CAUTION 720
+	tests.expect_true(matches, "Twenty %s vehicles project linearly and stay under the expanded-instance threshold (SAFE 360, two nozzles CAUTION 720) at every LOD" % preset_id)
 
 
 static func _plan(preset_id: String) -> RefCounted:

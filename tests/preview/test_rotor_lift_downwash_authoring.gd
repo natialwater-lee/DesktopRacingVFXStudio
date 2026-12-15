@@ -12,7 +12,7 @@ const VfxPreviewRendererFactoryModel := preload("res://src/preview/rendering/vfx
 
 # Fan hubs of the Game equipment sprite: 256px frame x (512 / 256) x runtime scale 1.25.
 const FANS := {"l": Vector2(-187.5, 0.0), "r": Vector2(187.5, 0.0)}
-# Batch 4-B: the downwash hits the road. Short air ripples run out right under each fan; nothing stays behind.
+# Batch 4-B: the downwash hits the road. Rings and dust spread under the car and, left behind, on the road.
 
 
 static func run(tests: TestAssert) -> void:
@@ -34,14 +34,12 @@ static func run(tests: TestAssert) -> void:
 		for tick in 120:
 			runtime.advance(1.0 / 60.0, {"preview_time": (tick + 1) / 60.0})
 			if tick >= 60:
-				var rings := _packets(runtime.draw_packets(), "loop.ring_l") + _packets(runtime.draw_packets(), "loop.soft_l")
+				var rings := _packets(runtime.draw_packets(), "loop.ring_l") + _packets(runtime.draw_packets(), "loop.road_ring_l")
 				fewest = mini(fewest, rings.size())
 	for layer in phases.get("loop", {}).get("layers", []):
-		if layer.type == "PARTICLE":
-			placed = placed and layer.get("space_mode", "VEHICLE_LOCAL") == "VEHICLE_LOCAL"
+		if str(layer.id).contains("ring"):
 			widest = maxf(widest, float(layer.parameters.emission_rate_per_second))
-	tests.expect_true(placed, "Rotor Lift leaves nothing on the road behind the car")
-	tests.expect_true(fewest >= 2 and widest < 8.0, "At least two air ripples per fan are always on their way out, released under 8 a second (got %d, %.1f)" % [fewest, widest])
+	tests.expect_true(fewest >= 3 and widest < 8.0, "At least three air rings per fan are always on their way out, released under 8 a second (got %d, %.1f)" % [fewest, widest])
 
 
 static func _data() -> Dictionary:

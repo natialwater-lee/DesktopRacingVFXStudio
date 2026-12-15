@@ -18,7 +18,7 @@ static func run(tests: TestAssert) -> void:
 	var policy_result: VfxResult = policy_script.new().load(_registry()) if policy_script != null else VfxResult.failure([])
 	var matches: bool = plan_result.success and policy_result.success and filter_script != null and analyzer_script != null and projection_script != null and scenario_script != null
 	var scenario = scenario_script.new("20x1_rotor_lift", 20, 1, "VEHICLE_STRESS", "STEADY_LOOP") if scenario_script != null else null
-	var expected := {"HIGH": [7, 3, 15, 140, 60, 300], "MEDIUM": [7, 3, 15, 140, 60, 300], "LOW": [7, 3, 15, 140, 60, 300]}
+	var expected := {"HIGH": [11, 3, 75, 220, 60, 1500], "MEDIUM": [11, 3, 75, 220, 60, 1500], "LOW": [11, 3, 75, 220, 60, 1500]}
 	for level in expected:
 		var filtered: VfxResult = filter_script.new().filter(plan_result.value, level, policy_result.value) if matches else VfxResult.failure([])
 		var budget: VfxResult = analyzer_script.new(_registry()).analyze(filtered.value, {"anchors": {"CENTER": [0.0, 0.0]}}, "STEADY_LOOP") if filtered.success else VfxResult.failure([])
@@ -26,7 +26,7 @@ static func run(tests: TestAssert) -> void:
 		var projection: Variant = projection_script.new().project([workload], scenario) if workload != null and scenario != null else null
 		var values: Array = expected[level]
 		matches = matches and workload != null and projection != null and workload.expanded_instance_count() == values[0] and workload.persistent_textured_sprite_instance_count() == values[1] and workload.continuous_particle_capacity() == values[2] and projection.expanded_instance_count() == values[3] and projection.persistent_textured_sprite_instance_count() == values[4] and projection.continuous_particle_capacity() == values[5]
-	tests.expect_true(matches, "Rotor Lift runs 3 sprites and 4 emitters (15 particles at most) at every LOD; 20 cars stay under the SAFE 360 instances")
+	tests.expect_true(matches, "Rotor Lift runs 3 sprites and 8 emitters (75 particles at most) at every LOD; 20 cars stay under the SAFE 360 instances")
 
 
 static func _registry() -> RefCounted:

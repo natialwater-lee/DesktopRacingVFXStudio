@@ -15,7 +15,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "end.ring",
+          "id": "end.ring_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -41,10 +41,10 @@
             "lifetime_seconds": 0.7,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 705.2,
+            "size_end": 528.9,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 172.0,
+            "size_start": 129.0,
             "speed_max": 402.5,
             "speed_min": 297.5,
             "spread_degrees": 0.0,
@@ -55,7 +55,64 @@
           "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
+              -74.6600036621094,
+              120.669998168945
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "REAR_CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.ring_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
               0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 1.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.7,
+            "rotation_max_degrees": 7.0,
+            "rotation_min_degrees": -7.0,
+            "size_end": 528.9,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 129.0,
+            "speed_max": 402.5,
+            "speed_min": 297.5,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.booster_blast_ring_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              72.879997253418,
               120.669998168945
             ],
             "rotation_degrees": 0.0,
@@ -533,7 +590,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.burst_ring",
+          "id": "loop.burst_ring_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -559,10 +616,10 @@
             "lifetime_seconds": 0.6,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 619.2,
+            "size_end": 464.4,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 180.6,
+            "size_start": 135.45,
             "speed_max": 483.0,
             "speed_min": 357.0,
             "spread_degrees": 0.0,
@@ -573,7 +630,64 @@
           "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
+              -74.6600036621094,
+              120.669998168945
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "REAR_CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.burst_ring_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
               0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 1.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.6,
+            "rotation_max_degrees": 7.0,
+            "rotation_min_degrees": -7.0,
+            "size_end": 464.4,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 135.45,
+            "speed_max": 483.0,
+            "speed_min": 357.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.booster_blast_ring_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              72.879997253418,
               120.669998168945
             ],
             "rotation_degrees": 0.0,
@@ -651,7 +765,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.rings",
+          "id": "loop.rings_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -678,10 +792,10 @@
             "max_particles": 4.0,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 412.8,
+            "size_end": 309.6,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 129.0,
+            "size_start": 96.75,
             "speed_max": 552.0,
             "speed_min": 408.0,
             "spread_degrees": 0.0,
@@ -692,7 +806,7 @@
           "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
-              0.0,
+              -74.6600036621094,
               110.669998168945
             ],
             "rotation_degrees": 0.0,
@@ -709,7 +823,7 @@
           ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.rings_big",
+          "id": "loop.rings_big_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -736,10 +850,10 @@
             "max_particles": 2.0,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 584.8,
+            "size_end": 438.6,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 172.0,
+            "size_start": 129.0,
             "speed_max": 483.0,
             "speed_min": 357.0,
             "spread_degrees": 0.0,
@@ -750,7 +864,123 @@
           "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
+              -74.6600036621094,
+              110.669998168945
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "REAR_CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.rings_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
               0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 5.1,
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.55,
+            "max_particles": 4.0,
+            "rotation_max_degrees": 7.0,
+            "rotation_min_degrees": -7.0,
+            "size_end": 309.6,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 96.75,
+            "speed_max": 552.0,
+            "speed_min": 408.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.booster_blast_ring_b"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              72.879997253418,
+              110.669998168945
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "REAR_CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.rings_big_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 0.9,
+            "emitter": {
+              "shape": "POINT"
+            },
+            "lifetime_seconds": 0.7,
+            "max_particles": 2.0,
+            "rotation_max_degrees": 7.0,
+            "rotation_min_degrees": -7.0,
+            "size_end": 438.6,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 129.0,
+            "speed_max": 483.0,
+            "speed_min": 357.0,
+            "spread_degrees": 0.0,
+            "sprite_asset_ref": "fx.booster_blast_ring_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 4.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              72.879997253418,
               110.669998168945
             ],
             "rotation_degrees": 0.0,

@@ -34,13 +34,6 @@
       "logical_id": "fx.talent_impact_ember",
       "package_path": "assets/talent_impact_ember.png",
       "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
-    },
-    {
-      "byte_size": 19297,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.tire_barrier_grip_ring",
-      "package_path": "assets/tire_barrier_grip_ring.png",
-      "sha256": "1e5653b9dcb53b7e5b9e9672bc1dc4877b31cb1957580b984ab56cfacfdb4dbd"
     }
   ],
   "files": [
@@ -70,19 +63,14 @@
       "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 19297,
-      "path": "assets/tire_barrier_grip_ring.png",
-      "sha256": "1e5653b9dcb53b7e5b9e9672bc1dc4877b31cb1957580b984ab56cfacfdb4dbd"
-    },
-    {
-      "byte_size": 69003,
+      "byte_size": 54615,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "7850971b232f6fd4a71d1d551ecb59b96485db68901b58ae2ad967cfdb5fd82d"
+      "sha256": "eb32695c4b4376b4576bed7e9ac947eeb748c9c5142edc6f64fb24f693a9fcfc"
     },
     {
-      "byte_size": 64120,
+      "byte_size": 51292,
       "path": "source/equipment.tire_barrier.grip_field.vfx.json",
-      "sha256": "73d3c983d76df3323c9d8b1ea3ab3250c5a4830ba30a1e5d68074dcdbe2a1b04"
+      "sha256": "73b0050bc740085b99ef8d2d00da5957dbfef00b361b7358e39c67496ee5a892"
     }
   ],
   "package_format_version": 1,
@@ -97,7 +85,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 32,
+      "CORE": 24,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -107,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 69003,
+    "byte_size": 54615,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "7850971b232f6fd4a71d1d551ecb59b96485db68901b58ae2ad967cfdb5fd82d",
+    "sha256": "eb32695c4b4376b4576bed7e9ac947eeb748c9c5142edc6f64fb24f693a9fcfc",
     "version": 2
   },
   "source": {
-    "byte_size": 64120,
+    "byte_size": 51292,
     "path": "source/equipment.tire_barrier.grip_field.vfx.json",
-    "sha256": "73d3c983d76df3323c9d8b1ea3ab3250c5a4830ba30a1e5d68074dcdbe2a1b04"
+    "sha256": "73b0050bc740085b99ef8d2d00da5957dbfef00b361b7358e39c67496ee5a892"
   }
 }
