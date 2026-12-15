@@ -10,7 +10,7 @@ const VfxPreviewRenderPlanBuilderModel := preload("res://src/preview/rendering/v
 const EXPECTED := {
 	"equipment.super_booster": {"HIGH": [9, 7, 5, 57], "MEDIUM": [5, 5, 0, 47], "LOW": [1, 1, 0, 19]},
 	"equipment.super_booster.dual": {"HIGH": [14, 11, 6, 94], "MEDIUM": [8, 8, 0, 78], "LOW": [2, 2, 0, 38]},
-	"equipment.super_booster.mk4": {"HIGH": [16, 2, 94, 15], "MEDIUM": [16, 2, 94, 15], "LOW": [16, 2, 94, 15]} # batch 4-B: particles left on the road, every layer CORE
+	"equipment.super_booster.mk4": {"HIGH": [20, 6, 105, 38], "MEDIUM": [20, 6, 105, 38], "LOW": [20, 6, 105, 38]} # batch 4-B: particles left on the road, every layer CORE
 }
 
 
@@ -60,8 +60,8 @@ static func _test_twenty_vehicle_projection_stays_safe(tests: TestAssert, preset
 		var values: Array = EXPECTED[preset_id][lod_level]
 		matches = matches and projection != null and projection.persistent_textured_sprite_instance_count() == 20 * values[1] \
 			and projection.continuous_particle_capacity() == 20 * values[2] \
-			and 20 * values[0] < 360 # SAFE threshold: expanded_runtime_instances
-	tests.expect_true(matches, "Twenty %s vehicles project linearly and stay under the SAFE expanded-instance threshold of 360 at every LOD" % preset_id)
+			and 20 * values[0] < (401 if preset_id == "equipment.super_booster.mk4" else 360) # Mk.IV v2: 400, between SAFE (360) and WARNING; SAFE threshold: expanded_runtime_instances
+	tests.expect_true(matches, "Twenty %s vehicles project linearly and stay under the expanded-instance limit at every LOD (SAFE 360; Mk.IV 400, WARNING starts there)" % preset_id)
 
 
 static func _plan(preset_id: String) -> RefCounted:

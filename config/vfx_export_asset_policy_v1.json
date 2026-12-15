@@ -681,6 +681,18 @@
       "source_path": "res://assets/vfx/talent_road_glow_blue.png",
       "package_file_name": "talent_road_glow_blue.png"
     },
+    "fx.booster_jet_long": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_jet_long.png",
+      "package_file_name": "booster_jet_long.png"
+    },
+    "fx.booster_heat_mark": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_heat_mark.png",
+      "package_file_name": "booster_heat_mark.png"
+    },
     "fx.booster_flame_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

@@ -18,7 +18,7 @@ const TEXTURE_IDS := [
 const DEPENDENCIES := {
 	"equipment.super_booster": ["fx.super_booster_bolt", "fx.super_booster_charge_ring", "fx.super_booster_envelope", "fx.super_booster_flare", "fx.super_booster_jet_single", "fx.super_booster_shock_arc"],
 	"equipment.super_booster.dual": ["fx.super_booster_bolt", "fx.super_booster_charge_ring", "fx.super_booster_envelope", "fx.super_booster_flare", "fx.super_booster_jet_twin", "fx.super_booster_shock_arc"],
-	"equipment.super_booster.mk4": ["fx.booster_blast_ring_a", "fx.booster_blast_ring_b", "fx.booster_flame_a", "fx.booster_flame_b", "fx.energy_mist_a", "fx.energy_mist_b", "fx.energy_streak_b", "fx.road_glow_blue", "fx.super_booster_flare", "fx.talent_impact_aura", "fx.talent_impact_ember"]
+	"equipment.super_booster.mk4": ["fx.booster_blast_ring_a", "fx.booster_blast_ring_b", "fx.booster_flame_a", "fx.booster_flame_b", "fx.booster_heat_mark", "fx.booster_jet_long", "fx.energy_mist_a", "fx.energy_mist_b", "fx.road_glow_blue", "fx.super_booster_flare", "fx.talent_impact_aura", "fx.talent_impact_ember"]
 }
 
 
@@ -59,10 +59,9 @@ static func _test_compiles_to_runtime_definition_v2_without_writer(tests: TestAs
 			or (preset_id == "equipment.super_booster.mk4" and str(dependency.get("package_path", "")) == "assets/talent_%s.png" % str(dependency.get("logical_id", "")).trim_prefix("fx.")))
 	var runtime_inputs: Array = runtime.get("runtime_inputs", []) if runtime is Dictionary else []
 	var sources: Array = runtime.get("runtime_modulation_sources", []) if runtime is Dictionary else []
-	var v2: bool = preset_id == "equipment.super_booster.mk4" # batch 4-B: no turn input, nothing bends
-	var clock_ok := v2
+	var clock_ok := false
 	for source in sources:
-		clock_ok = clock_ok or (source.get("id") == "time.clock" and source.get("type") == "LINEAR_PHASE" and is_equal_approx(float(source.get("frequency_hz", 0.0)), 0.05))
+		clock_ok = clock_ok or (source.get("id") in ["time.clock", "source.clock"] and source.get("type") == "LINEAR_PHASE" and is_equal_approx(float(source.get("frequency_hz", 0.0)), 0.05))
 	var bend_layers := 0
 	var bend_ok := true
 	if runtime is Dictionary:
@@ -76,10 +75,10 @@ static func _test_compiles_to_runtime_definition_v2_without_writer(tests: TestAs
 		and runtime is Dictionary and runtime.get("runtime_definition_version") == 2 \
 		and manifest.get("runtime_definition", {}).get("version") == 2 \
 		and manifest.get("runtime_definition", {}).get("path") == "runtime/vfx_runtime_definition_v2.json" \
-		and (runtime_inputs.is_empty() if v2 else runtime_inputs == [{"name": "turn_rate_normalized", "value_type": "number", "default": 0.0, "minimum": -1.0, "maximum": 1.0}]) \
-		and manifest.get("requirements", {}).get("runtime_inputs", []) == ([] if v2 else ["turn_rate_normalized"]) \
+		and runtime_inputs == [{"name": "turn_rate_normalized", "value_type": "number", "default": 0.0, "minimum": -1.0, "maximum": 1.0}] \
+		and manifest.get("requirements", {}).get("runtime_inputs", []) == ["turn_rate_normalized"] \
 		and clock_ok and logical_ids == DEPENDENCIES[preset_id] and package_paths_ok \
-		and (bend_layers > 0) != v2 and bend_ok and not first.value.runtime_text().contains("res://"),
+		and bend_layers > 0 and bend_ok and not first.value.runtime_text().contains("res://"),
 		"%s compile-only output is deterministic Runtime Definition v2 with the one-shot clock source, bendable flame layers and exactly its own texture dependencies" % preset_id
 	)
 
