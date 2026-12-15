@@ -28,7 +28,7 @@ static func run(t: TestAssert) -> void:
 	var waves := loop.filter(func(l: Dictionary) -> bool: return str(l.id).begins_with("loop.wave_"))
 	var rates := {}
 	for l in waves: rates[l.parameters.emission_rate_per_second] = true
-	t.expect_true(main.lifecycle.mode == "START_LOOP_END" and main.runtime_inputs.is_empty() and loop.size() == 7 and waves.size() == 4 and rates.size() == 4 \
+	t.expect_true(main.lifecycle.mode == "START_LOOP_END" and main.runtime_inputs.is_empty() and loop.size() == 5 and waves.size() == 4 and rates.size() == 4 \
 		and waves.all(func(l: Dictionary) -> bool: return l.space_mode == "VEHICLE_FOLLOW_WORLD_TRAIL" and is_equal_approx(l.parameters.direction_degrees, 270.0 if float(l.transform.offset[0]) < 0.0 else 90.0)),
 		"Wheel to Wheel LOOP pushes air waves out of both sides and leaves them on the road")
 	var moments_ok := true
@@ -41,9 +41,9 @@ static func run(t: TestAssert) -> void:
 	var r_sparks := _layer(right, "one_shot.sparks")
 	t.expect_true(float(l_sparks.transform.offset[0]) < 0.0 and float(r_sparks.transform.offset[0]) > 0.0 and l_sparks.space_mode == "VEHICLE_FOLLOW_WORLD_TRAIL" \
 		and is_equal_approx(l_sparks.parameters.direction_degrees + r_sparks.parameters.direction_degrees, 360.0), "Grind left/right mirror: sparks on the opponent's side")
-	var expected := {"talent.wheel_to_wheel": ["fx.air_wave_a", "fx.air_wave_b", "fx.race_road_smoke_puff", "fx.road_glow_white"],
+	var expected := {"talent.wheel_to_wheel": ["fx.air_wave_a", "fx.air_wave_b", "fx.road_glow_white"],
 		"talent.wheel_to_wheel_surge": ["fx.wheel_to_wheel_contact_flash", "fx.wheel_to_wheel_spark", "fx.wheel_to_wheel_wave_body", "fx.wheel_to_wheel_wave_rim"],
-		"talent.wheel_to_wheel_grind_left": ["fx.air_wave_a", "fx.race_road_smoke_puff", "fx.talent_impact_aura", "fx.talent_impact_ember", "fx.wheel_to_wheel_contact_flash"]}
+		"talent.wheel_to_wheel_grind_left": ["fx.air_wave_a", "fx.talent_impact_aura", "fx.talent_impact_ember", "fx.wheel_to_wheel_contact_flash"]}
 	var ok := true
 	for id in expected:
 		var plan: VfxResult = Export.new().validate_saved_source(DIR + id + ".vfx.json")

@@ -15,13 +15,6 @@
       "sha256": "06b682d0bc021fbd98038ed0840d08b1645fc25140a01d8c63d3da53a25478a2"
     },
     {
-      "byte_size": 21494,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.energy_mist_a",
-      "package_path": "assets/talent_energy_mist_a.png",
-      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
-    },
-    {
       "byte_size": 315785,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.shockwave_ground_rings",
@@ -62,11 +55,6 @@
       "sha256": "06b682d0bc021fbd98038ed0840d08b1645fc25140a01d8c63d3da53a25478a2"
     },
     {
-      "byte_size": 21494,
-      "path": "assets/talent_energy_mist_a.png",
-      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
-    },
-    {
       "byte_size": 14207,
       "path": "assets/talent_impact_aura.png",
       "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
@@ -87,14 +75,14 @@
       "sha256": "04e02fffb299464949986a092c251f17bac02966b6405ffc6db36fc93a3c36a5"
     },
     {
-      "byte_size": 18781,
+      "byte_size": 16843,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "30fa673bbee1b6f5b05019dc1e33c0271aaa34bc8f9aebdbe0535ce935f3b772"
+      "sha256": "da263afd260e5c2d81fd3c4d1e84377129babe9df0ecf40bd9f277e115c0efb1"
     },
     {
-      "byte_size": 16978,
+      "byte_size": 15194,
       "path": "source/talent.shockwave.vfx.json",
-      "sha256": "42f067b71cba2c47ffbbd7b9d7bf1972e9410476179cb6a2b19a5869bc3dc768"
+      "sha256": "0f87b4c408bd7a909198f4cf169a3e9794a5889e1de5a8bb11154730e523f96e"
     }
   ],
   "package_format_version": 1,
@@ -109,7 +97,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 10,
+      "CORE": 9,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -119,14 +107,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 18781,
+    "byte_size": 16843,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "30fa673bbee1b6f5b05019dc1e33c0271aaa34bc8f9aebdbe0535ce935f3b772",
+    "sha256": "da263afd260e5c2d81fd3c4d1e84377129babe9df0ecf40bd9f277e115c0efb1",
     "version": 2
   },
   "source": {
-    "byte_size": 16978,
+    "byte_size": 15194,
     "path": "source/talent.shockwave.vfx.json",
-    "sha256": "42f067b71cba2c47ffbbd7b9d7bf1972e9410476179cb6a2b19a5869bc3dc768"
+    "sha256": "0f87b4c408bd7a909198f4cf169a3e9794a5889e1de5a8bb11154730e523f96e"
   }
 }

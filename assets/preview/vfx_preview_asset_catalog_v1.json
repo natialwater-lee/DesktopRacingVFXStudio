@@ -463,6 +463,14 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_air_wave_b.png"
     },
+    "fx.wake_arm_l": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_wake_arm_l.png"
+    },
+    "fx.wake_arm_r": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_wake_arm_r.png"
+    },
     "fx.light_beam": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_light_beam.png"

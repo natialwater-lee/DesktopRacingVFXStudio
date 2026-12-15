@@ -15,13 +15,6 @@
       "sha256": "12f774853ecc36d82eacc0194d91a1006fecc1b2d1876b0ad55e03eb55d60899"
     },
     {
-      "byte_size": 72582,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.race_road_smoke_puff",
-      "package_path": "assets/race_road_smoke_puff.png",
-      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
-    },
-    {
       "byte_size": 15435,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.road_glow_white",
@@ -30,11 +23,6 @@
     }
   ],
   "files": [
-    {
-      "byte_size": 72582,
-      "path": "assets/race_road_smoke_puff.png",
-      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
-    },
     {
       "byte_size": 25613,
       "path": "assets/talent_air_wave_a.png",
@@ -51,14 +39,14 @@
       "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
     },
     {
-      "byte_size": 35154,
+      "byte_size": 27653,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "910c85eb943f40f5e31fb453ce0aa343e6e28f3ffdfb4a95eeb434b9901ac420"
+      "sha256": "9d6c7412006d16a898d99f9af2cbeb7f20510f7445a9d8168d13240715cf9ff7"
     },
     {
-      "byte_size": 32279,
+      "byte_size": 25394,
       "path": "source/talent.wheel_to_wheel.vfx.json",
-      "sha256": "560656cc294a965a2ec05a5dad7833323561cdd8bd7704a24dcc444325ce687e"
+      "sha256": "b76218912df5378f3e19ac5a8459fa0a9ea6774cccf3b2d00c35c15d6efc6055"
     }
   ],
   "package_format_version": 1,
@@ -73,7 +61,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 18,
+      "CORE": 14,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -83,14 +71,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 35154,
+    "byte_size": 27653,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "910c85eb943f40f5e31fb453ce0aa343e6e28f3ffdfb4a95eeb434b9901ac420",
+    "sha256": "9d6c7412006d16a898d99f9af2cbeb7f20510f7445a9d8168d13240715cf9ff7",
     "version": 2
   },
   "source": {
-    "byte_size": 32279,
+    "byte_size": 25394,
     "path": "source/talent.wheel_to_wheel.vfx.json",
-    "sha256": "560656cc294a965a2ec05a5dad7833323561cdd8bd7704a24dcc444325ce687e"
+    "sha256": "b76218912df5378f3e19ac5a8459fa0a9ea6774cccf3b2d00c35c15d6efc6055"
   }
 }

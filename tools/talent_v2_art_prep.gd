@@ -2,7 +2,7 @@ extends SceneTree
 # Soft art for the talent effects of VFX batch 4-A v2 (2026-12-16), mist and streaks white so every talent tints them. Run:
 #   godot --headless --path <studio> --script res://tools/talent_v2_art_prep.gd
 # Painted from noise: energy_mist_a/b (round soft cloud), energy_streak_a/b/c (thick wavy band of energy along Y, soft ends).
-# road_glow_*: wide soft light. air_wave_a/b: pushed air. light_beam: straight light. Made from existing blue art: bolt_red_a..e and bolt_blue_a..e (electric arcs, white core).
+# road_glow_*: wide soft light. air_wave_a/b: pushed air. light_beam: straight light. wake_arm_l/r: one arm of a bow wave, apex at the top. Made from existing blue art: bolt_red_a..e and bolt_blue_a..e (electric arcs, white core).
 const OUT := "res://assets/vfx/"
 const BOLTS := [["talent_bolt_red_a", "super_booster_bolt", Rect2(0, 0, 1, 1)],
 	["talent_bolt_red_b", "talent_energy_conversion_rear_arc_a", Rect2(0, 0, 0.5, 1)], ["talent_bolt_red_c", "talent_energy_conversion_rear_arc_a", Rect2(0.5, 0, 0.5, 1)],
@@ -32,6 +32,8 @@ func _init() -> void:
 	_paint("talent_road_glow_blue", Vector2i(256, 256), _glow, Color(0.2, 0.5, 1.0))
 	_paint("talent_air_wave_a", Vector2i(192, 384), _air_wave.bind(5.0))
 	_paint("talent_air_wave_b", Vector2i(192, 384), _air_wave.bind(33.0))
+	_paint("talent_wake_arm_l", Vector2i(384, 384), func(uv: Vector2) -> float: return _wake_arm(Vector2(1.0 - uv.x, uv.y)))
+	_paint("talent_wake_arm_r", Vector2i(384, 384), _wake_arm)
 	_paint("talent_light_beam", Vector2i(128, 512), _beam)
 	for row in BOLTS:
 		_bolt(row[0], row[1], row[2])
@@ -59,6 +61,16 @@ func _air_wave(uv: Vector2, seed: float) -> float:
 	var puff := clampf(_cloud.get_noise_3d(uv.x * 4.0, uv.y * 6.0, seed) * 0.9 + 0.55, 0.0, 1.0)
 	var body := exp(-maxf(inside, 0.0) / 0.3) * 0.95 * puff * smoothstep(-0.05, 0.02, inside)
 	return clampf(edge * (0.6 + 0.4 * puff) + body, 0.0, 1.0) * taper * (1.0 - smoothstep(0.85, 1.0, uv.x))
+
+
+## The right arm of a bow wave: starts at the top left (the bow), runs down to the right. Sharp bright outer lip, soft foam inside.
+func _wake_arm(uv: Vector2) -> float:
+	var inside := 0.1 + 0.8 * pow(uv.y, 0.85) + _warp.get_noise_2d(uv.y * 3.0, 17.0) * 0.05 - uv.x
+	var ends := smoothstep(0.0, 0.07, uv.y) * (1.0 - smoothstep(0.5, 1.0, uv.y))
+	var foam := clampf(_cloud.get_noise_3d(uv.x * 5.0, uv.y * 5.0, 71.0) * 0.9 + 0.55, 0.0, 1.0)
+	var lip := exp(-pow(inside / 0.07, 2.0))
+	var body := exp(-maxf(inside, 0.0) / 0.26) * 1.1 * foam * smoothstep(-0.03, 0.02, inside)
+	return clampf(lip + body, 0.0, 1.0) * ends * smoothstep(0.0, 0.06, uv.x) * (1.0 - smoothstep(0.92, 1.0, uv.x))
 
 
 ## A straight beam of light along Y: hot thin core, soft thick edge, long tapered ends.

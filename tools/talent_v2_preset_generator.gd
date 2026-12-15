@@ -7,7 +7,7 @@ extends SceneTree
 #   3 particles    embers, sparks and mist that stay on the road (VEHICLE_FOLLOW_WORLD_TRAIL), random size / speed / turn
 #   4 variety      several pictures and layers with different rates, so no pattern repeats
 # Each talent moves in its own way: Solo Run / Furious Overtake flow, Wheel to Wheel pushes air sideways, Sandwich Escape
-# shoots straight lines, Shockwave spreads rings once on the road, the car it hit flickers with blue electricity.
+# opens a bow wave, Shockwave spreads rings once around the car, the car it hit flickers with blue electricity.
 # CURVE_FLOW packages hold LOOP ribbons only, so each talent is two packages started and ended together by the Game:
 #   talent.solo_run.static_ribbon (ribbons) + talent.solo_run_aura        (everything else, START and END)
 #   talent.furious_overtake (everything else, START and END)       + talent.furious_overtake_flow (ribbons, red)
@@ -195,19 +195,15 @@ func _embers(id: String, count: float, life: float, slow: float, fast: float) ->
 
 func _wheel() -> Dictionary:
 	var start := [
-		_glow("start.body", Vector2.ZERO, Vector2(780, 1020), 0, 1.0, "fx.road_glow_white", [_tm("start.body.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)]),
-		_once("start.puffs", "fx.race_road_smoke_puff", Vector2(0.0, 60.0), 1, 8.0, 1.2, _puff(0.5, [330.0, 420.0]), "ALPHA")]
+		_glow("start.body", Vector2.ZERO, Vector2(780, 1020), 0, 1.0, "fx.road_glow_white", [_tm("start.body.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)])]
 	var loop := [_glow("loop.body", Vector2.ZERO, Vector2(780, 1020), 0, 1.0, "fx.road_glow_white", _breathe("loop.body", 0.55))]
-	var end := [_once("end.puffs", "fx.race_road_smoke_puff", Vector2(0.0, 120.0), 1, 6.0, 1.0, _puff(0.45, [320.0, 380.0]), "ALPHA")]
-	for side in [["l", -1.0, 4.3, 3.1, 5.3], ["r", 1.0, 3.7, 3.4, 4.9]]:
+	var end := []
+	for side in [["l", -1.0, 4.3, 3.1], ["r", 1.0, 3.7, 3.4]]:
 		var at := Vector2(80.0 * side[1], -130.0) # front wheels: the car drives past each wave
 		start.append(_once("start.wave_" + side[0], "fx.air_wave_a", at, 3, 3.0, 0.75, _air(side[1], 1.0, 210.0, 520.0, 380.0, 950.0)))
 		for phase in [["start", start], ["loop", loop]]: # wave after wave from the first moment on
 			phase[1].append(_world("%s.wave_%s_a" % [phase[0], side[0]], "fx.air_wave_a", at, 3, side[2], 0.85, _air(side[1], 1.0, 190.0, 400.0, 330.0, 560.0)))
 			phase[1].append(_world("%s.wave_%s_b" % [phase[0], side[0]], "fx.air_wave_b", at, 3, side[3], 1.0, _air(side[1], 0.9, 150.0, 440.0, 260.0, 480.0)))
-		var puff := _world("loop.puff_" + side[0], "fx.race_road_smoke_puff", Vector2(120.0 * side[1], 190.0), 1, side[4], 1.1, _puff(0.6, [80.0, 220.0]))
-		puff["blend_mode"] = "ALPHA"
-		loop.append(puff)
 		end.append(_once("end.wave_" + side[0], "fx.air_wave_b", at, 3, 2.0, 0.8, _air(side[1], 0.8, 160.0, 440.0, 300.0, 700.0)))
 	return _phases(START_SEC, start, loop, 1.0, end)
 
@@ -229,8 +225,7 @@ func _grind(side: float) -> Dictionary:
 	return _phases(0.9, [flash, over, rain,
 		_once("one_shot.burst", "fx.talent_impact_ember", at, 5, 24.0, 1.2, spray),
 		_once("one_shot.glow", AURA, at, 2, 1.0, 0.8, {"size_start": 260.0, "size_end": 380.0, "alpha_start": 0.75, "color_rgba": [1.0, 0.42, 0.06, 1.0]}),
-		_once("one_shot.wave", "fx.air_wave_a", Vector2(95.0 * side, -40.0), 3, 3.0, 0.7, _air(side, 1.0, 180.0, 480.0, 420.0, 1050.0)),
-		_once("one_shot.puff", "fx.race_road_smoke_puff", at, 1, 4.0, 1.0, _puff(0.35, [70.0, 240.0]), "ALPHA")], [], 0.05, [])
+		_once("one_shot.wave", "fx.air_wave_a", Vector2(95.0 * side, -40.0), 3, 3.0, 0.7, _air(side, 1.0, 180.0, 480.0, 420.0, 1050.0))], [], 0.05, [])
 
 
 ## A crescent of air leaving the flank on `side`, growing and thinning.
@@ -241,37 +236,36 @@ func _air(side: float, alpha: float, size: float, size_end: float, slow: float, 
 		"rotation_min_degrees": turn - 14.0, "rotation_max_degrees": turn + 14.0}
 
 
-func _puff(alpha: float, box: Array) -> Dictionary:
-	return {"emitter": {"shape": "BOX", "size": box}, "size_start": 95.0, "size_end": 250.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.35, "alpha_start": alpha,
-		"direction_degrees": 180.0, "spread_degrees": 360.0, "speed_min": 20.0, "speed_max": 190.0, "rotation_max_degrees": 360.0,
-		"angular_velocity_min_degrees_per_second": -40.0, "angular_velocity_max_degrees_per_second": 40.0}
-
-
-# --- Sandwich Escape: shot out of a narrow gap. Straight lines only, left on the road; nothing in front of the car
+# --- Sandwich Escape: cuts through a narrow gap like a ship's bow. Draft A (default): yellow bow waves open from the nose, left
+# on the road, and light brushes over the body. Draft B (--sandwich-b): no waves, the Game leaves car-shaped afterimages.
 
 const YELLOW := [1.0, 0.8, 0.12, 1.0]
 const PALE_YELLOW := [1.0, 0.94, 0.45, 1.0]
 
 func _sandwich() -> Dictionary:
+	var draft_b := OS.get_cmdline_user_args().has("--sandwich-b")
 	var start := [
-		_glow("start.body", Vector2.ZERO, Vector2(700, 940), 0, 0.85, "fx.road_glow_yellow", [_tm("start.body.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)]),
-		_glow("start.road", Vector2(0.0, 420.0), Vector2(480, 1500), 0, 0.7, "fx.road_glow_yellow", [_tm("start.road.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.4, 0.0, 1.0)]),
+		_glow("start.body", Vector2.ZERO, Vector2(740, 960), 0, 1.0, "fx.road_glow_yellow", [_tm("start.body.in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)]),
 		_once("start.flash", AURA, Vector2.ZERO, 1, 1.0, 0.55, {"size_start": 260.0, "size_end": 620.0, "alpha_start": 0.9, "color_rgba": YELLOW})]
-	var loop := [
-		_glow("loop.body", Vector2.ZERO, Vector2(700, 940), 0, 0.85, "fx.road_glow_yellow", _breathe("loop.body", 0.6)),
-		_glow("loop.road", Vector2(0.0, 420.0), Vector2(480, 1500), 0, 0.7, "fx.road_glow_yellow", _breathe("loop.road", 0.5, true)),
-		_dart("loop.dart_a", YELLOW, 5.3, 105.0), _dart("loop.dart_b", PALE_YELLOW, 4.1, 70.0),
-		_world("loop.sparks", "fx.talent_impact_ember", Vector2(0.0, 260.0), 5, 12.0, 0.7, _shot_spark())]
-	var end := [_once("end.flash", AURA, Vector2(0.0, 100.0), 1, 1.0, 0.7, {"size_start": 420.0, "size_end": 520.0, "alpha_start": 0.7, "color_rgba": YELLOW}),
-		_once("end.sparks", "fx.talent_impact_ember", Vector2(0.0, 200.0), 5, 14.0, 0.9, _shot_spark())]
-	for line in [["l", -98.0, 6.1, YELLOW, 0.95], ["c", 0.0, 5.3, PALE_YELLOW, 0.8], ["r", 98.0, 6.7, YELLOW, 0.95]]:
-		var at := Vector2(line[1], 330.0)
-		start.append(_world("start.beam_" + line[0], "fx.light_beam", at, 3, line[2], 1.1, _line(line[3], line[4])))
-		loop.append(_world("loop.beam_" + line[0], "fx.light_beam", at, 3, line[2], 1.1, _line(line[3], line[4])))
-		var last := _line(line[3], line[4])
-		last.merge({"size_start": 420.0, "size_end": 560.0}, true)
-		end.append(_once("end.beam_" + line[0], "fx.light_beam", at, 3, 1.0, 0.8, last))
+	var loop := [_glow("loop.body", Vector2.ZERO, Vector2(740, 960), 0, 1.0, "fx.road_glow_yellow", _breathe("loop.body", 0.6))]
+	var end := [_once("end.flash", AURA, Vector2.ZERO, 1, 1.0, 0.7, {"size_start": 420.0, "size_end": 520.0, "alpha_start": 0.7, "color_rgba": YELLOW})]
+	if not draft_b:
+		for phase in [["start", start], ["loop", loop]]:
+			for side in [["l", -1.0], ["r", 1.0]]: # both arms with one rate: they always open as a V
+				var key: String = phase[0] + ".%s_" + side[0]
+				phase[1].append(_world(key % "wave", "fx.wake_arm_" + side[0], Vector2(135.0 * side[1], -60.0), 4, 4.6, 0.8, _wake(side[1], 180.0, 350.0, 420.0)))
+				var bow := _particle(key % "bow", "fx.wake_arm_" + side[0], Vector2(100.0 * side[1], -165.0), 5, _wake(side[1], 130.0, 230.0, 330.0))
+				bow["parameters"].merge({"emission_mode": "CONTINUOUS", "emission_rate_per_second": 4.6, "max_particles": 3.0, "lifetime_seconds": 0.36}, true)
+				phase[1].append(bow)
+				# the yellow stripes of the cut-in: light brushing over the body from nose to tail
+				var sweep := _particle(key % "sweep", "fx.light_beam", Vector2(42.0 * side[1], -190.0), 6, {"emission_mode": "CONTINUOUS", "emission_rate_per_second": 2.9 if side[1] < 0.0 else 2.5,
+					"max_particles": 2.0, "lifetime_seconds": 0.4, "size_start": 150.0, "size_end": 170.0, "color_rgba": PALE_YELLOW, "alpha_start": 1.0, "alpha_end": 0.3,
+					"direction_degrees": 180.0, "speed_min": 880.0, "speed_max": 880.0})
+				sweep["render_plane"] = "OVER_VEHICLE"
+				phase[1].append(sweep)
+			phase[1].append(_world(phase[0] + ".spray", "fx.talent_impact_ember", Vector2(0.0, -170.0), 5, 13.0, 0.7, _spray()))
 	for side in [["l", -1.0], ["r", 1.0]]:
+		if not draft_b: end.append(_once("end.wave_" + side[0], "fx.wake_arm_" + side[0], Vector2(135.0 * side[1], -60.0), 4, 1.0, 0.9, _wake(side[1], 200.0, 430.0, 520.0)))
 		# the neighbours are pushed away: two fast yellow walls and sparks thrown straight sideways
 		var wall := _air(side[1], 1.0, 210.0, 560.0, 500.0, 1250.0)
 		wall.merge({"color_rgba": YELLOW, "spread_degrees": 8.0, "emitter": {"shape": "BOX", "size": [20.0, 70.0]}}, true)
@@ -282,17 +276,16 @@ func _sandwich() -> Dictionary:
 	return _phases(START_SEC, start, loop, 0.9, end)
 
 
-## A straight line of light lying on the road: no drift, no turn.
-func _line(color: Array, alpha: float) -> Dictionary:
-	return {"emitter": {"shape": "BOX", "size": [10.0, 30.0]}, "size_start": 330.0, "size_end": 330.0, "size_multiplier_min": 0.9, "size_multiplier_max": 1.15,
-		"alpha_start": alpha, "color_rgba": color}
+## One arm of the V: opens outwards and grows.
+func _wake(side: float, size: float, size_end: float, speed: float) -> Dictionary:
+	return {"size_start": size, "size_end": size_end, "color_rgba": YELLOW, "direction_degrees": fposmod(108.0 * side, 360.0), "speed_min": speed, "speed_max": speed}
 
 
-## A short bolt of light shot straight back along the lines.
-func _dart(id: String, color: Array, rate: float, half_width: float) -> Dictionary:
-	return _particle(id, "fx.light_beam", Vector2(0.0, 180.0), 4, {"emission_mode": "CONTINUOUS", "emission_rate_per_second": rate, "max_particles": 3.0, "lifetime_seconds": 0.36,
-		"emitter": {"shape": "BOX", "size": [half_width * 2.0, 20.0]}, "size_start": 150.0, "size_end": 260.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.3, "color_rgba": color,
-		"direction_degrees": 180.0, "speed_min": 1900.0, "speed_max": 2500.0})
+## Drops of light thrown off the bow to both sides.
+func _spray() -> Dictionary:
+	var p := _shot_spark()
+	p.merge({"emitter": {"shape": "BOX", "size": [120.0, 80.0]}, "spread_degrees": 360.0, "speed_min": 150.0, "speed_max": 750.0}, true)
+	return p
 
 
 func _shot_spark() -> Dictionary:
@@ -300,7 +293,8 @@ func _shot_spark() -> Dictionary:
 		"direction_degrees": 180.0, "spread_degrees": 14.0, "speed_min": 250.0, "speed_max": 1200.0, "rotation_max_degrees": 360.0}
 
 
-# --- Shockwave, the car that fires it: one big set of blue rings on the road where it fired. No LOOP, no END
+# --- Shockwave, the car that fires it: blue rings around the car, carried along with it. Once, no LOOP, no END. The hit is
+# judged in the same tick, so the rings start wider than the car and reach the judged radius quickly.
 
 const BLUE := [0.3, 0.62, 1.0, 1.0]
 const PALE_BLUE := [0.65, 0.88, 1.0, 1.0]
@@ -309,18 +303,17 @@ const REACH := 1250.0 # gameplay radius 100 on the road, in source px (the ring 
 func _shockwave() -> Dictionary:
 	var edge := REACH * 256.0 / 231.0
 	var layers := [
-		_ring("start.reach", "fx.shockwave_ring", 200.0, edge, 0.95, 1.0, BLUE),
-		_ring("start.reach_glow", "fx.shockwave_ground_rings", 180.0, REACH, 1.15, 1.0, PALE_BLUE),
-		_ring("start.second", "fx.shockwave_ring", 120.0, edge * 0.62, 1.35, 0.9, BLUE),
-		_ring("start.rings", "fx.shockwave_ground_rings", 140.0, 760.0, 1.6, 1.0, PALE_BLUE),
-		_ring("start.inner", "fx.shockwave_ground_rings", 60.0, 420.0, 1.9, 1.0, PALE_BLUE),
-		_once("start.glow", AURA, Vector2.ZERO, 0, 1.0, 1.1, {"size_start": 420.0, "size_end": 1150.0, "alpha_start": 0.5, "color_rgba": [0.15, 0.4, 1.0, 1.0]}),
-		_once("start.mist", "fx.energy_mist_a", Vector2.ZERO, 1, 4.0, 1.5, {"emitter": {"shape": "BOX", "size": [500.0, 500.0]}, "size_start": 190.0, "size_end": 460.0, "alpha_start": 0.3, "color_rgba": BLUE,
-			"spread_degrees": 360.0, "speed_min": 100.0, "speed_max": 420.0, "rotation_max_degrees": 360.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.3}),
-		_once("start.embers", "fx.talent_impact_ember", Vector2.ZERO, 5, 22.0, 1.2, _blue_spark(250.0, 1300.0))]
+		_ring("start.reach", "fx.shockwave_ring", 460.0, edge, 0.5, 1.0, BLUE),
+		_ring("start.reach_glow", "fx.shockwave_ground_rings", 420.0, REACH, 0.55, 1.0, PALE_BLUE),
+		_ring("start.second", "fx.shockwave_ring", 330.0, edge * 0.92, 0.75, 1.0, BLUE),
+		_ring("start.third", "fx.shockwave_ring", 220.0, edge * 0.8, 1.0, 0.95, PALE_BLUE),
+		_ring("start.rings", "fx.shockwave_ground_rings", 300.0, 900.0, 0.95, 1.0, PALE_BLUE),
+		_once("start.glow", AURA, Vector2.ZERO, 0, 1.0, 0.8, {"size_start": 520.0, "size_end": 1150.0, "alpha_start": 0.6, "color_rgba": [0.15, 0.4, 1.0, 1.0]})]
 	for picture in ["b", "d"]:
 		layers.append(_once("start.arc_" + picture, "fx.bolt_blue_" + picture, Vector2.ZERO, 4, 2.0, 0.4, {"emitter": {"shape": "BOX", "size": [760.0, 760.0]}, "size_start": 150.0, "size_end": 190.0,
 			"size_multiplier_min": 0.6, "size_multiplier_max": 1.4, "spread_degrees": 360.0, "speed_min": 200.0, "speed_max": 700.0, "rotation_max_degrees": 360.0}))
+	for layer in layers: layer["space_mode"] = "VEHICLE_LOCAL"
+	layers.append(_once("start.embers", "fx.talent_impact_ember", Vector2.ZERO, 5, 22.0, 0.9, _blue_spark(250.0, 1300.0)))
 	return _phases(0.7, layers, [], 0.05, [])
 
 

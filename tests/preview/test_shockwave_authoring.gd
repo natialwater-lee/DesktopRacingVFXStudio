@@ -34,10 +34,11 @@ static func _check_assets(t: TestAssert) -> void:
 
 static func _check_source(t: TestAssert, d: Dictionary) -> void:
 	var layers: Array = d.phases.start.layers
-	t.expect_true(d.get("runtime_inputs", []).is_empty() and d.phases.loop.layers.is_empty() and d.phases.end.layers.is_empty() and layers.size() == 10 \
-		and layers.all(func(l: Dictionary) -> bool: return l.space_mode == "VEHICLE_FOLLOW_WORLD_TRAIL" and l.parameters.emission_mode == "BURST"),
-		"Shockwave leaves its rings on the road once, with no LOOP")
+	t.expect_true(d.get("runtime_inputs", []).is_empty() and d.phases.loop.layers.is_empty() and d.phases.end.layers.is_empty() and layers.size() == 9 \
+		and layers.all(func(l: Dictionary) -> bool: return l.parameters.emission_mode == "BURST" and (l.id == "start.embers" or l.space_mode == "VEHICLE_LOCAL")),
+		"Shockwave rings go along with the car, once, with no LOOP")
 	var reach: Dictionary = _by_id(layers)["start.reach"].parameters
+	t.expect_true(reach.size_start > 230.0 and reach.lifetime_seconds <= 0.5, "The outer ring starts wider than the car and gets there quickly")
 	t.expect_true(is_equal_approx(reach.size_end * 231.0 / 256.0, 1250.0), "The outer ring reaches the gameplay radius (100 on the road)")
 
 

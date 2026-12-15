@@ -13,67 +13,6 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "end.puffs",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.45,
-            "angular_velocity_max_degrees_per_second": 40.0,
-            "angular_velocity_min_degrees_per_second": -40.0,
-            "burst_count": 6.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 180.0,
-            "emission_mode": "BURST",
-            "emitter": {
-              "shape": "BOX",
-              "size": [
-                320.0,
-                380.0
-              ]
-            },
-            "lifetime_seconds": 1.0,
-            "rotation_max_degrees": 360.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 250.0,
-            "size_multiplier_max": 1.35,
-            "size_multiplier_min": 0.7,
-            "size_start": 95.0,
-            "speed_max": 190.0,
-            "speed_min": 20.0,
-            "spread_degrees": 360.0,
-            "sprite_asset_ref": "fx.race_road_smoke_puff"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
-          "transform": {
-            "offset": [
-              0.0,
-              120.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "end.wave_l",
@@ -405,68 +344,6 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "loop.puff_l",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.6,
-            "angular_velocity_max_degrees_per_second": 40.0,
-            "angular_velocity_min_degrees_per_second": -40.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 180.0,
-            "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 5.3,
-            "emitter": {
-              "shape": "BOX",
-              "size": [
-                80.0,
-                220.0
-              ]
-            },
-            "lifetime_seconds": 1.1,
-            "max_particles": 7.0,
-            "rotation_max_degrees": 360.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 250.0,
-            "size_multiplier_max": 1.35,
-            "size_multiplier_min": 0.7,
-            "size_start": 95.0,
-            "speed_max": 190.0,
-            "speed_min": 20.0,
-            "spread_degrees": 360.0,
-            "sprite_asset_ref": "fx.race_road_smoke_puff"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
-          "transform": {
-            "offset": [
-              -120.0,
-              190.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "loop.wave_r_a",
@@ -586,68 +463,6 @@
             ]
           },
           "type": "PARTICLE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "loop.puff_r",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.6,
-            "angular_velocity_max_degrees_per_second": 40.0,
-            "angular_velocity_min_degrees_per_second": -40.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 180.0,
-            "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 4.9,
-            "emitter": {
-              "shape": "BOX",
-              "size": [
-                80.0,
-                220.0
-              ]
-            },
-            "lifetime_seconds": 1.1,
-            "max_particles": 7.0,
-            "rotation_max_degrees": 360.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 250.0,
-            "size_multiplier_max": 1.35,
-            "size_multiplier_min": 0.7,
-            "size_start": 95.0,
-            "speed_max": 190.0,
-            "speed_min": 20.0,
-            "spread_degrees": 360.0,
-            "sprite_asset_ref": "fx.race_road_smoke_puff"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
-          "transform": {
-            "offset": [
-              120.0,
-              190.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
         }
       ]
     },
@@ -702,67 +517,6 @@
             ]
           },
           "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "start.puffs",
-          "importance": "CORE",
-          "parameters": {
-            "acceleration": [
-              0.0,
-              0.0
-            ],
-            "alpha_end": 0.0,
-            "alpha_start": 0.5,
-            "angular_velocity_max_degrees_per_second": 40.0,
-            "angular_velocity_min_degrees_per_second": -40.0,
-            "burst_count": 8.0,
-            "color_rgba": [
-              1.0,
-              1.0,
-              1.0,
-              1.0
-            ],
-            "direction_degrees": 180.0,
-            "emission_mode": "BURST",
-            "emitter": {
-              "shape": "BOX",
-              "size": [
-                330.0,
-                420.0
-              ]
-            },
-            "lifetime_seconds": 1.2,
-            "rotation_max_degrees": 360.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 250.0,
-            "size_multiplier_max": 1.35,
-            "size_multiplier_min": 0.7,
-            "size_start": 95.0,
-            "speed_max": 190.0,
-            "speed_min": 20.0,
-            "spread_degrees": 360.0,
-            "sprite_asset_ref": "fx.race_road_smoke_puff"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
-          "transform": {
-            "offset": [
-              0.0,
-              60.0
-            ],
-            "rotation_degrees": 0.0,
-            "scale": [
-              1.0,
-              1.0
-            ]
-          },
-          "type": "PARTICLE"
         },
         {
           "anchors": [
