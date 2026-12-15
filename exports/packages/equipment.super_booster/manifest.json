@@ -135,14 +135,14 @@
       "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 57944,
+      "byte_size": 57960,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "00d362f4218e01c54c4bf0733da80537f06ce9e0e896223035c66d647ae886e2"
+      "sha256": "fe4c0ab10ddede1cbae7daac6e4eb516e690e3a9b3c0b3d905ec47c9ca57b125"
     },
     {
-      "byte_size": 53038,
+      "byte_size": 53054,
       "path": "source/equipment.super_booster.vfx.json",
-      "sha256": "8c7d682ac72e7ce3666cd594d67b821ef82cd4e71a126cfe0e22a904ba6d4021"
+      "sha256": "d7662d3efc10e3bd504cb6f3d5e4269bb428711ca738800a90a7f7c58c136e68"
     }
   ],
   "package_format_version": 1,
@@ -167,14 +167,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 57944,
+    "byte_size": 57960,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "00d362f4218e01c54c4bf0733da80537f06ce9e0e896223035c66d647ae886e2",
+    "sha256": "fe4c0ab10ddede1cbae7daac6e4eb516e690e3a9b3c0b3d905ec47c9ca57b125",
     "version": 2
   },
   "source": {
-    "byte_size": 53038,
+    "byte_size": 53054,
     "path": "source/equipment.super_booster.vfx.json",
-    "sha256": "8c7d682ac72e7ce3666cd594d67b821ef82cd4e71a126cfe0e22a904ba6d4021"
+    "sha256": "d7662d3efc10e3bd504cb6f3d5e4269bb428711ca738800a90a7f7c58c136e68"
   }
 }

@@ -15,14 +15,14 @@
       "sha256": "39a53177b7384c9afaa484db8f38a17379d7a685b53c4cfcf3913557f350eb56"
     },
     {
-      "byte_size": 22044,
+      "byte_size": 18770,
       "path": "runtime/vfx_runtime_definition_v3.json",
-      "sha256": "49b48e63204ba7fdcccfca4f3470fa80fa9313e98e3f960e6dfd0e6731fb8ba8"
+      "sha256": "875e3b9685c3b059c7090fdddc9b13630ba87883d3a4413810191017b8c43c6c"
     },
     {
-      "byte_size": 21721,
+      "byte_size": 18447,
       "path": "source/equipment.downforce_wing.vortex.vfx.json",
-      "sha256": "542a846c81bc74083b5004a5372fb3b8d482fb0f9d5175557f063f1314462ba3"
+      "sha256": "74ed1d4986489442ee27b043187a7b09c4500be6a22831d573f3a8276fc90508"
     }
   ],
   "package_format_version": 1,
@@ -47,14 +47,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 22044,
+    "byte_size": 18770,
     "path": "runtime/vfx_runtime_definition_v3.json",
-    "sha256": "49b48e63204ba7fdcccfca4f3470fa80fa9313e98e3f960e6dfd0e6731fb8ba8",
+    "sha256": "875e3b9685c3b059c7090fdddc9b13630ba87883d3a4413810191017b8c43c6c",
     "version": 3
   },
   "source": {
-    "byte_size": 21721,
+    "byte_size": 18447,
     "path": "source/equipment.downforce_wing.vortex.vfx.json",
-    "sha256": "542a846c81bc74083b5004a5372fb3b8d482fb0f9d5175557f063f1314462ba3"
+    "sha256": "74ed1d4986489442ee27b043187a7b09c4500be6a22831d573f3a8276fc90508"
   }
 }

@@ -9,7 +9,7 @@ const VfxPreviewRenderPlanBuilderModel := preload("res://src/preview/rendering/v
 # batch 4-B: preset id -> [expanded instances, persistent sprites, continuous particle capacity]; every layer is CORE, so
 # each LOD keeps all of it
 const EXPECTED := {
-	"equipment.super_booster": [13, 2, 70],
+	"equipment.super_booster": [13, 2, 82],
 	"equipment.super_booster.dual": [16, 2, 93],
 	"equipment.super_booster.mk4": [16, 2, 94]
 }

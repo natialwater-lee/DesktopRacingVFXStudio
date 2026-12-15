@@ -25,6 +25,7 @@ static func run(t: TestAssert) -> void:
 	var last_rate := 0.0
 	for id in BOOSTERS:
 		last_rate = _test_booster(t, id, last_rate)
+	_test_single_fire(t)
 	_test_wing(t)
 	_test_barrier(t)
 	var catalog := EquipmentCatalog.new()
@@ -62,6 +63,17 @@ static func _test_booster(t: TestAssert, id: String, last_rate: float) -> float:
 	return rate
 
 
+# All the power in one nozzle: one fire 1.4 x as thick as one side of Mk.IV, 0.9 x as long.
+static func _test_single_fire(t: TestAssert) -> void:
+	var one := _by_id(_phases(t, "equipment.super_booster").loop.layers)
+	var side := _by_id(_phases(t, "equipment.super_booster.mk4").loop.layers)
+	var fits := true
+	for id in ["loop.core_l", "loop.fire_l", "loop.tail_l"]:
+		var length: float = one[id].parameters.size_end / side[id].parameters.size_end
+		fits = fits and absf(length - 0.9) < 0.01 and absf(length * one[id].transform.scale[0] / side[id].transform.scale[0] - 1.4) < 0.01
+	t.expect_true(fits, "The single nozzle fire is thicker and a little shorter than one Mk.IV fire")
+
+
 static func _test_wing(t: TestAssert) -> void:
 	var phases := _phases(t, "equipment.downforce_wing.wind_streak")
 	var vortex := _phases(t, "equipment.downforce_wing.vortex")
@@ -71,7 +83,12 @@ static func _test_wing(t: TestAssert) -> void:
 	for id in ["loop.corner_l", "loop.corner_r"]:
 		corner = corner and loop[id].modulations.any(func(m: Dictionary) -> bool: return m.source.get("input", "") == "turn_rate_normalized")
 	t.expect_true(corner, "Wing grip light under the car answers the corner")
-	t.expect_true(loop["loop.coil_a_l"].space_mode == WORLD and absf(loop["loop.coil_a_l"].transform.offset[0]) > 280.0, "Wing whirls start at the wing tips and stay behind")
+	# the wing tips are at x 286: nothing of the whirl reaches past them
+	var inside := absf(loop["loop.mist_l"].transform.offset[0]) + float(loop["loop.mist_l"].parameters.size_end) < 286.0
+	for layer in vortex.loop.layers:
+		for curve in layer.parameters.curves:
+			for point in curve: inside = inside and absf(point[0]) < 286.0
+	t.expect_true(loop["loop.mist_l"].space_mode == WORLD and inside, "Wing air stays behind, inside the wing tips")
 	t.expect_true(vortex.loop.layers.size() == 4 and vortex.loop.layers.all(func(layer: Dictionary) -> bool: return layer.type == "CURVE_FLOW") and vortex.start.layers.is_empty(), "Wing tip vortex: two twisted strands per side, ribbons only")
 
 
@@ -83,7 +100,9 @@ static func _test_barrier(t: TestAssert) -> void:
 	var fields := true
 	for wheel in ["fl", "fr", "rl", "rr"]:
 		fields = fields and loop["loop.field_%s" % wheel].modulations.any(func(m: Dictionary) -> bool: return m.target == "TRANSFORM_ROTATION_DEGREES")
-	t.expect_true(fields, "Tire Barrier turns one energy field over each wheel")
+		var rim: Dictionary = loop["loop.rim_%s" % wheel]
+		fields = fields and rim.blend_mode == "ALPHA" and rim.render_plane == "OVER_VEHICLE"
+	t.expect_true(fields, "Tire Barrier turns one energy field with a teal rim over each wheel")
 	t.expect_true(["loop.track_l", "loop.track_r"].all(func(id: String) -> bool: return loop[id].space_mode == WORLD and float(loop[id].parameters.lifetime_seconds) < 1.0), "Wheel tracks glow on the road for a short time")
 	t.expect_true(caught.loop.layers.is_empty() and caught.start.layers.all(func(layer: Dictionary) -> bool: return layer.parameters.emission_mode == "BURST"), "Catching a slide is one flash")
 

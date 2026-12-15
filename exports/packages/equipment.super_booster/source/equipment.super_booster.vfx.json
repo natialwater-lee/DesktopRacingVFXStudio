@@ -41,10 +41,10 @@
             "lifetime_seconds": 0.7,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 590.4,
+            "size_end": 738.0,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 144.0,
+            "size_start": 180.0,
             "speed_max": 402.5,
             "speed_min": 297.5,
             "spread_degrees": 0.0,
@@ -223,7 +223,7 @@
             "size_end": 45.0,
             "size_multiplier_max": 1.2,
             "size_multiplier_min": 0.8,
-            "size_start": 177.84,
+            "size_start": 171.0,
             "speed_max": 260.0,
             "speed_min": 160.0,
             "spread_degrees": 8.0,
@@ -238,7 +238,7 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.2,
+              1.86666666666667,
               1.0
             ]
           },
@@ -404,8 +404,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              2.13750004768372,
-              2.02500009536743
+              2.671875,
+              2.53125
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -499,10 +499,10 @@
             "lifetime_seconds": 0.6,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 518.4,
+            "size_end": 648.0,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 151.2,
+            "size_start": 189.0,
             "speed_max": 483.0,
             "speed_min": 357.0,
             "spread_degrees": 0.0,
@@ -618,10 +618,10 @@
             "max_particles": 4.0,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 345.6,
+            "size_end": 432.0,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 108.0,
+            "size_start": 135.0,
             "speed_max": 552.0,
             "speed_min": 408.0,
             "spread_degrees": 0.0,
@@ -676,10 +676,10 @@
             "max_particles": 2.0,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 489.6,
+            "size_end": 612.0,
             "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 144.0,
+            "size_start": 180.0,
             "speed_max": 483.0,
             "speed_min": 357.0,
             "spread_degrees": 0.0,
@@ -912,7 +912,7 @@
             ],
             "direction_degrees": 180.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 19.0,
+            "emission_rate_per_second": 30.4,
             "emitter": {
               "shape": "BOX",
               "size": [
@@ -921,13 +921,13 @@
               ]
             },
             "lifetime_seconds": 0.2,
-            "max_particles": 5.0,
+            "max_particles": 8.0,
             "rotation_max_degrees": 5.0,
             "rotation_min_degrees": -5.0,
-            "size_end": 154.44,
+            "size_end": 148.5,
             "size_multiplier_max": 1.2,
             "size_multiplier_min": 0.8,
-            "size_start": 112.32,
+            "size_start": 108.0,
             "speed_max": 900.0,
             "speed_min": 500.0,
             "spread_degrees": 8.0,
@@ -942,7 +942,7 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.2,
+              1.86666666666667,
               1.0
             ]
           },
@@ -973,7 +973,7 @@
             ],
             "direction_degrees": 180.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 22.8,
+            "emission_rate_per_second": 36.48,
             "emitter": {
               "shape": "BOX",
               "size": [
@@ -982,13 +982,13 @@
               ]
             },
             "lifetime_seconds": 0.34,
-            "max_particles": 9.0,
+            "max_particles": 14.0,
             "rotation_max_degrees": 5.0,
             "rotation_min_degrees": -5.0,
-            "size_end": 215.28,
+            "size_end": 207.0,
             "size_multiplier_max": 1.2,
             "size_multiplier_min": 0.8,
-            "size_start": 177.84,
+            "size_start": 171.0,
             "speed_max": 350.0,
             "speed_min": 0.0,
             "spread_degrees": 8.0,
@@ -1000,11 +1000,11 @@
           "transform": {
             "offset": [
               0.0,
-              319.100006103516
+              296.100006103516
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.2,
+              1.86666666666667,
               1.0
             ]
           },
@@ -1035,7 +1035,7 @@
             ],
             "direction_degrees": 180.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 11.9,
+            "emission_rate_per_second": 19.04,
             "emitter": {
               "shape": "BOX",
               "size": [
@@ -1044,13 +1044,13 @@
               ]
             },
             "lifetime_seconds": 0.55,
-            "max_particles": 8.0,
+            "max_particles": 12.0,
             "rotation_max_degrees": 7.0,
             "rotation_min_degrees": -7.0,
-            "size_end": 318.24,
+            "size_end": 306.0,
             "size_multiplier_max": 1.25,
             "size_multiplier_min": 0.75,
-            "size_start": 243.36,
+            "size_start": 234.0,
             "speed_max": 220.0,
             "speed_min": 0.0,
             "spread_degrees": 150.0,
@@ -1062,11 +1062,11 @@
           "transform": {
             "offset": [
               0.0,
-              419.100006103516
+              386.100006103516
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              1.2,
+              1.86666666666667,
               1.0
             ]
           },
@@ -1839,8 +1839,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.840937495231628,
-              0.840937495231628
+              1.2578125,
+              1.2578125
             ]
           },
           "type": "TEXTURED_SPRITE"
