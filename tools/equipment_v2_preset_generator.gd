@@ -8,6 +8,7 @@ extends "res://tools/talent_v2_preset_generator.gd"
 #   END    one last big ring, the fire dies down
 
 const CHARGE_SEC := 0.5
+const FIRE_WIDTH := 1.2 # the fire is this much thicker than its pictures, not longer
 const NOZZLES := Vector2(0.0, 86.67) # source px from REAR_CENTER: between the Game's two flame sockets
 const NOZZLE_L := -72.0
 const NOZZLE_R := 70.22
@@ -59,7 +60,9 @@ func _booster(k: float) -> Dictionary:
 		loop.append(_world("loop.fire_" + nozzle[0], "fx.booster_flame_b", at + Vector2(0.0, 230.0), 3, nozzle[2] * 1.2, 0.34, _tongue(190.0 * k, 230.0 * k, 0.0, 350.0, 0.5)))
 		loop.append(_world("loop.tail_" + nozzle[0], "fx.energy_streak_b", at + Vector2(0.0, 330.0), 2, nozzle[3], 0.55, _merged(_trail(DEEP, 0.42, 220.0), {"emitter": {"shape": "BOX", "size": [40.0, 80.0]}, "size_start": 260.0 * k, "size_end": 340.0 * k})))
 		end.append(_particle("end.fire_" + nozzle[0], "fx.booster_flame_b", at + Vector2(0.0, 120.0), 6, _merged(_tongue(190.0 * k, 45.0, -260.0, -160.0, 1.0), {"burst_count": 3.0, "lifetime_seconds": 0.5})))
-	for layer in start + loop + end: layer["anchors"] = ["REAR_CENTER"]
+	for layer in start + loop + end:
+		layer["anchors"] = ["REAR_CENTER"]
+		if ["loop.core_", "loop.fire_", "loop.tail_", "end.fire_"].any(func(part: String) -> bool: return str(layer.id).begins_with(part)): layer.transform.scale = [FIRE_WIDTH, 1.0]
 	return _phases(CHARGE_SEC, start, loop, 0.5, end)
 
 
