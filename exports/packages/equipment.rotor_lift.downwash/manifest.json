@@ -1,6 +1,20 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 72582,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.race_road_smoke_puff",
+      "package_path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
+    },
+    {
+      "byte_size": 15435,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_white",
+      "package_path": "assets/talent_road_glow_white.png",
+      "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
+    },
+    {
       "byte_size": 139704,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.rotor_lift_air_ring",
@@ -8,33 +22,43 @@
       "sha256": "cd182d5e2357b96357068b6640caa3bb2c81fbfac79694e9b7f5c964c080c791"
     },
     {
-      "byte_size": 11436,
+      "byte_size": 386988,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.rotor_lift_mist_puff",
-      "package_path": "assets/rotor_lift_mist_puff.png",
-      "sha256": "6172cc404ac5567cf67e1f58ce8d8753fd1e5d7ca56858dc228edd0cd7d65fac"
+      "logical_id": "fx.rotor_lift_downwash_soft",
+      "package_path": "assets/rotor_lift_downwash_soft.png",
+      "sha256": "c419e7c9c50732214c114a3df9e250609ad7d0feb2d69335d0d51295d7804f49"
     }
   ],
   "files": [
+    {
+      "byte_size": 72582,
+      "path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
+    },
     {
       "byte_size": 139704,
       "path": "assets/rotor_lift_air_ring.png",
       "sha256": "cd182d5e2357b96357068b6640caa3bb2c81fbfac79694e9b7f5c964c080c791"
     },
     {
-      "byte_size": 11436,
-      "path": "assets/rotor_lift_mist_puff.png",
-      "sha256": "6172cc404ac5567cf67e1f58ce8d8753fd1e5d7ca56858dc228edd0cd7d65fac"
+      "byte_size": 386988,
+      "path": "assets/rotor_lift_downwash_soft.png",
+      "sha256": "c419e7c9c50732214c114a3df9e250609ad7d0feb2d69335d0d51295d7804f49"
     },
     {
-      "byte_size": 16632,
+      "byte_size": 15435,
+      "path": "assets/talent_road_glow_white.png",
+      "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
+    },
+    {
+      "byte_size": 40907,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "5ebca4434bc5d684d3d176c38c337436ec1712f16d99980278482b22f2c95c36"
+      "sha256": "09dc67e70711d4eeb253b6606e2732176025d1a7505db9d810f34ec5b35f8345"
     },
     {
-      "byte_size": 16057,
+      "byte_size": 37408,
       "path": "source/equipment.rotor_lift.downwash.vfx.json",
-      "sha256": "0b8b41416cd8d10445fc41d41a528d1d852ca44da1982d2a1d915ae403bf9ed0"
+      "sha256": "96661cfe4a2129e3381ca7527afbd47bda0841d866e9543e9cf7fc6bb46b81f5"
     }
   ],
   "package_format_version": 1,
@@ -49,9 +73,9 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 4,
+      "CORE": 22,
       "DETAIL": 0,
-      "EXTRA": 4
+      "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "CENTER"
@@ -59,14 +83,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 16632,
+    "byte_size": 40907,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "5ebca4434bc5d684d3d176c38c337436ec1712f16d99980278482b22f2c95c36",
+    "sha256": "09dc67e70711d4eeb253b6606e2732176025d1a7505db9d810f34ec5b35f8345",
     "version": 2
   },
   "source": {
-    "byte_size": 16057,
+    "byte_size": 37408,
     "path": "source/equipment.rotor_lift.downwash.vfx.json",
-    "sha256": "0b8b41416cd8d10445fc41d41a528d1d852ca44da1982d2a1d915ae403bf9ed0"
+    "sha256": "96661cfe4a2129e3381ca7527afbd47bda0841d866e9543e9cf7fc6bb46b81f5"
   }
 }

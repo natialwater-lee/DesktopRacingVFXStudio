@@ -1,21 +1,21 @@
 {
   "category": "SPECIAL_EQUIPMENT",
   "default_space_mode": "VEHICLE_LOCAL",
-  "display_name": "Downforce Wing Wind Streak",
+  "display_name": "Downforce Wing Grip",
   "lifecycle": {
     "mode": "START_LOOP_END"
   },
   "phases": {
     "end": {
-      "duration_seconds": 0.16,
+      "duration_seconds": 0.5,
       "layers": [
         {
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "end.tip_l",
+          "id": "end.coil_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -23,12 +23,12 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.5,
+            "alpha_start": 0.9,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
-            "burst_count": 1.0,
+            "burst_count": 4.0,
             "color_rgba": [
-              0.75,
+              0.8,
               0.9,
               1.0,
               1.0
@@ -36,30 +36,35 @@
             "direction_degrees": 180.0,
             "emission_mode": "BURST",
             "emitter": {
-              "shape": "POINT"
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
             },
-            "lifetime_seconds": 0.4,
-            "rotation_max_degrees": 0.0,
-            "rotation_min_degrees": 0.0,
-            "size_end": 160.0,
-            "size_multiplier_max": 1.12,
+            "lifetime_seconds": 0.7,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": -26.0,
+            "size_end": 280.0,
+            "size_multiplier_max": 1.15,
             "size_multiplier_min": 0.85,
-            "size_start": 192.0,
-            "speed_max": 280.0,
-            "speed_min": 240.0,
-            "spread_degrees": 2.0,
-            "sprite_asset_ref": "fx.downforce_tip_streak_a"
+            "size_start": 170.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
+          "sort_order": 2.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
-              -300.0,
-              60.0
+              -286.0,
+              210.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.9,
+              1.0,
               1.0
             ]
           },
@@ -69,9 +74,9 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "end.tip_r",
+          "id": "end.mist_l",
           "importance": "CORE",
           "parameters": {
             "acceleration": [
@@ -79,12 +84,12 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.5,
-            "angular_velocity_max_degrees_per_second": 0.0,
-            "angular_velocity_min_degrees_per_second": 0.0,
-            "burst_count": 1.0,
+            "alpha_start": 0.35,
+            "angular_velocity_max_degrees_per_second": 35.0,
+            "angular_velocity_min_degrees_per_second": -35.0,
+            "burst_count": 3.0,
             "color_rgba": [
-              0.75,
+              0.8,
               0.9,
               1.0,
               1.0
@@ -92,30 +97,157 @@
             "direction_degrees": 180.0,
             "emission_mode": "BURST",
             "emitter": {
-              "shape": "POINT"
+              "shape": "BOX",
+              "size": [
+                200.0,
+                80.0
+              ]
             },
-            "lifetime_seconds": 0.4,
-            "rotation_max_degrees": 0.0,
+            "lifetime_seconds": 0.8,
+            "rotation_max_degrees": 360.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 160.0,
-            "size_multiplier_max": 1.12,
-            "size_multiplier_min": 0.85,
-            "size_start": 192.0,
-            "speed_max": 280.0,
-            "speed_min": 240.0,
-            "spread_degrees": 2.0,
-            "sprite_asset_ref": "fx.downforce_tip_streak_a"
+            "size_end": 260.0,
+            "size_multiplier_max": 1.3,
+            "size_multiplier_min": 0.7,
+            "size_start": 110.0,
+            "speed_max": 160.0,
+            "speed_min": 20.0,
+            "spread_degrees": 120.0,
+            "sprite_asset_ref": "fx.energy_mist_b"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 0.0,
+          "sort_order": 1.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
             "offset": [
-              300.0,
-              60.0
+              -286.0,
+              30.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.coil_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.9,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "burst_count": 4.0,
+            "color_rgba": [
+              0.8,
               0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.7,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": -26.0,
+            "size_end": 280.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 170.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              286.0,
+              210.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "end.mist_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.35,
+            "angular_velocity_max_degrees_per_second": 35.0,
+            "angular_velocity_min_degrees_per_second": -35.0,
+            "burst_count": 3.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "BURST",
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                200.0,
+                80.0
+              ]
+            },
+            "lifetime_seconds": 0.8,
+            "rotation_max_degrees": 360.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 260.0,
+            "size_multiplier_max": 1.3,
+            "size_multiplier_min": 0.7,
+            "size_start": 110.0,
+            "speed_max": 160.0,
+            "speed_min": 20.0,
+            "spread_degrees": 120.0,
+            "sprite_asset_ref": "fx.energy_mist_b"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              286.0,
+              30.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
               1.0
             ]
           },
@@ -129,143 +261,79 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.tip_a_l",
+          "id": "loop.grip",
           "importance": "CORE",
           "modulations": [
             {
-              "id": "loop.tip_a_l.flick_alpha",
+              "id": "loop.grip.breath",
               "mapping": {
                 "input_max": 1.0,
                 "input_min": -1.0,
                 "output_max": 1.0,
-                "output_min": 0.6,
+                "output_min": 0.75,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "tip_a_l.flick",
+                "source_id": "source.slow",
                 "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
-              "id": "loop.tip_a_l.flick_len",
+              "id": "loop.grip.flutter",
               "mapping": {
                 "input_max": 1.0,
                 "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_a_l.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_a_l.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.tip_a_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
                 "output_max": 1.0,
-                "output_min": 0.6,
+                "output_min": 0.82,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
-              "id": "loop.tip_a_l.turn_alpha",
+              "id": "loop.grip.swell",
               "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
-                "output_min": 0.85,
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.06,
+                "output_min": 0.94,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
+                "source_id": "source.slow",
+                "type": "PRESET_SOURCE"
               },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_a_l.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_a_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
+              "target": "TRANSFORM_SCALE_X"
             }
           ],
           "parameters": {
-            "opacity": 0.8,
-            "texture_asset_ref": "fx.downforce_tip_streak_a"
+            "opacity": 0.5,
+            "texture_asset_ref": "fx.road_glow_blue"
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 0.0,
           "transform": {
             "modulation_pivot_local": [
               0.0,
-              -192.0
+              0.0
             ],
             "offset": [
-              -293.0,
-              202.0
+              0.0,
+              30.0
             ],
-            "rotation_degrees": -2.0,
+            "rotation_degrees": 0.0,
             "scale": [
-              1.5,
-              1.0
+              2.96875,
+              3.515625
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -274,98 +342,66 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.tip_b_l",
-          "importance": "DETAIL",
+          "id": "loop.corner_l",
+          "importance": "CORE",
           "modulations": [
             {
-              "id": "loop.tip_b_l.flick_alpha",
+              "id": "loop.corner_l.breath",
               "mapping": {
                 "input_max": 1.0,
                 "input_min": -1.0,
                 "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_b_l.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_b_l.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_b_l.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.tip_b_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_b_l.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
                 "output_min": 0.85,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
+                "source_id": "source.slow",
+                "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
-              "id": "loop.tip_b_l.turn_length",
+              "id": "loop.corner_l.flutter",
               "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.82,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.corner_l.swell",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.06,
+                "output_min": 0.94,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.slow",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "loop.corner_l.turn",
+              "mapping": {
+                "input_max": 0.12,
+                "input_min": 0.02,
+                "output_max": 1.0,
+                "output_min": 0.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
@@ -373,44 +409,28 @@
                 "input": "turn_rate_normalized",
                 "type": "RUNTIME_INPUT"
               },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_b_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.6,
-            "texture_asset_ref": "fx.downforce_tip_streak_b"
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.road_glow_blue"
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 1.0,
           "transform": {
             "modulation_pivot_local": [
               0.0,
-              -192.0
+              0.0
             ],
             "offset": [
-              -232.0,
-              244.0
+              -95.0,
+              60.0
             ],
-            "rotation_degrees": -1.0,
+            "rotation_degrees": 0.0,
             "scale": [
-              1.5,
-              0.800000011920929
+              2.421875,
+              3.828125
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -419,98 +439,252 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.sheet_1_l",
-          "importance": "DETAIL",
+          "id": "loop.coil_a_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.75,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 13.1,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.55,
+            "max_particles": 9.0,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": 10.0,
+            "size_end": 290.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 190.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 3.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              -286.0,
+              460.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.coil_b_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.75,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 12.3,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.6,
+            "max_particles": 9.0,
+            "rotation_max_degrees": -10.0,
+            "rotation_min_degrees": -26.0,
+            "size_end": 310.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 190.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_c"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 3.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              -286.0,
+              460.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.mist_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.28,
+            "angular_velocity_max_degrees_per_second": 35.0,
+            "angular_velocity_min_degrees_per_second": -35.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 8.3,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                60.0,
+                80.0
+              ]
+            },
+            "lifetime_seconds": 0.8,
+            "max_particles": 8.0,
+            "rotation_max_degrees": 360.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 230.0,
+            "size_multiplier_max": 1.3,
+            "size_multiplier_min": 0.7,
+            "size_start": 90.0,
+            "speed_max": 160.0,
+            "speed_min": 20.0,
+            "spread_degrees": 120.0,
+            "sprite_asset_ref": "fx.energy_mist_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              -286.0,
+              230.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.corner_r",
+          "importance": "CORE",
           "modulations": [
             {
-              "id": "loop.sheet_1_l.travel_y",
+              "id": "loop.corner_r.breath",
               "mapping": {
                 "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 220.0,
-                "output_min": -220.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_l.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_Y"
-            },
-            {
-              "id": "loop.sheet_1_l.travel_x",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 30.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_l.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.sheet_1_l.fade",
-              "mapping": {
-                "input_max": 0.35,
-                "input_min": -0.75,
+                "input_min": -1.0,
                 "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "sheet_1_l.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.sheet_1_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.sheet_1_l.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
                 "output_min": 0.85,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
               "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
+                "source_id": "source.slower",
+                "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
-              "id": "loop.sheet_1_l.turn_length",
+              "id": "loop.corner_r.flutter",
               "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.82,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.corner_r.swell",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.06,
+                "output_min": 0.94,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.slower",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "loop.corner_r.turn",
+              "mapping": {
+                "input_max": -0.02,
+                "input_min": -0.12,
+                "output_max": 0.0,
+                "output_min": 1.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
@@ -518,44 +692,28 @@
                 "input": "turn_rate_normalized",
                 "type": "RUNTIME_INPUT"
               },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.sheet_1_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -14.0,
-                "output_min": 14.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.62,
-            "texture_asset_ref": "fx.speed_wind_flow_a"
+            "opacity": 1.0,
+            "texture_asset_ref": "fx.road_glow_blue"
           },
           "render_plane": "UNDER_VEHICLE",
-          "sort_order": 2.0,
+          "sort_order": 1.0,
           "transform": {
             "modulation_pivot_local": [
               0.0,
               0.0
             ],
             "offset": [
-              -165.0,
-              120.0
+              95.0,
+              60.0
             ],
-            "rotation_degrees": -3.0,
+            "rotation_degrees": 0.0,
             "scale": [
-              1.12000000476837,
-              1.10000002384186
+              2.421875,
+              3.828125
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -564,567 +722,206 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.tip_a_r",
+          "id": "loop.coil_a_r",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "loop.tip_a_r.flick_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_a_r.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_a_r.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_a_r.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.tip_a_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_a_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_a_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_a_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            }
-          ],
           "parameters": {
-            "opacity": 0.8,
-            "texture_asset_ref": "fx.downforce_tip_streak_a"
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.75,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 13.1,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.55,
+            "max_particles": 9.0,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": 10.0,
+            "size_end": 290.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 190.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 3.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
           "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -192.0
-            ],
             "offset": [
-              293.0,
-              202.0
+              286.0,
+              460.0
             ],
-            "rotation_degrees": 2.0,
+            "rotation_degrees": 0.0,
             "scale": [
-              1.5,
+              1.0,
               1.0
             ]
           },
-          "type": "TEXTURED_SPRITE"
+          "type": "PARTICLE"
         },
         {
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "loop.tip_b_r",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "loop.tip_b_r.flick_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_b_r.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_b_r.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_b_r.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.tip_b_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_b_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.tip_b_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.tip_b_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            }
-          ],
+          "id": "loop.coil_b_r",
+          "importance": "CORE",
           "parameters": {
-            "opacity": 0.6,
-            "texture_asset_ref": "fx.downforce_tip_streak_b"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 4.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -192.0
-            ],
-            "offset": [
-              232.0,
-              244.0
-            ],
-            "rotation_degrees": 1.0,
-            "scale": [
-              1.5,
-              0.800000011920929
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "loop.sheet_1_r",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "loop.sheet_1_r.travel_y",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 220.0,
-                "output_min": -220.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_r.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_Y"
-            },
-            {
-              "id": "loop.sheet_1_r.travel_x",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": -30.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_r.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "loop.sheet_1_r.fade",
-              "mapping": {
-                "input_max": 0.35,
-                "input_min": -0.75,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "sheet_1_r.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.sheet_1_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.sheet_1_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.sheet_1_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "loop.sheet_1_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -14.0,
-                "output_min": 14.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.62,
-            "texture_asset_ref": "fx.speed_wind_flow_a"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 5.0,
-          "transform": {
-            "modulation_pivot_local": [
+            "acceleration": [
               0.0,
               0.0
             ],
-            "offset": [
-              165.0,
-              120.0
+            "alpha_end": 0.0,
+            "alpha_start": 0.75,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
             ],
-            "rotation_degrees": 3.0,
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 12.3,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.6,
+            "max_particles": 9.0,
+            "rotation_max_degrees": -10.0,
+            "rotation_min_degrees": -26.0,
+            "size_end": 310.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 190.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_c"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 3.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              286.0,
+              460.0
+            ],
+            "rotation_degrees": 0.0,
             "scale": [
-              1.12000000476837,
-              1.10000002384186
+              1.0,
+              1.0
             ]
           },
-          "type": "TEXTURED_SPRITE"
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.mist_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.28,
+            "angular_velocity_max_degrees_per_second": 35.0,
+            "angular_velocity_min_degrees_per_second": -35.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 8.3,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                60.0,
+                80.0
+              ]
+            },
+            "lifetime_seconds": 0.8,
+            "max_particles": 8.0,
+            "rotation_max_degrees": 360.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 230.0,
+            "size_multiplier_max": 1.3,
+            "size_multiplier_min": 0.7,
+            "size_start": 90.0,
+            "speed_max": 160.0,
+            "speed_min": 20.0,
+            "spread_degrees": 120.0,
+            "sprite_asset_ref": "fx.energy_mist_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              286.0,
+              230.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
         }
       ]
     },
     "start": {
-      "duration_seconds": 0.16,
+      "duration_seconds": 0.5,
       "layers": [
         {
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.tip_a_l",
+          "id": "start.grip",
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.tip_a_l.flick_alpha",
+              "id": "start.grip.in",
               "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_l.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_a_l.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_a_l.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.tip_a_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_l.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
-                "output_min": 0.85,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_l.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_a_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.tip_a_l.ramp",
-              "mapping": {
-                "input_max": 1.0,
+                "input_max": 0.4,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 0.0,
@@ -1132,337 +929,31 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "start.ramp",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.8,
-            "texture_asset_ref": "fx.downforce_tip_streak_a"
+            "opacity": 0.5,
+            "texture_asset_ref": "fx.road_glow_blue"
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 0.0,
           "transform": {
             "modulation_pivot_local": [
               0.0,
-              -192.0
-            ],
-            "offset": [
-              -293.0,
-              202.0
-            ],
-            "rotation_degrees": -2.0,
-            "scale": [
-              1.5,
-              1.0
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "start.tip_b_l",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "start.tip_b_l.flick_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_l.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_l.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_b_l.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_b_l.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.tip_b_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_l.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
-                "output_min": 0.85,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_l.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_b_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.tip_b_l.ramp",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "start.ramp",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.6,
-            "texture_asset_ref": "fx.downforce_tip_streak_b"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 1.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -192.0
-            ],
-            "offset": [
-              -232.0,
-              244.0
-            ],
-            "rotation_degrees": -1.0,
-            "scale": [
-              1.5,
-              0.800000011920929
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "start.sheet_1_l",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "start.sheet_1_l.travel_y",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 220.0,
-                "output_min": -220.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_l.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_Y"
-            },
-            {
-              "id": "start.sheet_1_l.travel_x",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 30.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_l.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.sheet_1_l.fade",
-              "mapping": {
-                "input_max": 0.35,
-                "input_min": -0.75,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "sheet_1_l.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_l.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_l.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.15,
-                "output_min": 0.85,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_l.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 1.12,
-                "output_min": 0.92,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.sheet_1_l.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -14.0,
-                "output_min": 14.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.62,
-            "texture_asset_ref": "fx.speed_wind_flow_a"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 2.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
               0.0
             ],
             "offset": [
-              -165.0,
-              120.0
+              0.0,
+              30.0
             ],
-            "rotation_degrees": -3.0,
+            "rotation_degrees": 0.0,
             "scale": [
-              1.12000000476837,
-              1.10000002384186
+              2.96875,
+              3.515625
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -1471,560 +962,279 @@
           "anchors": [
             "CENTER"
           ],
-          "blend_mode": "ALPHA",
+          "blend_mode": "ADDITIVE",
           "enabled": true,
-          "id": "start.tip_a_r",
+          "id": "start.air_l",
           "importance": "CORE",
-          "modulations": [
-            {
-              "id": "start.tip_a_r.flick_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_r.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_a_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_a_r.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_a_r.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.tip_a_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_a_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_a_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.tip_a_r.ramp",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "start.ramp",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
           "parameters": {
-            "opacity": 0.8,
-            "texture_asset_ref": "fx.downforce_tip_streak_a"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 3.0,
-          "transform": {
-            "modulation_pivot_local": [
+            "acceleration": [
               0.0,
-              -192.0
+              0.0
             ],
-            "offset": [
-              293.0,
-              202.0
-            ],
-            "rotation_degrees": 2.0,
-            "scale": [
-              1.5,
+            "alpha_end": 1.0,
+            "alpha_start": 0.25,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
               1.0
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "start.tip_b_r",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "start.tip_b_r.flick_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_r.flick_len",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.12,
-                "output_min": 0.88,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "tip_b_r.flick",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_b_r.sway",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 6.0,
-                "output_min": -6.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "tip_b_r.sway",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.tip_b_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.tip_b_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.tip_b_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -22.0,
-                "output_min": 22.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.tip_b_r.ramp",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "start.ramp",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.6,
-            "texture_asset_ref": "fx.downforce_tip_streak_b"
-          },
-          "render_plane": "UNDER_VEHICLE",
-          "sort_order": 4.0,
-          "transform": {
-            "modulation_pivot_local": [
-              0.0,
-              -192.0
             ],
-            "offset": [
-              232.0,
-              244.0
-            ],
-            "rotation_degrees": 1.0,
-            "scale": [
-              1.5,
-              0.800000011920929
-            ]
-          },
-          "type": "TEXTURED_SPRITE"
-        },
-        {
-          "anchors": [
-            "CENTER"
-          ],
-          "blend_mode": "ALPHA",
-          "enabled": true,
-          "id": "start.sheet_1_r",
-          "importance": "DETAIL",
-          "modulations": [
-            {
-              "id": "start.sheet_1_r.travel_y",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 220.0,
-                "output_min": -220.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_r.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_Y"
+            "direction_degrees": 156.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 20.0,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                190.0,
+                190.0
+              ]
             },
-            {
-              "id": "start.sheet_1_r.travel_x",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": -30.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "sheet_1_r.travel",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_OFFSET_X"
-            },
-            {
-              "id": "start.sheet_1_r.fade",
-              "mapping": {
-                "input_max": 0.35,
-                "input_min": -0.75,
-                "output_max": 1.0,
-                "output_min": 0.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "sheet_1_r.fade",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_r.speed_alpha",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.0,
-                "output_min": 0.6,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "speed_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_r.turn_alpha",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.85,
-                "output_min": 1.15,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "start.sheet_1_r.turn_length",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": 0.92,
-                "output_min": 1.12,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
-              "id": "start.sheet_1_r.turn_swing",
-              "mapping": {
-                "input_max": 0.2,
-                "input_min": -0.2,
-                "output_max": -14.0,
-                "output_min": 14.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "input": "turn_rate_normalized",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            }
-          ],
-          "parameters": {
-            "opacity": 0.62,
-            "texture_asset_ref": "fx.speed_wind_flow_a"
+            "lifetime_seconds": 0.3,
+            "max_particles": 7.0,
+            "rotation_max_degrees": 168.0,
+            "rotation_min_degrees": 144.0,
+            "size_end": 60.0,
+            "size_multiplier_max": 1.35,
+            "size_multiplier_min": 0.6,
+            "size_start": 120.0,
+            "speed_max": 1000.0,
+            "speed_min": 800.0,
+            "spread_degrees": 10.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 5.0,
           "transform": {
-            "modulation_pivot_local": [
+            "offset": [
+              -408.02099609375,
+              -244.063629150391
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.coil_l",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
               0.0,
               0.0
             ],
-            "offset": [
-              165.0,
-              120.0
+            "alpha_end": 0.0,
+            "alpha_start": 0.7,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
             ],
-            "rotation_degrees": 3.0,
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 14.0,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.4,
+            "max_particles": 7.0,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": 10.0,
+            "size_end": 190.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 130.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_b"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              -286.0,
+              150.0
+            ],
+            "rotation_degrees": 0.0,
             "scale": [
-              1.12000000476837,
-              1.10000002384186
+              1.0,
+              1.0
             ]
           },
-          "type": "TEXTURED_SPRITE"
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.air_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 1.0,
+            "alpha_start": 0.25,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 204.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 20.0,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                190.0,
+                190.0
+              ]
+            },
+            "lifetime_seconds": 0.3,
+            "max_particles": 7.0,
+            "rotation_max_degrees": 216.0,
+            "rotation_min_degrees": 192.0,
+            "size_end": 60.0,
+            "size_multiplier_max": 1.35,
+            "size_multiplier_min": 0.6,
+            "size_start": 120.0,
+            "speed_max": 1000.0,
+            "speed_min": 800.0,
+            "spread_degrees": 10.0,
+            "sprite_asset_ref": "fx.energy_streak_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 5.0,
+          "transform": {
+            "offset": [
+              408.02099609375,
+              -244.063659667969
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "start.coil_r",
+          "importance": "CORE",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.7,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.8,
+              0.9,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 14.0,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                24.0,
+                50.0
+              ]
+            },
+            "lifetime_seconds": 0.4,
+            "max_particles": 7.0,
+            "rotation_max_degrees": 26.0,
+            "rotation_min_degrees": 10.0,
+            "size_end": 190.0,
+            "size_multiplier_max": 1.15,
+            "size_multiplier_min": 0.85,
+            "size_start": 130.0,
+            "speed_max": 60.0,
+            "speed_min": 10.0,
+            "spread_degrees": 360.0,
+            "sprite_asset_ref": "fx.energy_streak_b"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2.0,
+          "space_mode": "VEHICLE_FOLLOW_WORLD_TRAIL",
+          "transform": {
+            "offset": [
+              286.0,
+              150.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
         }
       ]
     }
   },
   "preset_id": "equipment.downforce_wing.wind_streak",
   "runtime_inputs": [
-    "turn_rate_normalized",
-    "speed_normalized"
+    "turn_rate_normalized"
   ],
   "runtime_modulation_sources": [
     {
-      "frequency_hz": 6.25,
-      "id": "start.ramp",
+      "frequency_hz": 0.8,
+      "id": "source.t",
       "type": "LINEAR_PHASE"
     },
     {
-      "frequency_hz": 2.3,
-      "id": "tip_a_l.flick",
+      "frequency_hz": 0.43,
+      "id": "source.slow",
       "phase_degrees": 0.0,
       "type": "OSCILLATOR",
       "wave": "SINE"
     },
     {
-      "frequency_hz": 1.3,
-      "id": "tip_a_l.sway",
-      "phase_degrees": 0.0,
+      "frequency_hz": 0.29,
+      "id": "source.slower",
+      "phase_degrees": 110.0,
       "type": "OSCILLATOR",
       "wave": "SINE"
     },
     {
-      "frequency_hz": 3.1,
-      "id": "tip_b_l.flick",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 1.7,
-      "id": "tip_b_l.sway",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 1.7,
-      "id": "sheet_1_l.travel",
-      "type": "LINEAR_PHASE"
-    },
-    {
-      "frequency_hz": 1.7,
-      "id": "sheet_1_l.fade",
-      "phase_degrees": -90.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 2.6,
-      "id": "tip_a_r.flick",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 1.5,
-      "id": "tip_a_r.sway",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 3.4,
-      "id": "tip_b_r.flick",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 1.9,
-      "id": "tip_b_r.sway",
-      "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 1.85,
-      "id": "sheet_1_r.travel",
-      "type": "LINEAR_PHASE"
-    },
-    {
-      "frequency_hz": 1.85,
-      "id": "sheet_1_r.fade",
-      "phase_degrees": -90.0,
+      "frequency_hz": 1.31,
+      "id": "source.flutter",
+      "phase_degrees": 40.0,
       "type": "OSCILLATOR",
       "wave": "SINE"
     }

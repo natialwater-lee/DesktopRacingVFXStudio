@@ -1,0 +1,96 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 147139,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_conversion_swirl",
+      "package_path": "assets/talent_energy_conversion_swirl.png",
+      "sha256": "607f993d0609b5a9f8ef08dd33d5d4670f37b9dbfed71c845c950ffca6d72bb4"
+    },
+    {
+      "byte_size": 64861,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.super_booster_flare",
+      "package_path": "assets/super_booster_flare.png",
+      "sha256": "ea17037f28899fcad3304decd65fe3b1776e28e78077614915c0fce9e7bfc618"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 64861,
+      "path": "assets/super_booster_flare.png",
+      "sha256": "ea17037f28899fcad3304decd65fe3b1776e28e78077614915c0fce9e7bfc618"
+    },
+    {
+      "byte_size": 147139,
+      "path": "assets/talent_energy_conversion_swirl.png",
+      "sha256": "607f993d0609b5a9f8ef08dd33d5d4670f37b9dbfed71c845c950ffca6d72bb4"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 18489,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "c6b467db57a894ea65894100ae4c6659ea821bb85a55889585ce85e050e98ea0"
+    },
+    {
+      "byte_size": 16686,
+      "path": "source/equipment.tire_barrier.catch.vfx.json",
+      "sha256": "805f04c5162a1ebbb924cd43d7d510e3c57c03d30352e315286a2e7eae39aef0"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "equipment.tire_barrier.catch",
+  "preset": {
+    "category": "SPECIAL_EQUIPMENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Tire Barrier Catch",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "equipment.tire_barrier.catch",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 10,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 18489,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "c6b467db57a894ea65894100ae4c6659ea821bb85a55889585ce85e050e98ea0",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 16686,
+    "path": "source/equipment.tire_barrier.catch.vfx.json",
+    "sha256": "805f04c5162a1ebbb924cd43d7d510e3c57c03d30352e315286a2e7eae39aef0"
+  }
+}

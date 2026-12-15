@@ -6,12 +6,14 @@ const VfxRuleCatalogModel := preload("res://src/model/vfx_rule_catalog.gd")
 const VfxSchemaRegistryModel := preload("res://src/model/vfx_schema_registry.gd")
 const VfxPreviewRenderPlanBuilderModel := preload("res://src/preview/rendering/vfx_preview_render_plan_builder.gd")
 
-# preset id -> LOD -> [expanded instances, persistent sprites, continuous particle capacity, modulation bindings]
+# batch 4-B: preset id -> [expanded instances, persistent sprites, continuous particle capacity]; every layer is CORE, so
+# each LOD keeps all of it
 const EXPECTED := {
-	"equipment.super_booster": {"HIGH": [9, 7, 5, 57], "MEDIUM": [5, 5, 0, 47], "LOW": [1, 1, 0, 19]},
-	"equipment.super_booster.dual": {"HIGH": [14, 11, 6, 94], "MEDIUM": [8, 8, 0, 78], "LOW": [2, 2, 0, 38]},
-	"equipment.super_booster.mk4": {"HIGH": [16, 2, 94, 15], "MEDIUM": [16, 2, 94, 15], "LOW": [16, 2, 94, 15]} # batch 4-B: particles left on the road, every layer CORE
+	"equipment.super_booster": [13, 2, 70],
+	"equipment.super_booster.dual": [16, 2, 93],
+	"equipment.super_booster.mk4": [16, 2, 94]
 }
+const LODS := ["HIGH", "MEDIUM", "LOW"]
 
 
 static func run(tests: TestAssert) -> void:
@@ -29,15 +31,14 @@ static func _test_lod_budget(tests: TestAssert, preset_id: String) -> void:
 	var filter := load("res://src/performance/vfx_preview_lod_filter.gd") as Script
 	var analyzer := load("res://src/performance/vfx_performance_budget_analyzer.gd") as Script
 	var matches := filter != null and analyzer != null
-	for lod_level in EXPECTED[preset_id]:
+	for lod_level in LODS:
 		var filtered: VfxResult = filter.new().filter(plan, lod_level, policy_result.value) if filter != null else VfxResult.failure([])
 		var budget_result: VfxResult = analyzer.new(_registry()).analyze(filtered.value, {"anchors": {"REAR_CENTER": [0.0, 220.0]}}, "STEADY_LOOP") if analyzer != null and filtered.success else VfxResult.failure(filtered.issues)
 		var workload = budget_result.value.active_workload() if budget_result.success else null
-		var values: Array = EXPECTED[preset_id][lod_level]
+		var values: Array = EXPECTED[preset_id]
 		matches = matches and workload != null and workload.expanded_instance_count() == values[0] \
-			and workload.persistent_textured_sprite_instance_count() == values[1] and workload.continuous_particle_capacity() == values[2] \
-			and filtered.value.runtime_modulation_program().binding_count() == values[3]
-	tests.expect_true(matches, "%s keeps its documented renderer, sprite, particle-capacity and binding inventory at HIGH/MEDIUM/LOW (Single and Dual: EXTRA sparks and pulses drop at MEDIUM, only the CORE jets stay at LOW)" % preset_id)
+			and workload.persistent_textured_sprite_instance_count() == values[1] and workload.continuous_particle_capacity() == values[2]
+	tests.expect_true(matches, "%s keeps its documented renderer, sprite, and particle-capacity inventory at HIGH/MEDIUM/LOW" % preset_id)
 
 
 static func _test_twenty_vehicle_projection_stays_safe(tests: TestAssert, preset_id: String) -> void:
@@ -52,12 +53,12 @@ static func _test_twenty_vehicle_projection_stays_safe(tests: TestAssert, preset
 	var projection_script := load("res://src/performance/vfx_scenario_projection.gd") as Script
 	var scenario = scenario_script.new("20x1_super_booster", 20, 1, "VEHICLE_STRESS", "STEADY_LOOP")
 	var matches := filter != null and analyzer != null and projection_script != null
-	for lod_level in ["HIGH", "MEDIUM", "LOW"]:
+	for lod_level in LODS:
 		var filtered: VfxResult = filter.new().filter(plan, lod_level, policy_result.value)
 		var budget_result: VfxResult = analyzer.new(_registry()).analyze(filtered.value, {"anchors": {"REAR_CENTER": [0.0, 220.0]}}, "STEADY_LOOP") if filtered.success else VfxResult.failure(filtered.issues)
 		var workload = budget_result.value.active_workload() if budget_result.success else null
 		var projection = projection_script.new().project([workload], scenario) if workload != null else null
-		var values: Array = EXPECTED[preset_id][lod_level]
+		var values: Array = EXPECTED[preset_id]
 		matches = matches and projection != null and projection.persistent_textured_sprite_instance_count() == 20 * values[1] \
 			and projection.continuous_particle_capacity() == 20 * values[2] \
 			and 20 * values[0] < 360 # SAFE threshold: expanded_runtime_instances

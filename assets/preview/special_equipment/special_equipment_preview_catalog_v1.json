@@ -13,6 +13,7 @@
       "active_frame_rate": 24.0,
       "deploy_duration_seconds": 0.5,
       "retract_duration_seconds": 0.5,
+      "vfx_starts_at": "deploy",
       "marks": ["mk1", "mk2", "mk3", "mk4"],
       "asset_root": "res://assets/preview/special_equipment/downforce_wing"
     },
@@ -26,6 +27,7 @@
       "active_frame_rate": 24.0,
       "deploy_duration_seconds": 0.5,
       "retract_duration_seconds": 0.5,
+      "vfx_starts_at": "deploy",
       "marks": ["mk1", "mk2", "mk3", "mk4"],
       "asset_root": "res://assets/preview/special_equipment/forcefield_tire"
     },
@@ -39,6 +41,7 @@
       "active_frame_rate": 24.0,
       "deploy_duration_seconds": 0.5,
       "retract_duration_seconds": 0.5,
+      "vfx_starts_at": "deploy",
       "marks": ["mk1", "mk2", "mk3", "mk4", "mk5"],
       "asset_root": "res://assets/preview/special_equipment/rotor_lift"
     },
