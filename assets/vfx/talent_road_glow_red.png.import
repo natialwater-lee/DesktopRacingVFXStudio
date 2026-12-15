@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2auw3t5smk3d"
-path="res://.godot/imported/talent_furious_overtake_aura_a.png-b64c1acef517e986a0bb393aa3417112.ctex"
+uid="uid://devy2n28xjll7"
+path="res://.godot/imported/talent_road_glow_red.png-e566e985cf20945812e0c429477dc4fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/talent.furious_overtake/assets/talent_furious_overtake_aura_a.png"
-dest_files=["res://.godot/imported/talent_furious_overtake_aura_a.png-b64c1acef517e986a0bb393aa3417112.ctex"]
+source_file="res://assets/vfx/talent_road_glow_red.png"
+dest_files=["res://.godot/imported/talent_road_glow_red.png-e566e985cf20945812e0c429477dc4fa.ctex"]
 
 [params]
 

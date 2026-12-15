@@ -5,11 +5,13 @@ const Export = preload("res://src/export/vfx_export_service.gd")
 const AssetRegistry = preload("res://src/preview/rendering/vfx_preview_asset_registry.gd")
 const AssetResolver = preload("res://src/preview/rendering/vfx_preview_asset_resolver.gd")
 const PATH = "res://presets/examples/talent.furious_overtake.vfx.json"
+const FLOW_PATH = "res://presets/examples/talent.furious_overtake_flow.vfx.json"
 const ASSETS := {
-	"fx.furious_overtake_aura_a": Vector2i(192, 320),
-	"fx.furious_overtake_aura_b": Vector2i(192, 320),
-	"fx.furious_overtake_rear_beam": Vector2i(64, 256),
-	"fx.furious_overtake_spark": Vector2i(32, 32),
+	"fx.road_glow_red": Vector2i(256, 256),
+	"fx.energy_streak_a": Vector2i(128, 512),
+	"fx.energy_streak_b": Vector2i(128, 512),
+	"fx.energy_streak_c": Vector2i(128, 512),
+	"fx.energy_mist_a": Vector2i(256, 256),
 }
 
 
@@ -21,7 +23,7 @@ static func run(t: TestAssert) -> void:
 		return
 	var d: Dictionary = result.value.normalized_data
 	_check_structure(t, d)
-	_check_start_bridges_into_loop(t, d)
+	_check_flow(t)
 	_check_export_plan(t)
 
 
@@ -33,47 +35,31 @@ static func _check_assets(t: TestAssert) -> void:
 		var texture: Texture2D = resolved.value.get("texture") as Texture2D if resolved.success else null
 		ok = ok and resolved.success and not resolved.value.get("is_fallback", true) \
 			and texture != null and Vector2i(texture.get_size()) == ASSETS[asset_id]
-	t.expect_true(ok, "Furious Overtake resolves its crack auras, rear beam and spark textures without fallback")
+	t.expect_true(ok, "Furious Overtake resolves its streak, mist and glow textures without fallback")
 
 
 static func _check_structure(t: TestAssert, d: Dictionary) -> void:
 	var phases: Dictionary = d.get("phases", {})
-	var start := _by_id(phases.get("start", {}).get("layers", []))
 	var loop := _by_id(phases.get("loop", {}).get("layers", []))
-	var all_layers: Array = []
-	all_layers.append_array(phases.get("start", {}).get("layers", []))
-	all_layers.append_array(phases.get("loop", {}).get("layers", []))
-	var crimson := all_layers.all(func(layer: Dictionary) -> bool:
-		var color: Array = layer.get("parameters", {}).get("color_rgba", [])
-		# Red-dominant tint keeps the effect apart from the orange booster flame.
-		return layer.get("type") == "PARTICLE" and layer.get("blend_mode") == "ADDITIVE" \
-			and layer.get("render_plane") == "UNDER_VEHICLE" \
-			and color.size() == 4 and float(color[0]) >= 0.99 and float(color[1]) < 0.8 and float(color[2]) < 0.8
-	)
-	t.expect_true(
-		d.get("preset_id") == "talent.furious_overtake" and d.get("category") == "RACE_TALENT" \
-		and d.get("lifecycle", {}).get("mode") == "START_LOOP_END" and d.get("runtime_inputs", []).is_empty() \
-		and phases.get("end", {}).get("layers", []).is_empty() \
-		and start.size() == 3 and start.has("start.rage_flash") and start.has("start.crack_burst") and start.has("start.spark_burst") \
-		and loop.size() == 4 and loop.has("loop.aura_a") and loop.has("loop.aura_b") and loop.has("loop.rear_beam") and loop.has("loop.sparks") \
-		and loop["loop.sparks"].get("importance") == "DETAIL" \
-		and crimson,
-		"Furious Overtake uses additive crimson crack auras, a rear beam and sparks, with an empty END so early charge-consumed endings drain naturally"
-	)
+	t.expect_true(d.get("preset_id") == "talent.furious_overtake" and d.get("category") == "RACE_TALENT" and d.get("runtime_inputs", []).is_empty() \
+		and phases.start.layers.size() == 8 and loop.size() == 15 and phases.end.layers.size() == 5, "Furious Overtake has its own START, LOOP and END")
+	var on_road := ["loop.trail_a", "loop.trail_b", "loop.trail_c", "loop.mist", "loop.embers", "loop.road_arcs"].all(func(id: String) -> bool:
+		return loop.get(id, {}).get("space_mode") == "VEHICLE_FOLLOW_WORLD_TRAIL")
+	t.expect_true(on_road, "Furious Overtake leaves its streaks, mist and embers on the road")
+	var pictures := {}
+	for id in loop:
+		if id.begins_with("loop.arc_") and not id.begins_with("loop.arc_light"): pictures[loop[id].parameters.sprite_asset_ref] = loop[id].parameters.emission_rate_per_second
+	t.expect_true(pictures.size() == 5 and pictures.values().all(func(hz: float) -> bool: return hz <= 8.0), "Furious Overtake flashes five different arcs, each under 8 Hz")
 
 
-static func _check_start_bridges_into_loop(t: TestAssert, d: Dictionary) -> void:
-	var phases: Dictionary = d.get("phases", {})
-	var start_duration := float(phases.get("start", {}).get("duration_seconds", 0.0))
-	var start := _by_id(phases.get("start", {}).get("layers", []))
-	var loop := _by_id(phases.get("loop", {}).get("layers", []))
-	var first_aura_delay := 1.0 / float(loop.get("loop.aura_a", {}).get("parameters", {}).get("emission_rate_per_second", 1.0))
-	var burst_life := float(start.get("start.crack_burst", {}).get("parameters", {}).get("lifetime_seconds", 0.0))
-	var ok := burst_life >= start_duration + first_aura_delay
-	for layer_id in ["loop.aura_a", "loop.aura_b"]:
-		var p: Dictionary = loop.get(layer_id, {}).get("parameters", {})
-		ok = ok and float(p.get("lifetime_seconds", 0.0)) > 1.0 / float(p.get("emission_rate_per_second", 1.0))
-	t.expect_true(ok, "Furious Overtake START cracks outlive the first LOOP aura emission and each aura overlaps itself")
+static func _check_flow(t: TestAssert) -> void:
+	var result: VfxResult = Pipeline.new().load_and_validate(FLOW_PATH)
+	t.expect_true(result.success and result.value.normalized_data.phases.loop.layers.all(func(layer: Dictionary) -> bool:
+		return layer.type == "CURVE_FLOW" and layer.parameters.halo_rgb[0] > 0.9 and layer.parameters.halo_rgb[1] < 0.3), "Furious Overtake flow is a red CURVE_FLOW ribbon")
+	if not result.success: return
+	var half: Dictionary = result.value.raw_data.duplicate(true)
+	half.phases.loop.layers[0].parameters.erase("halo_rgb")
+	t.expect_true(not preload("res://src/app/vfx_preset_pipeline.gd").new().build_document_from_value(half).success, "CURVE_FLOW rejects one colour without the other")
 
 
 static func _check_export_plan(t: TestAssert) -> void:
@@ -82,8 +68,8 @@ static func _check_export_plan(t: TestAssert) -> void:
 	var ids: Array = manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
 	ids.sort()
 	t.expect_true(
-		plan.success and ids == ["fx.furious_overtake_aura_a", "fx.furious_overtake_aura_b", "fx.furious_overtake_rear_beam", "fx.furious_overtake_spark"],
-		"Furious Overtake compiles to a package that depends only on its four textures"
+		plan.success and ids.size() == 12 and ASSETS.keys().all(func(id: String) -> bool: return id in ids),
+		"Furious Overtake compiles to a package that depends only on its twelve textures, got %d" % ids.size()
 	)
 
 

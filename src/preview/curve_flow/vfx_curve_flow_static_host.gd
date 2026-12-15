@@ -17,6 +17,10 @@ func configure(texture: Texture2D) -> void:
 	shader_material.set_shader_parameter("path_length", float(evaluator.tables[0].length))
 	shader_material.set_shader_parameter("brightness", float(lane.brightness))
 	shader_material.set_shader_parameter("texture_phase", float(lane.texture_phase))
+	shader_material.set_shader_parameter("recolor", lane.has("core_rgb"))
+	if lane.has("core_rgb"):
+		shader_material.set_shader_parameter("core_rgb", Vector3(lane.core_rgb[0], lane.core_rgb[1], lane.core_rgb[2]))
+		shader_material.set_shader_parameter("halo_rgb", Vector3(lane.halo_rgb[0], lane.halo_rgb[1], lane.halo_rgb[2]))
 	material = shader_material
 	heads.resize(64)
 	refresh()

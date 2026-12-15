@@ -1,0 +1,87 @@
+extends SceneTree
+# Soft art for the talent effects of VFX batch 4-A v2 (2026-12-16), mist and streaks white so every talent tints them. Run:
+#   godot --headless --path <studio> --script res://tools/talent_v2_art_prep.gd
+# Painted from noise: energy_mist_a/b (round soft cloud), energy_streak_a/b/c (thick wavy band of energy along Y, soft ends).
+# road_glow_gold/red: wide soft light. Made from existing blue art: bolt_red_a..e (electric arcs, white core and red edge).
+const OUT := "res://assets/vfx/"
+const BOLTS := [["talent_bolt_red_a", "super_booster_bolt", Rect2(0, 0, 1, 1)],
+	["talent_bolt_red_b", "talent_energy_conversion_rear_arc_a", Rect2(0, 0, 0.5, 1)], ["talent_bolt_red_c", "talent_energy_conversion_rear_arc_a", Rect2(0.5, 0, 0.5, 1)],
+	["talent_bolt_red_d", "talent_energy_conversion_rear_arc_b", Rect2(0, 0, 0.5, 1)], ["talent_bolt_red_e", "talent_energy_conversion_rear_arc_b", Rect2(0.5, 0, 0.5, 1)]]
+
+var _cloud := FastNoiseLite.new()
+var _warp := FastNoiseLite.new()
+
+
+func _init() -> void:
+	_cloud.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_cloud.fractal_octaves = 4
+	_cloud.frequency = 1.0
+	_warp.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_warp.fractal_octaves = 2
+	_warp.frequency = 1.0
+	_paint("talent_energy_mist_a", Vector2i(256, 256), _mist.bind(3.0))
+	_paint("talent_energy_mist_b", Vector2i(256, 256), _mist.bind(41.0))
+	_paint("talent_energy_streak_a", Vector2i(128, 512), _streak.bind(7.0))
+	_paint("talent_energy_streak_b", Vector2i(128, 512), _streak.bind(23.0))
+	_paint("talent_energy_streak_c", Vector2i(128, 512), _streak.bind(61.0))
+	# A TEXTURED_SPRITE takes no colour, so the soft road glow comes in the talent's colour.
+	_paint("talent_road_glow_gold", Vector2i(256, 256), _glow, Color(1.0, 0.72, 0.28))
+	_paint("talent_road_glow_red", Vector2i(256, 256), _glow, Color(1.0, 0.16, 0.12))
+	for row in BOLTS: _bolt(row[0], row[1], row[2])
+	quit()
+
+
+## uv 0..1 -> light 0..1.
+func _mist(uv: Vector2, seed: float) -> float:
+	var p := uv * 2.0 - Vector2.ONE
+	var bend := Vector2(_warp.get_noise_2d(uv.x * 2.2 + seed, uv.y * 2.2), _warp.get_noise_2d(uv.x * 2.2, uv.y * 2.2 + seed)) * 0.35
+	var fall := 1.0 - smoothstep(0.1, 0.95, (p + bend * 0.6).length())
+	var puff := clampf(_cloud.get_noise_3d((uv.x + bend.x) * 2.6, (uv.y + bend.y) * 2.6, seed) * 0.9 + 0.55, 0.0, 1.0)
+	return fall * lerpf(0.35, 1.0, puff) * (1.0 - smoothstep(0.85, 1.0, p.length()))
+
+
+## A wide soft glow, slightly cloudy so it looks like light on asphalt.
+func _glow(uv: Vector2) -> float:
+	var d := (uv * 2.0 - Vector2.ONE).length()
+	return pow(clampf(1.0 - d, 0.0, 1.0), 1.4) * (0.9 + 0.2 * _cloud.get_noise_2d(uv.x * 3.0, uv.y * 3.0))
+
+
+## Three strands winding around each other inside a soft thick body.
+func _streak(uv: Vector2, seed: float) -> float:
+	var x := uv.x * 2.0 - 1.0
+	var ends := smoothstep(0.0, 0.3, uv.y) * (1.0 - smoothstep(0.55, 1.0, uv.y))
+	var spine := _warp.get_noise_2d(uv.y * 2.4, seed) * 0.35
+	var body := exp(-pow((x - spine) / 0.34, 2.0)) * 0.42
+	var light := 0.0
+	for i in 3:
+		var at := spine + sin(uv.y * TAU * (1.1 + 0.3 * i) + seed + i * 2.1) * 0.26 + _warp.get_noise_2d(uv.y * 5.0, seed + i * 9.0) * 0.25
+		var width := 0.075 + 0.05 * (_warp.get_noise_2d(uv.y * 4.0, seed - i * 5.0) + 0.5)
+		light += exp(-pow((x - at) / width, 2.0)) * (0.6 + 0.4 * _cloud.get_noise_2d(uv.y * 6.0, seed + i * 3.0))
+	return clampf(body + light * 0.75, 0.0, 1.0) * ends * (1.0 - smoothstep(0.8, 1.0, absf(x)))
+
+
+func _paint(base_name: String, size: Vector2i, light_at: Callable, color := Color.WHITE) -> void:
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for y in size.y:
+		for x in size.x:
+			image.set_pixel(x, y, Color(color, light_at.call(Vector2((x + 0.5) / size.x, (y + 0.5) / size.y))))
+	_save(image, base_name)
+
+
+func _bolt(base_name: String, source: String, part: Rect2) -> void:
+	var image := Image.load_from_file(ProjectSettings.globalize_path(OUT + source + ".png"))
+	image.convert(Image.FORMAT_RGBA8)
+	var full := Vector2(image.get_size())
+	image = image.get_region(Rect2i(Vector2i(part.position * full), Vector2i(part.size * full)))
+	image = image.get_region(image.get_used_rect())
+	for y in image.get_height():
+		for x in image.get_width():
+			var c := image.get_pixel(x, y)
+			# white hot core (the pictures are white in the middle, blue at the edge), softer edge
+			image.set_pixel(x, y, Color(1.0, lerpf(0.55, 1.0, c.r), lerpf(0.5, 1.0, c.r), c.a * lerpf(0.75, 1.0, c.r)))
+	_save(image, base_name)
+
+
+func _save(image: Image, base_name: String) -> void:
+	image.save_png(ProjectSettings.globalize_path(OUT + base_name + ".png"))
+	print("wrote ", base_name, " ", image.get_size())

@@ -395,6 +395,54 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_hex_disc.png"
     },
+    "fx.energy_mist_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_mist_a.png"
+    },
+    "fx.energy_mist_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_mist_b.png"
+    },
+    "fx.energy_streak_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_a.png"
+    },
+    "fx.energy_streak_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_b.png"
+    },
+    "fx.energy_streak_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_c.png"
+    },
+    "fx.bolt_red_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_a.png"
+    },
+    "fx.bolt_red_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_b.png"
+    },
+    "fx.bolt_red_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_c.png"
+    },
+    "fx.bolt_red_d": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_d.png"
+    },
+    "fx.bolt_red_e": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_e.png"
+    },
+    "fx.road_glow_gold": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_gold.png"
+    },
+    "fx.road_glow_red": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_red.png"
+    },
     "fx.talent_impact_aura": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_aura.png"

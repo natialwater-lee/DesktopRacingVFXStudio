@@ -1,0 +1,328 @@
+extends SceneTree
+# Reference talents of VFX batch 4-A v2 (2026-12-16): Solo Run and Furious Overtake. Run:
+#   godot --headless --path <studio> --script res://tools/talent_v2_preset_generator.gd
+# Every talent is built from four parts:
+#   1 core shape   energy that flows backwards: CURVE_FLOW ribbons near the car, streaks left on the road behind it
+#   2 mood light   wide soft glow around the car and on the road, breathing irregularly (two slow waves multiplied)
+#   3 particles    embers, sparks and mist that stay on the road (VEHICLE_FOLLOW_WORLD_TRAIL), random size / speed / turn
+#   4 variety      several pictures and layers with different rates, so no pattern repeats
+# CURVE_FLOW packages hold LOOP ribbons only, so each talent is two packages started and ended together by the Game:
+#   talent.solo_run.static_ribbon (ribbons) + talent.solo_run_aura        (everything else, START and END)
+#   talent.furious_overtake (everything else, START and END)       + talent.furious_overtake_flow (ribbons, red)
+# END: particles only (a sprite cannot ramp in END: effect-local time is unknown there).
+# Units: source px, 11 = 1 screen px, front -Y; car body about +-100 x +-230. Particle size = half the long side.
+const START_SEC := 1.0
+const PERIOD := 1.25 # "t" never wraps inside START
+const AURA := "fx.talent_impact_aura"
+const AURA_PX := 256.0
+const WORLD := "VEHICLE_FOLLOW_WORLD_TRAIL"
+# Solo Run: sunlight of the cut-in
+const GOLD := [1.0, 0.72, 0.28, 1.0]
+const PALE_GOLD := [1.0, 0.88, 0.58, 1.0]
+# Furious Overtake: red light streaks on the wet night road of the cut-in
+const RED := [1.0, 0.11, 0.07, 1.0]
+const HOT_RED := [1.0, 0.25, 0.12, 1.0]
+const FLOW_CORE := [1.0, 0.5, 0.36]
+const FLOW_HALO := [1.0, 0.1, 0.06]
+
+
+func _init() -> void:
+	var ok := _write_ribbon("talent.solo_run.static_ribbon", "Solo Run Static Ribbon", _solo_lanes())
+	ok = _write("talent.solo_run_aura", "Solo Run Aura", _solo_aura(), [], _breath()) and ok
+	ok = _write_ribbon("talent.furious_overtake_flow", "Furious Overtake Flow", _furious_lanes()) and ok
+	ok = _write("talent.furious_overtake", "Furious Overtake", _furious(), [], _breath()) and ok
+	quit(0 if ok else 1)
+
+
+# --- Solo Run
+
+## Points of the right side (x, y); the left side is mirrored. Wavy on purpose: the strands snake while they run back.
+func _solo_lanes() -> Array:
+	var main := [Vector2(62, -262), Vector2(132, -150), Vector2(112, 20), Vector2(152, 190), Vector2(112, 370), Vector2(150, 560), Vector2(128, 690)]
+	var outer := [Vector2(84, -250), Vector2(158, -110), Vector2(186, 70), Vector2(142, 240), Vector2(190, 420), Vector2(158, 620)]
+	var inner := [Vector2(90, -220), Vector2(118, -60), Vector2(160, 110), Vector2(118, 290), Vector2(96, 470), Vector2(136, 640)]
+	var top := [Vector2(24, -225), Vector2(52, -90), Vector2(34, 80), Vector2(62, 260), Vector2(34, 450), Vector2(70, 660)]
+	var lanes := []
+	for side in [["left", -1.0, 0.0], ["right", 1.0, 0.13]]:
+		lanes.append(_lane("side_%s_0" % side[0], main, side[1], "UNDER_VEHICLE", true, 1.0, 100.0, 640.0, 1080.0 + side[2] * 150.0, 0.30, 0.02 + side[2]))
+		lanes.append(_lane("side_%s_1" % side[0], outer, side[1], "UNDER_VEHICLE", true, 0.8, 78.0, 520.0, 1190.0 + side[2] * 150.0, 0.41, 0.17 + side[2]))
+		lanes.append(_lane("side_%s_2" % side[0], inner, side[1], "UNDER_VEHICLE", false, 0.75, 46.0, 460.0, 1290.0 + side[2] * 150.0, 0.37, 0.09 + side[2]))
+		lanes.append(_lane("top_%s" % side[0], top, side[1], "OVER_VEHICLE", false, 0.4, 30.0, 430.0, 1020.0 + side[2] * 150.0, 0.69, 0.26 + side[2] * 2.0))
+	return lanes
+
+
+func _solo_aura() -> Dictionary:
+	var road_back := Vector2(0.0, 330.0)
+	var glow_in := func(id: String) -> Array: return [_tm(id + ".in", "VISUAL_OPACITY_MULTIPLIER", 0.1, 0.5, 0.0, 1.0)]
+	var start := [
+		_glow("start.body", Vector2.ZERO, Vector2(760, 1020), 0, 1.0, "fx.road_glow_gold", glow_in.call("start.body")),
+		_glow("start.road", road_back, Vector2(620, 1300), 0, 0.7, "fx.road_glow_gold", glow_in.call("start.road") + [_tm("start.road.roll", "TRANSFORM_SCALE_Y", 0.1, 0.8, 0.25, 1.0)], Vector2(0.0, -100.0)),
+		# the flow opens backwards: streaks shot along both sides, light swelling from the rear wheels
+		_particle("start.unfurl", "fx.energy_streak_a", Vector2(0.0, 60.0), 3, {"burst_count": 5.0, "lifetime_seconds": 0.75, "emitter": {"shape": "BOX", "size": [270.0, 160.0]},
+			"size_start": 190.0, "size_end": 420.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.25, "alpha_start": 0.85, "color_rgba": GOLD,
+			"direction_degrees": 180.0, "spread_degrees": 14.0, "speed_min": 350.0, "speed_max": 750.0, "rotation_min_degrees": -6.0, "rotation_max_degrees": 6.0}),
+		_particle("start.swell", AURA, Vector2(0.0, 120.0), 1, {"burst_count": 1.0, "lifetime_seconds": 0.85, "size_start": 200.0, "size_end": 520.0, "alpha_start": 0.75, "color_rgba": GOLD}),
+		_flecks("start.flecks", 14.0, 0.9, 260.0, 950.0)]
+	var loop := [
+		_glow("loop.body", Vector2.ZERO, Vector2(760, 1020), 0, 1.0, "fx.road_glow_gold", _breathe("loop.body", 0.62)),
+		_glow("loop.road", road_back, Vector2(620, 1300), 0, 0.7, "fx.road_glow_gold", _breathe("loop.road", 0.5, true)),
+		# the thick soft body of the flow: golden energy drifting off both sides and left on the road
+		_world("loop.body_l", "fx.energy_streak_b", Vector2(-112.0, 190.0), 2, 5.9, 0.8, _solo_body()),
+		_world("loop.body_r", "fx.energy_streak_c", Vector2(112.0, 190.0), 2, 5.3, 0.8, _solo_body()),
+		_world("loop.mist_a", "fx.energy_mist_a", Vector2(0.0, 250.0), 1, 4.5, 1.1, _mist(GOLD, 0.5)),
+		_world("loop.mist_b", "fx.energy_mist_b", Vector2(0.0, 250.0), 1, 3.7, 1.3, _mist(PALE_GOLD, 0.36)),
+		_world("loop.flecks", "fx.talent_impact_ember", Vector2(0.0, 120.0), 4, 20.0, 0.95, _fleck(GOLD, 32.0, 9.0)),
+		_world("loop.flecks_pale", "fx.talent_impact_ember", Vector2(0.0, 60.0), 4, 8.3, 1.15, _fleck(PALE_GOLD, 24.0, 6.0)),
+		_world("loop.glints", "fx.energy_spark", Vector2(0.0, 160.0), 5, 5.3, 0.6, _fleck(PALE_GOLD, 52.0, 16.0))]
+	var end := [
+		_particle("end.glow", AURA, Vector2(0.0, 60.0), 0, {"burst_count": 1.0, "lifetime_seconds": 0.9, "size_start": 430.0, "size_end": 520.0, "alpha_start": 0.6, "color_rgba": GOLD}),
+		_particle("end.unravel", "fx.energy_streak_b", Vector2(0.0, 160.0), 3, {"burst_count": 6.0, "lifetime_seconds": 0.6, "emitter": {"shape": "BOX", "size": [280.0, 420.0]},
+			"size_start": 260.0, "size_end": 340.0, "size_multiplier_min": 0.6, "size_multiplier_max": 1.2, "alpha_start": 0.7, "color_rgba": GOLD,
+			"direction_degrees": 180.0, "spread_degrees": 60.0, "speed_min": 300.0, "speed_max": 700.0, "rotation_min_degrees": -22.0, "rotation_max_degrees": 22.0,
+			"angular_velocity_min_degrees_per_second": -40.0, "angular_velocity_max_degrees_per_second": 40.0}),
+		_flecks("end.flecks", 18.0, 1.1, 120.0, 700.0)]
+	return _phases(START_SEC, start, loop, 1.1, end)
+
+
+func _solo_body() -> Dictionary:
+	var p := _trail(GOLD, 0.6, 170.0)
+	p.merge({"emitter": {"shape": "BOX", "size": [50.0, 160.0]}, "size_start": 250.0, "size_end": 330.0}, true)
+	return p
+
+
+func _flecks(id: String, count: float, life: float, slow: float, fast: float) -> Dictionary:
+	var p := _fleck(PALE_GOLD, 26.0, 7.0)
+	p.merge({"burst_count": count, "emission_mode": "BURST", "lifetime_seconds": life, "speed_min": slow, "speed_max": fast, "spread_degrees": 110.0}, true)
+	var layer := _particle(id, "fx.talent_impact_ember", Vector2(0.0, 40.0), 4, p)
+	layer["space_mode"] = WORLD
+	return layer
+
+
+# --- Furious Overtake
+
+func _furious_lanes() -> Array:
+	var main := [Vector2(98, -60), Vector2(128, 80), Vector2(92, 230), Vector2(132, 400), Vector2(88, 580), Vector2(112, 720)]
+	var inner := [Vector2(60, 60), Vector2(34, 210), Vector2(74, 370), Vector2(26, 540), Vector2(58, 700)]
+	var cross := [Vector2(112, -130), Vector2(140, 40), Vector2(104, 200), Vector2(30, 380), Vector2(-28, 560), Vector2(22, 720)]
+	var lanes := []
+	for side in [["left", -1.0, 0.0], ["right", 1.0, 0.11]]:
+		lanes.append(_lane("side_%s" % side[0], main, side[1], "UNDER_VEHICLE", true, 1.0, 112.0, 620.0, 1350.0 + side[2] * 150.0, 0.26, 0.02 + side[2], true))
+		lanes.append(_lane("inner_%s" % side[0], inner, side[1], "UNDER_VEHICLE", false, 0.85, 52.0, 470.0, 1500.0 + side[2] * 150.0, 0.31, 0.08 + side[2], true))
+		lanes.append(_lane("cross_%s" % side[0], cross, side[1], "UNDER_VEHICLE", true, 0.7, 80.0, 540.0, 1260.0 + side[2] * 150.0, 0.43, 0.19 + side[2], true))
+	return lanes
+
+
+func _furious() -> Dictionary:
+	var back := Vector2(0.0, 400.0)
+	var ramp := func(id: String) -> Array: return [_tm(id + ".in", "VISUAL_OPACITY_MULTIPLIER", 0.05, 0.3, 0.0, 1.0)]
+	var start := [
+		_glow("start.body", Vector2.ZERO, Vector2(740, 980), 0, 0.95, "fx.road_glow_red", ramp.call("start.body")),
+		_glow("start.road", back, Vector2(660, 1500), 0, 0.6, "fx.road_glow_red", ramp.call("start.road") + [_tm("start.road.roll", "TRANSFORM_SCALE_Y", 0.05, 0.6, 0.2, 1.0)], Vector2(0.0, -100.0)),
+		_world("start.trail", "fx.energy_streak_a", Vector2(0.0, 380.0), 2, 22.0, 1.1, _trail(HOT_RED, 0.8, 130.0)),
+		# the burst: a red blast out of the rear, arcs thrown over the car, embers across the road
+		_particle("start.blast", "fx.energy_streak_c", Vector2(0.0, 330.0), 3, {"burst_count": 5.0, "lifetime_seconds": 0.6, "emitter": {"shape": "BOX", "size": [170.0, 60.0]},
+			"size_start": 240.0, "size_end": 560.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.2, "alpha_start": 1.0, "color_rgba": HOT_RED,
+			"direction_degrees": 180.0, "spread_degrees": 20.0, "speed_min": 300.0, "speed_max": 900.0, "rotation_min_degrees": -9.0, "rotation_max_degrees": 9.0}),
+		_particle("start.flash", AURA, Vector2(0.0, 180.0), 1, {"burst_count": 1.0, "lifetime_seconds": 0.6, "size_start": 260.0, "size_end": 560.0, "alpha_start": 0.9, "color_rgba": RED}),
+		_bolts("start.bolts", "b", 4.0, 0.4), _bolts("start.bolts_2", "a", 3.0, 0.28),
+		_embers("start.embers", 18.0, 1.0, 300.0, 1300.0)]
+	var loop := [
+		_glow("loop.body", Vector2.ZERO, Vector2(740, 980), 0, 0.85, "fx.road_glow_red", _breathe("loop.body", 0.6)),
+		_glow("loop.road", back, Vector2(660, 1500), 0, 0.6, "fx.road_glow_red", _breathe("loop.road", 0.55, true)),
+		# light streaks left on the road: three pictures at different rates, each a little turned and drifting
+		_world("loop.trail_a", "fx.energy_streak_a", Vector2(0.0, 380.0), 2, 9.1, 1.1, _trail(HOT_RED, 0.68, 130.0)),
+		_world("loop.trail_b", "fx.energy_streak_b", Vector2(0.0, 380.0), 2, 7.7, 1.25, _trail(RED, 0.6, 150.0)),
+		_world("loop.trail_c", "fx.energy_streak_c", Vector2(0.0, 380.0), 2, 6.3, 0.95, _trail([1.0, 0.5, 0.3, 1.0], 0.6, 90.0)),
+		_world("loop.mist", "fx.energy_mist_a", Vector2(0.0, 330.0), 1, 6.1, 1.35, _mist(RED, 0.26)),
+		_world("loop.embers", "fx.talent_impact_ember", Vector2(0.0, 200.0), 4, 21.0, 0.95, _fleck([1.0, 0.5, 0.2, 1.0], 30.0, 6.0)),
+		_world("loop.road_arcs", "fx.bolt_red_a", Vector2(0.0, 290.0), 4, 4.3, 0.28, {"emitter": {"shape": "BOX", "size": [230.0, 120.0]}, "size_start": 85.0, "size_end": 60.0,
+			"size_multiplier_min": 0.5, "size_multiplier_max": 1.3, "direction_degrees": 180.0, "spread_degrees": 160.0, "speed_min": 200.0, "speed_max": 700.0, "rotation_max_degrees": 360.0})]
+	# Arcs over the car: five pictures, random place, turn and size, rates with no common beat. Two of them light the surroundings
+	# (a glow layer with the same rate flashes on the same tick).
+	for row in [["b", 2.3], ["c", 1.7], ["d", 1.45], ["e", 1.95], ["a", 1.1]]:
+		loop.append(_arcs("loop.arc_" + row[0], row[0], row[1]))
+	for row in [["b", 2.3], ["d", 1.45]]:
+		loop.append(_particle("loop.arc_light_" + row[0], AURA, Vector2.ZERO, 1, {"emission_mode": "CONTINUOUS", "emission_rate_per_second": row[1], "max_particles": 1.0,
+			"lifetime_seconds": 0.26, "size_start": 420.0, "size_end": 470.0, "alpha_start": 0.6, "color_rgba": HOT_RED}))
+	var end := [
+		_particle("end.flash", AURA, Vector2(0.0, 120.0), 0, {"burst_count": 1.0, "lifetime_seconds": 0.75, "size_start": 440.0, "size_end": 540.0, "alpha_start": 0.75, "color_rgba": RED}),
+		_bolts("end.bolts", "c", 3.0, 0.35), _bolts("end.bolts_2", "e", 2.0, 0.22),
+		_embers("end.embers", 20.0, 1.1, 150.0, 800.0)]
+	var last := _particle("end.trail", "fx.energy_streak_b", Vector2(0.0, 330.0), 2, {"burst_count": 3.0})
+	last["parameters"].merge(_trail(HOT_RED, 0.9, 260.0), true)
+	last["parameters"].merge({"emission_mode": "BURST", "burst_count": 3.0, "lifetime_seconds": 0.7}, true)
+	last["space_mode"] = WORLD
+	end.append(last)
+	return _phases(START_SEC, start, loop, 1.1, end)
+
+
+func _arc_box() -> Dictionary:
+	return {"shape": "BOX", "size": [190.0, 380.0]}
+
+
+func _arcs(id: String, picture: String, rate: float) -> Dictionary:
+	var layer := _particle(id, "fx.bolt_red_" + picture, Vector2.ZERO, 6, {"emission_mode": "CONTINUOUS", "emission_rate_per_second": rate, "max_particles": 1.0,
+		"lifetime_seconds": 0.2, "emitter": _arc_box(), "size_start": 150.0, "size_end": 165.0, "size_multiplier_min": 0.6, "size_multiplier_max": 1.35, "alpha_end": 0.25,
+		"rotation_max_degrees": 360.0})
+	layer["render_plane"] = "OVER_VEHICLE"
+	return layer
+
+
+func _bolts(id: String, picture: String, count: float, life: float) -> Dictionary:
+	var layer := _particle(id, "fx.bolt_red_" + picture, Vector2.ZERO, 6, {"burst_count": count, "lifetime_seconds": life, "emitter": {"shape": "BOX", "size": [240.0, 440.0]},
+		"size_start": 150.0, "size_end": 190.0, "size_multiplier_min": 0.6, "size_multiplier_max": 1.3, "rotation_max_degrees": 360.0})
+	layer["render_plane"] = "OVER_VEHICLE"
+	return layer
+
+
+func _embers(id: String, count: float, life: float, slow: float, fast: float) -> Dictionary:
+	var p := _fleck([1.0, 0.5, 0.25, 1.0], 26.0, 6.0)
+	p.merge({"burst_count": count, "emission_mode": "BURST", "lifetime_seconds": life, "speed_min": slow, "speed_max": fast, "spread_degrees": 170.0}, true)
+	var layer := _particle(id, "fx.talent_impact_ember", Vector2(0.0, 140.0), 4, p)
+	layer["space_mode"] = WORLD
+	return layer
+
+
+# --- Shared parts
+
+## A streak of light lying on the road along the car's path.
+func _trail(color: Array, alpha: float, drift: float) -> Dictionary:
+	return {"emitter": {"shape": "BOX", "size": [130.0, 60.0]}, "size_start": 330.0, "size_end": 300.0, "size_multiplier_min": 0.75, "size_multiplier_max": 1.25,
+		"alpha_start": alpha, "color_rgba": color, "direction_degrees": 180.0, "spread_degrees": 150.0, "speed_min": 0.0, "speed_max": drift,
+		"rotation_min_degrees": -7.0, "rotation_max_degrees": 7.0, "angular_velocity_min_degrees_per_second": -8.0, "angular_velocity_max_degrees_per_second": 8.0}
+
+
+func _mist(color: Array, alpha: float) -> Dictionary:
+	return {"emitter": {"shape": "BOX", "size": [200.0, 80.0]}, "size_start": 150.0, "size_end": 320.0, "size_multiplier_min": 0.7, "size_multiplier_max": 1.3,
+		"alpha_start": alpha, "color_rgba": color, "direction_degrees": 180.0, "spread_degrees": 120.0, "speed_min": 20.0, "speed_max": 160.0,
+		"rotation_max_degrees": 360.0, "angular_velocity_min_degrees_per_second": -35.0, "angular_velocity_max_degrees_per_second": 35.0}
+
+
+func _fleck(color: Array, size: float, size_end: float) -> Dictionary:
+	return {"emitter": {"shape": "BOX", "size": [270.0, 300.0]}, "size_start": size, "size_end": size_end, "size_multiplier_min": 0.5, "size_multiplier_max": 1.7,
+		"color_rgba": color, "direction_degrees": 180.0, "spread_degrees": 130.0, "speed_min": 60.0, "speed_max": 520.0,
+		"rotation_max_degrees": 360.0, "angular_velocity_min_degrees_per_second": -120.0, "angular_velocity_max_degrees_per_second": 120.0}
+
+
+func _world(id: String, tex: String, at: Vector2, sort: int, rate: float, life: float, p: Dictionary) -> Dictionary:
+	var params := {"emission_mode": "CONTINUOUS", "emission_rate_per_second": rate, "lifetime_seconds": life, "max_particles": float(ceili(rate * life) + 1)}
+	params.merge(p, true)
+	var layer := _particle(id, tex, at, sort, params)
+	layer["space_mode"] = WORLD
+	return layer
+
+
+## Soft light of size (width, length) lying on the road under the car.
+func _glow(id: String, at: Vector2, size: Vector2, sort: int, opacity: float, tex: String, mods: Array, pivot := Vector2.ZERO) -> Dictionary:
+	return _sprite(id, tex, at, size / AURA_PX, sort, opacity, mods, pivot)
+
+
+func _breath() -> Array:
+	return [_osc("slow", 0.43), _osc("slower", 0.29, 110.0), _osc("flutter", 1.31, 40.0)]
+
+
+## Irregular brightness: waves without a common period multiplied.
+func _breathe(id: String, low: float, other := false) -> Array:
+	var pair := ["slower", "flutter"] if other else ["slow", "flutter"]
+	return [_mod(id + ".breath", _src(pair[0]), -1.0, 1.0, low, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
+		_mod(id + ".flutter", _src(pair[1]), -1.0, 1.0, 0.82, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
+		_mod(id + ".swell", _src(pair[0]), -1.0, 1.0, 0.94, 1.06, "TRANSFORM_SCALE_X")]
+
+
+## One ribbon lane through the points (mirrored for side -1). Cubics with C1 joins; a strand starts every `interval` seconds.
+func _lane(id: String, points: Array, side: float, plane: String, native: bool, brightness: float, half_width: float, length: float, speed: float, interval: float, delay: float, red := false) -> Dictionary:
+	var p := []
+	for point in points: p.append(Vector2(point.x * side, point.y))
+	var tangents := []
+	for i in p.size():
+		tangents.append((p[mini(i + 1, p.size() - 1)] - p[maxi(i - 1, 0)]) * (0.5 if i > 0 and i < p.size() - 1 else 1.0) / 3.0)
+	var curves := []
+	var travel := 0.0
+	for i in p.size() - 1:
+		travel += p[i].distance_to(p[i + 1])
+		var cubic := []
+		for v in [p[i], p[i] + tangents[i], p[i + 1] - tangents[i + 1], p[i + 1]]: cubic.append([v.x, v.y])
+		curves.append(cubic)
+	var params := {"profile_version": 2, "curves": curves, "delay": delay, "interval": interval, "length": length, "speed": speed,
+		"cap": ceili((travel * 1.05 + length) / speed / interval) + 1, "brightness": brightness, "half_width": half_width, "seed": 0,
+		"texture_mode": "NATIVE_STRAND" if native else "PROCEDURAL_RG", "texture_phase": fmod(delay * 2.7, 1.0),
+		"texture_asset_ref": "fx.solo_run_flow_strand_v1" if native else "fx.curve_flow_filaments_v1"}
+	if red: params.merge({"core_rgb": FLOW_CORE, "halo_rgb": FLOW_HALO})
+	return {"id": "loop." + id, "type": "CURVE_FLOW", "enabled": true, "importance": "CORE", "anchors": ["CENTER"], "blend_mode": "ADDITIVE",
+		"render_plane": plane, "sort_order": 0, "space_mode": "VEHICLE_LOCAL", "parameters": params,
+		"transform": {"offset": [0.0, 0.0], "rotation_degrees": 0.0, "scale": [1.0, 1.0]}}
+
+
+func _write_ribbon(id: String, display_name: String, lanes: Array) -> bool:
+	return _save({"schema_version": 1, "preset_id": id, "display_name": display_name, "category": "RACE_TALENT", "default_space_mode": "VEHICLE_LOCAL",
+		"lifecycle": {"mode": "START_LOOP_END"}, "runtime_inputs": [],
+		"phases": {"start": {"duration_seconds": 0.0, "layers": []}, "loop": {"layers": lanes}, "end": {"duration_seconds": 0.001, "layers": []}}})
+
+
+func _write(id: String, display_name: String, phases: Dictionary, inputs: Array, sources: Array) -> bool:
+	return _save({"schema_version": 1, "preset_id": id, "display_name": display_name, "category": "RACE_TALENT",
+		"default_space_mode": "VEHICLE_LOCAL", "lifecycle": {"mode": "START_LOOP_END"}, "runtime_inputs": inputs,
+		"runtime_modulation_sources": [_phase("t", 1.0 / PERIOD)] + sources, "phases": phases})
+
+
+func _save(preset: Dictionary) -> bool:
+	var f := FileAccess.open("res://presets/examples/%s.vfx.json" % preset.preset_id, FileAccess.WRITE)
+	f.store_string(JSON.stringify(preset, "  ", true) + "\n")
+	f.close()
+	var result: VfxResult = preload("res://src/app/vfx_preset_pipeline.gd").new().build_document_from_value(preset)
+	var phases: Dictionary = preset.phases
+	print("%s layers %d/%d/%d -> %s" % [preset.preset_id, phases.start.layers.size(), phases.loop.layers.size(), phases.end.layers.size(), "VALID" if result.success else "INVALID"])
+	for issue in result.issues: print("  ", issue.code, " ", issue.message, " ", issue.json_pointer)
+	return result.success
+
+
+func _phases(start_seconds: float, start: Array, loop: Array, end_seconds: float, end: Array) -> Dictionary:
+	return {"start": {"duration_seconds": start_seconds, "layers": start}, "loop": {"layers": loop}, "end": {"duration_seconds": end_seconds, "layers": end}}
+
+
+
+func _osc(id: String, hz: float, degrees := 0.0) -> Dictionary:
+	return {"id": "source." + id, "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": hz, "phase_degrees": degrees}
+
+
+func _phase(id: String, hz: float) -> Dictionary:
+	return {"id": "source." + id, "type": "LINEAR_PHASE", "frequency_hz": hz}
+
+
+func _src(id: String) -> Dictionary:
+	return {"type": "PRESET_SOURCE", "source_id": "source." + id}
+
+
+func _input(input_name: String) -> Dictionary:
+	return {"type": "RUNTIME_INPUT", "input": input_name}
+
+
+## Over START time, seconds.
+func _tm(id: String, target: String, from: float, until: float, a: float, b: float) -> Dictionary:
+	return _mod(id, _src("t"), from / PERIOD, until / PERIOD, a, b, target)
+
+
+func _mod(id: String, source: Dictionary, in_min: float, in_max: float, out_min: float, out_max: float, target: String) -> Dictionary:
+	var add := target.begins_with("TRANSFORM_OFFSET") or target in ["TRANSFORM_ROTATION_DEGREES", "VISUAL_BEND_OFFSET_X"]
+	return {"id": id, "operation": "ADD" if add else "MULTIPLY", "target": target, "source": source,
+		"mapping": {"type": "LINEAR_RANGE", "input_min": in_min, "input_max": in_max, "output_min": out_min, "output_max": out_max}}
+
+
+func _sprite(id: String, tex: String, at: Vector2, scale: Vector2, sort: int, opacity: float, mods: Array, pivot := Vector2.ZERO, blend := "ADDITIVE", rotation := 0.0) -> Dictionary:
+	return {"id": id, "type": "TEXTURED_SPRITE", "enabled": true, "importance": "CORE", "anchors": ["CENTER"],
+		"blend_mode": blend, "render_plane": "UNDER_VEHICLE", "sort_order": sort, "modulations": mods,
+		"parameters": {"opacity": opacity, "texture_asset_ref": tex},
+		"transform": {"offset": [at.x, at.y], "rotation_degrees": rotation, "scale": [scale.x, scale.y], "modulation_pivot_local": [pivot.x, pivot.y]}}
+
+
+func _particle(id: String, tex: String, at: Vector2, sort: int, p: Dictionary, blend := "ADDITIVE") -> Dictionary:
+	var params := {"acceleration": [0.0, 0.0], "alpha_start": 1.0, "alpha_end": 0.0, "angular_velocity_min_degrees_per_second": 0.0, "angular_velocity_max_degrees_per_second": 0.0,
+		"color_rgba": [1.0, 1.0, 1.0, 1.0], "direction_degrees": 0.0, "emission_mode": "BURST", "emitter": {"shape": "POINT"},
+		"rotation_min_degrees": 0.0, "rotation_max_degrees": 0.0, "size_multiplier_min": 1.0, "size_multiplier_max": 1.0,
+		"speed_min": 0.0, "speed_max": 0.0, "spread_degrees": 0.0, "sprite_asset_ref": tex}
+	params.merge(p, true)
+	return {"id": id, "type": "PARTICLE", "enabled": true, "importance": "CORE", "anchors": ["CENTER"],
+		"blend_mode": blend, "render_plane": "UNDER_VEHICLE", "sort_order": sort, "parameters": params,
+		"transform": {"offset": [at.x, at.y], "rotation_degrees": 0.0, "scale": [1.0, 1.0]}}
+
+
