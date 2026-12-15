@@ -1,23 +1,27 @@
 extends SceneTree
-# Talent activation impact, batch 4-A drafts (2026-12-15, stage 0: four looks to pick from; none is final). Run:
-#   godot --headless --path <studio> --script res://tools/talent_spark_variants_generator.gd -- A|B|C|D
+# Talent activation impact, batch 4-A drafts E (2026-12-15, stage 0: size x length to pick from; none is final). Run:
+#   godot --headless --path <studio> --script res://tools/talent_spark_variants_generator.gd -- E1|E2|E3|E4
+# E1 normal 0.5 s / E2 normal 0.8 s / E3 large 0.5 s / E4 large 0.8 s (large: run tools/talent_spark_prep.gd -- thick first).
 # Writes presets/examples/talent.activation_impact.vfx.json (the Game id, so a draft can stand in for the current package).
-# A glint star at the nose / B light blades slashing across the car / C a spark running round the outline / D = B + a small star.
-# No ring, no hex, no aura round the car (the old look read as a shield). All of it is over in ~0.4 s, in START only:
-# the talent's own START shows after it. White art, tinted per talent by the Game. Source px: 11 = 1 screen px, front -Y.
+# A star flashes at the driver's seat, light runs from there along the car outline to the nose and the tail, the outline glows
+# for a moment. No slanted blades, ring or hex (the old look read as a shield). START only. White art, tinted per talent by the
+# Game. Source px: 11 = 1 screen px, front -Y.
 const OUT := "res://presets/examples/talent.activation_impact.vfx.json"
-const START_SECONDS := 0.42
-const PERIOD := 0.5 # LINEAR_PHASE period (longer than START, so it never wraps)
+const PREP := preload("res://tools/talent_spark_prep.gd")
+const PERIOD := 1.0 # LINEAR_PHASE period (longer than START, so it never wraps)
+# [large, flash, sweep, afterglow (seconds)]
+const VARIANTS := {"E1": [false, 0.1, 0.3, 0.1], "E2": [false, 0.15, 0.45, 0.2], "E3": [true, 0.1, 0.3, 0.1], "E4": [true, 0.15, 0.45, 0.2]}
 
 
 func _init() -> void:
-	var variant: String = (OS.get_cmdline_user_args() + PackedStringArray(["D"]))[0]
-	var layers: Array = {"A": _star_look, "B": _blades, "C": _outline_run, "D": _mixed}[variant].call()
+	var variant: String = (OS.get_cmdline_user_args() + PackedStringArray(["E2"]))[0]
+	var row: Array = VARIANTS[variant]
+	var layers := _look(row[0], row[1], row[2], row[3])
 	var preset := {"schema_version": 1.0, "preset_id": "talent.activation_impact", "display_name": "Talent Activation Impact",
 		"category": "UTILITY", "lifecycle": {"mode": "START_LOOP_END"}, "default_space_mode": "VEHICLE_LOCAL",
 		"runtime_inputs": ["intensity"],
 		"runtime_modulation_sources": [{"id": "start.t", "type": "LINEAR_PHASE", "frequency_hz": 1.0 / PERIOD}],
-		"phases": {"start": {"duration_seconds": START_SECONDS, "layers": layers}, "loop": {"layers": []},
+		"phases": {"start": {"duration_seconds": row[1] + row[2] + row[3], "layers": layers}, "loop": {"layers": []},
 			"end": {"duration_seconds": 0.05, "layers": []}}}
 	var result: VfxResult = preload("res://src/app/vfx_preset_pipeline.gd").new().build_document_from_value(preset)
 	print("talent.activation_impact %s layers=%d -> %s" % [variant, layers.size(), "VALID" if result.success else "INVALID"])
@@ -26,83 +30,35 @@ func _init() -> void:
 	quit(0 if result.success else 1)
 
 
-# --- looks
+# --- look
 
-func _star_look() -> Array:
-	return _star("start.star", Vector2(48.0, -190.0), 4.2, 0.0) + [_glow("start.afterglow", Vector2(20.0, -120.0), 2.4, 0.10, 0.42)]
-
-
-func _blades() -> Array:
+func _look(large: bool, flash: float, sweep: float, glow: float) -> Array:
+	var seat := Vector2(0.0, PREP.SEAT_Y)
+	var total := flash + sweep + glow
+	var start := flash * 0.6 # the light leaves while the star is still bright
+	var last := flash + sweep
 	var out: Array = []
-	# [rear-left start x, y, length scale, width scale, delay, opacity]
-	for b in [[-130.0, 190.0, 1.6, 5.2, 0.0, 1.0], [30.0, 300.0, 1.2, 3.6, 0.05, 1.0], [-280.0, 110.0, 1.1, 3.4, 0.09, 1.0]]:
-		for core in [false, true]: # coloured blade + a thin copy that turns its middle white
-			out.append(_blade("start.blade_%d" % out.size(), Vector2(b[0], b[1]), b[2] * (0.85 if core else 1.0), b[3] * (0.45 if core else 1.0), b[4], b[5]))
-	out.append(_glow("start.afterglow", Vector2(0.0, -20.0), 2.3, 0.08, 0.38))
+	# star: its visible cross is about one car width (large: two)
+	for part in [["", 1.0], ["_core", 0.6]]: # the smaller copy makes the middle white under a strong tint
+		var id: String = "start.star" + part[0]
+		out.append(_sprite(id, "fx.talent_spark_star", seat, Vector2.ONE * (3.0 if large else 1.5) * part[1], 1.0, 8, [
+			_op(id + ".in", 0.0, 0.03, 0.0, 1.0), _op(id + ".out", flash, flash + sweep * 0.35, 1.0, 0.0),
+			_tm(id + ".gx", "TRANSFORM_SCALE_X", 0.0, flash * 0.6, 0.35, 1.0), _tm(id + ".gy", "TRANSFORM_SCALE_Y", 0.0, flash * 0.6, 0.35, 1.0),
+			_tm(id + ".sx", "TRANSFORM_SCALE_X", flash, flash + sweep * 0.35, 1.0, 0.4)]))
+	# light over the body, one band to the nose and one to the tail
+	for way in [["front", -1.0, PREP.HALF.y + PREP.SEAT_Y, 0.0], ["rear", 1.0, PREP.HALF.y - PREP.SEAT_Y, 180.0]]:
+		var id: String = "start.bar_" + way[0]
+		out.append(_sprite(id, "fx.talent_spark_bar", seat, Vector2(1.75, 2.6 if large else 1.7), 0.8 if large else 0.65, 6, [
+			_op(id + ".in", start, start + 0.05, 0.0, 1.0), _op(id + ".out", last - 0.06, last + 0.02, 1.0, 0.0),
+			_tm(id + ".run", "TRANSFORM_OFFSET_Y", start, last, 0.0, way[1] * way[2], "ADD")], way[3]))
+	# outline: four steps from the seat outwards, each flares as the light passes, then stays dimmer until the end
+	for i in 4:
+		var id := "start.sweep_%d" % (i + 1)
+		var at := lerpf(start, last - 0.05, i / 3.0)
+		out.append(_sprite(id, "fx.talent_spark_sweep_%d" % (i + 1), Vector2.ZERO, Vector2.ONE * PREP.SCALE, 1.0, 7, [
+			_op(id + ".in", at - 0.03, at + 0.04, 0.0, 1.0), _op(id + ".dim", at + 0.07, at + 0.07 + sweep * 0.5, 1.0, 0.5),
+			_op(id + ".out", total - glow * 0.8, total, 1.0, 0.0)]))
 	return out
-
-
-func _outline_run() -> Array:
-	var out: Array = []
-	for side in [-1.0, 1.0]:
-		for i in 3: # head + two fading copies behind it
-			out.append(_runner("start.run_%s%d" % ["l" if side < 0.0 else "r", i], side, 0.03 * i, [1.0, 0.8, 0.5][i]))
-	out.append(_sprite("start.outline", "UNDER_VEHICLE", "fx.talent_spark_outline", Vector2.ZERO, Vector2(1.6, 1.8), 0.0, 1.0, 1, [
-		_op("start.outline.rise", 0.05, 0.26, 0.0, 1.0), _op("start.outline.fall", 0.29, 0.41, 1.0, 0.0)]))
-	out += _star("start.star", Vector2(0.0, -225.0), 3.0, 0.22)
-	return out
-
-
-func _mixed() -> Array:
-	var out := _blades()
-	out.pop_back()
-	out += _star("start.star", Vector2(62.0, -180.0), 3.3, 0.15)
-	out.append(_glow("start.afterglow", Vector2(20.0, -80.0), 2.2, 0.10, 0.40))
-	return out
-
-
-# --- parts
-
-# Glint: snaps open in 0.03 s, holds, closes thin; a second smaller copy makes the core white under a strong tint.
-func _star(id: String, at: Vector2, size: float, delay: float) -> Array:
-	var out: Array = []
-	for part in [["", 1.0, 1.0], ["_core", 0.55, 1.0]]:
-		var lid: String = id + part[0]
-		out.append(_sprite(lid, "OVER_VEHICLE", "fx.talent_spark_star", at, Vector2.ONE * size * part[1], 0.0, part[2], 8, [
-			_op(lid + ".in", delay, delay + 0.03, 0.0, 1.0), _op(lid + ".out", delay + 0.11, delay + 0.2, 1.0, 0.0),
-			_tm(lid + ".gx", "TRANSFORM_SCALE_X", delay, delay + 0.05, 0.4, 1.0), _tm(lid + ".gy", "TRANSFORM_SCALE_Y", delay, delay + 0.05, 0.4, 1.0),
-			_tm(lid + ".sx", "TRANSFORM_SCALE_X", delay + 0.1, delay + 0.2, 1.0, 0.45),
-			_tm(lid + ".turn", "TRANSFORM_ROTATION_DEGREES", delay, delay + 0.2, -8.0, 14.0, "ADD")]))
-	return out
-
-
-# Light blade: 34 deg off the travel direction, shoots forward-right across the car and thins out.
-func _blade(id: String, from: Vector2, length: float, width: float, delay: float, opacity: float) -> Dictionary:
-	var travel := Vector2(0.0, -470.0).rotated(deg_to_rad(34.0))
-	return _sprite(id, "OVER_VEHICLE", "fx.talent_spark_blade", from, Vector2(width, length), 34.0, opacity, 6, [
-		_op(id + ".in", delay, delay + 0.03, 0.0, 1.0), _op(id + ".out", delay + 0.18, delay + 0.31, 1.0, 0.0),
-		_tm(id + ".mx", "TRANSFORM_OFFSET_X", delay, delay + 0.24, 0.0, travel.x, "ADD"), _tm(id + ".my", "TRANSFORM_OFFSET_Y", delay, delay + 0.24, 0.0, travel.y, "ADD"),
-		_tm(id + ".thin", "TRANSFORM_SCALE_X", delay + 0.12, delay + 0.31, 1.0, 0.3)])
-
-
-# Runs tail -> flank -> nose on one side in 0.27 s; both sides meet at the nose.
-func _runner(id: String, side: float, delay: float, opacity: float) -> Dictionary:
-	var points := [Vector2(0.0, 255.0), Vector2(120.0 * side, 180.0), Vector2(120.0 * side, -150.0), Vector2(0.0, -245.0)]
-	var times := [0.0, 0.06, 0.20, 0.27]
-	var mods := [_op(id + ".in", delay, delay + 0.02, 0.0, 1.0), _op(id + ".out", delay + 0.25, delay + 0.29, 1.0, 0.0)]
-	var turn := [55.0 * side, 0.0, -50.0 * side]
-	for i in 3:
-		var step: Vector2 = points[i + 1] - points[i]
-		if step.x != 0.0: mods.append(_tm("%s.x%d" % [id, i], "TRANSFORM_OFFSET_X", delay + times[i], delay + times[i + 1], 0.0, step.x, "ADD"))
-		mods.append(_tm("%s.y%d" % [id, i], "TRANSFORM_OFFSET_Y", delay + times[i], delay + times[i + 1], 0.0, step.y, "ADD"))
-		if i > 0: mods.append(_tm("%s.r%d" % [id, i], "TRANSFORM_ROTATION_DEGREES", delay + times[i] - 0.015, delay + times[i] + 0.015, 0.0, turn[i] - turn[i - 1], "ADD"))
-	return _sprite(id, "OVER_VEHICLE", "fx.talent_spark_comet", points[0], Vector2(7.5, 1.15), turn[0], opacity, 6, mods)
-
-
-# Talent-coloured light left on the car and the road for a moment (no edge, no ring).
-func _glow(id: String, at: Vector2, size: float, from: float, until: float) -> Dictionary:
-	return _sprite(id, "UNDER_VEHICLE", "fx.talent_impact_aura", at, Vector2.ONE * size, 0.0, 0.75, 0, [
-		_op(id + ".in", from - 0.05, from + 0.03, 0.0, 1.0), _op(id + ".out", from + 0.06, until, 1.0, 0.0)])
 
 
 func _op(id: String, from: float, until: float, a: float, b: float) -> Dictionary:
@@ -114,7 +70,7 @@ func _tm(id: String, target: String, from: float, until: float, a: float, b: flo
 		"mapping": {"type": "LINEAR_RANGE", "input_min": from / PERIOD, "input_max": until / PERIOD, "output_min": a, "output_max": b}}
 
 
-func _sprite(id: String, plane: String, texture: String, at: Vector2, scale: Vector2, rotation: float, opacity: float, order: int, mods: Array) -> Dictionary:
-	return {"id": id, "type": "TEXTURED_SPRITE", "importance": "CORE", "blend_mode": "ADDITIVE", "render_plane": plane, "anchors": ["CENTER"],
+func _sprite(id: String, texture: String, at: Vector2, scale: Vector2, opacity: float, order: int, mods: Array, rotation := 0.0) -> Dictionary:
+	return {"id": id, "type": "TEXTURED_SPRITE", "importance": "CORE", "blend_mode": "ADDITIVE", "render_plane": "OVER_VEHICLE", "anchors": ["CENTER"],
 		"enabled": true, "sort_order": float(order), "transform": {"offset": [at.x, at.y], "rotation_degrees": rotation, "scale": [scale.x, scale.y]},
 		"parameters": {"texture_asset_ref": texture, "opacity": opacity}, "modulations": mods}
