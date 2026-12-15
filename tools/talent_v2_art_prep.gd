@@ -2,7 +2,7 @@ extends SceneTree
 # Soft art for the talent effects of VFX batch 4-A v2 (2026-12-16), mist and streaks white so every talent tints them. Run:
 #   godot --headless --path <studio> --script res://tools/talent_v2_art_prep.gd
 # Painted from noise: energy_mist_a/b (round soft cloud), energy_streak_a/b/c (thick wavy band of energy along Y, soft ends).
-# road_glow_gold/red: wide soft light. Made from existing blue art: bolt_red_a..e (electric arcs, white core and red edge).
+# road_glow_*: wide soft light. air_wave_a/b: pushed air. light_beam: straight light. Made from existing blue art: bolt_red_a..e and bolt_blue_a..e (electric arcs, white core).
 const OUT := "res://assets/vfx/"
 const BOLTS := [["talent_bolt_red_a", "super_booster_bolt", Rect2(0, 0, 1, 1)],
 	["talent_bolt_red_b", "talent_energy_conversion_rear_arc_a", Rect2(0, 0, 0.5, 1)], ["talent_bolt_red_c", "talent_energy_conversion_rear_arc_a", Rect2(0.5, 0, 0.5, 1)],
@@ -27,7 +27,15 @@ func _init() -> void:
 	# A TEXTURED_SPRITE takes no colour, so the soft road glow comes in the talent's colour.
 	_paint("talent_road_glow_gold", Vector2i(256, 256), _glow, Color(1.0, 0.72, 0.28))
 	_paint("talent_road_glow_red", Vector2i(256, 256), _glow, Color(1.0, 0.16, 0.12))
-	for row in BOLTS: _bolt(row[0], row[1], row[2])
+	_paint("talent_road_glow_white", Vector2i(256, 256), _glow, Color(0.86, 0.93, 1.0))
+	_paint("talent_road_glow_yellow", Vector2i(256, 256), _glow, Color(1.0, 0.86, 0.16))
+	_paint("talent_road_glow_blue", Vector2i(256, 256), _glow, Color(0.2, 0.5, 1.0))
+	_paint("talent_air_wave_a", Vector2i(192, 384), _air_wave.bind(5.0))
+	_paint("talent_air_wave_b", Vector2i(192, 384), _air_wave.bind(33.0))
+	_paint("talent_light_beam", Vector2i(128, 512), _beam)
+	for row in BOLTS:
+		_bolt(row[0], row[1], row[2])
+		_bolt(str(row[0]).replace("red", "blue"), row[1], row[2], false)
 	quit()
 
 
@@ -38,6 +46,26 @@ func _mist(uv: Vector2, seed: float) -> float:
 	var fall := 1.0 - smoothstep(0.1, 0.95, (p + bend * 0.6).length())
 	var puff := clampf(_cloud.get_noise_3d((uv.x + bend.x) * 2.6, (uv.y + bend.y) * 2.6, seed) * 0.9 + 0.55, 0.0, 1.0)
 	return fall * lerpf(0.35, 1.0, puff) * (1.0 - smoothstep(0.85, 1.0, p.length()))
+
+
+## A crescent of pushed air bulging to the left (-x): soft cloudy body, brighter outer lip. Turned 180 degrees for the right side.
+func _air_wave(uv: Vector2, seed: float) -> float:
+	var y := uv.y * 2.0 - 1.0
+	var lip := 0.16 + 0.55 * y * y + _warp.get_noise_2d(uv.y * 2.5, seed) * 0.06 # x of the outer lip, 0..1
+	var inside := uv.x - lip
+	if inside < -0.08: return 0.0
+	var taper := pow(clampf(1.0 - absf(y), 0.0, 1.0), 0.7)
+	var edge := exp(-pow(inside / 0.07, 2.0)) * 0.85
+	var puff := clampf(_cloud.get_noise_3d(uv.x * 4.0, uv.y * 6.0, seed) * 0.9 + 0.55, 0.0, 1.0)
+	var body := exp(-maxf(inside, 0.0) / 0.3) * 0.95 * puff * smoothstep(-0.05, 0.02, inside)
+	return clampf(edge * (0.6 + 0.4 * puff) + body, 0.0, 1.0) * taper * (1.0 - smoothstep(0.85, 1.0, uv.x))
+
+
+## A straight beam of light along Y: hot thin core, soft thick edge, long tapered ends.
+func _beam(uv: Vector2) -> float:
+	var x := absf(uv.x * 2.0 - 1.0)
+	var ends := smoothstep(0.0, 0.22, uv.y) * (1.0 - smoothstep(0.7, 1.0, uv.y))
+	return clampf(exp(-pow(x / 0.16, 2.0)) * 0.75 + exp(-pow(x / 0.42, 2.0)) * 0.45, 0.0, 1.0) * ends * (1.0 - smoothstep(0.85, 1.0, x))
 
 
 ## A wide soft glow, slightly cloudy so it looks like light on asphalt.
@@ -68,7 +96,7 @@ func _paint(base_name: String, size: Vector2i, light_at: Callable, color := Colo
 	_save(image, base_name)
 
 
-func _bolt(base_name: String, source: String, part: Rect2) -> void:
+func _bolt(base_name: String, source: String, part: Rect2, red := true) -> void:
 	var image := Image.load_from_file(ProjectSettings.globalize_path(OUT + source + ".png"))
 	image.convert(Image.FORMAT_RGBA8)
 	var full := Vector2(image.get_size())
@@ -77,6 +105,9 @@ func _bolt(base_name: String, source: String, part: Rect2) -> void:
 	for y in image.get_height():
 		for x in image.get_width():
 			var c := image.get_pixel(x, y)
+			if not red:
+				image.set_pixel(x, y, Color(c, c.a * lerpf(0.75, 1.0, c.r)))
+				continue
 			# white hot core (the pictures are white in the middle, blue at the edge), softer edge
 			image.set_pixel(x, y, Color(1.0, lerpf(0.55, 1.0, c.r), lerpf(0.5, 1.0, c.r), c.a * lerpf(0.75, 1.0, c.r)))
 	_save(image, base_name)

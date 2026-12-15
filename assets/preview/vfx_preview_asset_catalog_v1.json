@@ -443,6 +443,54 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_road_glow_red.png"
     },
+    "fx.road_glow_white": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_white.png"
+    },
+    "fx.road_glow_yellow": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_yellow.png"
+    },
+    "fx.road_glow_blue": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_blue.png"
+    },
+    "fx.air_wave_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_wave_a.png"
+    },
+    "fx.air_wave_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_wave_b.png"
+    },
+    "fx.light_beam": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_light_beam.png"
+    },
+    "fx.shockwave_ground_rings": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_ground_rings.png"
+    },
+    "fx.bolt_blue_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_a.png"
+    },
+    "fx.bolt_blue_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_b.png"
+    },
+    "fx.bolt_blue_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_c.png"
+    },
+    "fx.bolt_blue_d": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_d.png"
+    },
+    "fx.bolt_blue_e": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_e.png"
+    },
     "fx.talent_impact_aura": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_aura.png"

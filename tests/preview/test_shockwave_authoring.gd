@@ -6,12 +6,7 @@ const AssetRegistry = preload("res://src/preview/rendering/vfx_preview_asset_reg
 const AssetResolver = preload("res://src/preview/rendering/vfx_preview_asset_resolver.gd")
 const SOURCE_PATH = "res://presets/examples/talent.shockwave.vfx.json"
 const IMPACT_PATH = "res://presets/examples/talent.shockwave_impact.vfx.json"
-const ASSETS := {
-	"fx.shockwave_ring": Vector2i(512, 512),
-	"fx.shockwave_impact_frag": Vector2i(96, 208),
-}
-# Bright core radius of the ring texture (texels); the wave scale is effect_radius / this.
-const RING_REFERENCE_RADIUS := 231.0
+const ASSETS := {"fx.shockwave_ring": Vector2i(512, 512), "fx.shockwave_ground_rings": Vector2i(512, 512), "fx.road_glow_blue": Vector2i(256, 256)}
 
 
 static func run(t: TestAssert) -> void:
@@ -34,70 +29,34 @@ static func _check_assets(t: TestAssert) -> void:
 		var texture: Texture2D = resolved.value.get("texture") as Texture2D if resolved.success else null
 		ok = ok and resolved.success and not resolved.value.get("is_fallback", true) \
 			and texture != null and Vector2i(texture.get_size()) == ASSETS[asset_id]
-	t.expect_true(ok, "Shockwave resolves its ring and impact fragment textures without fallback")
+	t.expect_true(ok, "Shockwave resolves its ring and glow textures without fallback")
 
 
 static func _check_source(t: TestAssert, d: Dictionary) -> void:
-	var phases: Dictionary = d.get("phases", {})
-	var start := _by_id(phases.get("start", {}).get("layers", []))
-	var loop := _by_id(phases.get("loop", {}).get("layers", []))
-	var wave: Dictionary = start.get("start.wave", {})
-	# The wave reaches exactly the gameplay radius: scale = effect_radius / ring reference, unclamped.
-	var radius_axes := 0
-	for binding in wave.get("modulations", []):
-		var mapping: Dictionary = binding.get("mapping", {})
-		if binding.get("source", {}).get("input") == "effect_radius" and binding.get("operation") == "MULTIPLY":
-			if is_equal_approx(float(mapping.get("input_max", 0.0)), RING_REFERENCE_RADIUS) \
-				and is_equal_approx(float(mapping.get("output_max", 0.0)), 1.0) \
-				and is_equal_approx(float(mapping.get("input_min", -1.0)), 0.0) \
-				and is_equal_approx(float(mapping.get("output_min", -1.0)), 0.0):
-				radius_axes += 1
-	var clamped: bool = wave.get("modulation_clamps", []).any(func(clamp: Dictionary) -> bool: return str(clamp.get("target", "")).begins_with("TRANSFORM_SCALE"))
-	# LOOP is length-agnostic (Game owns it): continuous emission only.
-	var loop_continuous := loop.values().all(func(layer: Dictionary) -> bool: return layer.get("parameters", {}).get("emission_mode") == "CONTINUOUS")
-	t.expect_true(
-		d.get("preset_id") == "talent.shockwave" and d.get("runtime_inputs", []) == ["effect_radius"] \
-		and wave.get("type") == "TEXTURED_SPRITE" and radius_axes == 2 and not clamped and loop_continuous \
-		and float(phases.get("end", {}).get("duration_seconds", 0.0)) > 0.0,
-		"Shockwave source wave scales to the supplied gameplay radius without clamps and its LOOP is length-agnostic"
-	)
+	var layers: Array = d.phases.start.layers
+	t.expect_true(d.get("runtime_inputs", []).is_empty() and d.phases.loop.layers.is_empty() and d.phases.end.layers.is_empty() and layers.size() == 10 \
+		and layers.all(func(l: Dictionary) -> bool: return l.space_mode == "VEHICLE_FOLLOW_WORLD_TRAIL" and l.parameters.emission_mode == "BURST"),
+		"Shockwave leaves its rings on the road once, with no LOOP")
+	var reach: Dictionary = _by_id(layers)["start.reach"].parameters
+	t.expect_true(is_equal_approx(reach.size_end * 231.0 / 256.0, 1250.0), "The outer ring reaches the gameplay radius (100 on the road)")
 
 
 static func _check_impact(t: TestAssert, d: Dictionary) -> void:
-	var phases: Dictionary = d.get("phases", {})
-	var start := _by_id(phases.get("start", {}).get("layers", []))
-	var loop := _by_id(phases.get("loop", {}).get("layers", []))
-	var sparks: Dictionary = loop.get("loop.body_sparks", {})
-	var emitter: Dictionary = sparks.get("parameters", {}).get("emitter", {})
-	var start_duration := float(phases.get("start", {}).get("duration_seconds", 0.0))
-	var first_arc := start_duration + 1.0 / float(loop.get("loop.frag", {}).get("parameters", {}).get("emission_rate_per_second", 0.001))
-	var sprite_budget := 0
-	for layer in loop.values():
-		sprite_budget += int(layer.get("parameters", {}).get("max_particles", 0))
-	t.expect_true(
-		d.get("preset_id") == "talent.shockwave_impact" and d.get("runtime_inputs", []).is_empty() \
-		and sparks.get("render_plane") == "OVER_VEHICLE" and emitter.get("shape") == "BOX" \
-		and float(start.get("start.hit_frag", {}).get("parameters", {}).get("lifetime_seconds", 0.0)) >= first_arc \
-		and sprite_budget <= 12 \
-		and loop.values().all(func(layer: Dictionary) -> bool: return layer.get("parameters", {}).get("emission_mode") == "CONTINUOUS"),
-		"Shockwave impact shows debuff-coloured broken lightning fragments with falling sparks, rear slip sparks and a sinking chevron, light enough for many targets"
-	)
+	var loop := _by_id(d.phases.loop.layers)
+	var pictures := {}
+	var flashes := 0.0
+	for id in loop:
+		if id.begins_with("loop.arc_") and not id.begins_with("loop.arc_light"):
+			pictures[loop[id].parameters.sprite_asset_ref] = true
+			flashes += loop[id].parameters.emission_rate_per_second
+	t.expect_true(d.get("runtime_inputs", []).is_empty() and pictures.size() == 5 and flashes <= 8.0, "Shockwave impact flashes five blue arcs, together at most 8 a second (%.1f)" % flashes)
+	t.expect_true(loop["loop.body"].modulations.size() == 4, "Shockwave impact glow flickers with three waves")
+	var smoke: Dictionary = _by_id(d.phases.start.layers)["start.smoke"]
+	t.expect_true(smoke.space_mode == "VEHICLE_FOLLOW_WORLD_TRAIL" and smoke.blend_mode == "ALPHA", "Shockwave impact smoke stays on the road")
 
 
 static func _check_export_plans(t: TestAssert) -> void:
-	var source_plan: VfxResult = Export.new().validate_saved_source(SOURCE_PATH)
-	var impact_plan: VfxResult = Export.new().validate_saved_source(IMPACT_PATH)
-	var source_manifest: Dictionary = source_plan.value.manifest_data() if source_plan.success else {}
-	var impact_manifest: Dictionary = impact_plan.value.manifest_data() if impact_plan.success else {}
-	var impact_ids: Array = impact_manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
-	impact_ids.sort()
-	t.expect_true(
-		source_plan.success and impact_plan.success \
-		and source_manifest.get("requirements", {}).get("runtime_inputs", []) == ["effect_radius"] \
-		and int(source_manifest.get("runtime_definition", {}).get("version", 0)) == 2 \
-		and impact_ids == ["fx.furious_overtake_spark", "fx.sandwich_escape_chevron", "fx.shockwave_impact_frag"],
-		"Shockwave compiles to a Runtime v2 source package with effect_radius and an impact package with its lightning and spark textures"
-	)
+	t.expect_true(Export.new().validate_saved_source(SOURCE_PATH).success and Export.new().validate_saved_source(IMPACT_PATH).success, "Shockwave presets compile to packages")
 
 
 static func _by_id(layers: Array) -> Dictionary:

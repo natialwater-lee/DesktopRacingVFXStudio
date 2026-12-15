@@ -1,76 +1,64 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 871,
+      "byte_size": 25613,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_spark",
-      "package_path": "assets/talent_wheel_to_wheel_spark.png",
-      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
+      "logical_id": "fx.air_wave_a",
+      "package_path": "assets/talent_air_wave_a.png",
+      "sha256": "66418ad2ed5e4698d0678d5f92f50abf024c8e64e8480f3b9680949e9297a36f"
     },
     {
-      "byte_size": 14665,
+      "byte_size": 25133,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_turbulence_a",
-      "package_path": "assets/talent_wheel_to_wheel_turbulence_a.png",
-      "sha256": "3b9324c1300269b14a32f8ef9ec4a29e9439c33a3ebded4125fc2f2d7d1fd069"
+      "logical_id": "fx.air_wave_b",
+      "package_path": "assets/talent_air_wave_b.png",
+      "sha256": "12f774853ecc36d82eacc0194d91a1006fecc1b2d1876b0ad55e03eb55d60899"
     },
     {
-      "byte_size": 9035,
+      "byte_size": 72582,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_turbulence_b",
-      "package_path": "assets/talent_wheel_to_wheel_turbulence_b.png",
-      "sha256": "969b10edb392029a7476549471aae6be101ad1aed464d58214cdc3159a9ec901"
+      "logical_id": "fx.race_road_smoke_puff",
+      "package_path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
     },
     {
-      "byte_size": 87664,
+      "byte_size": 15435,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_wave_body",
-      "package_path": "assets/talent_wheel_to_wheel_wave_body.png",
-      "sha256": "cbcfe7931429e2b2161c1c428943cc676935abe8b907681fab376635fb33f9eb"
-    },
-    {
-      "byte_size": 30848,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wheel_to_wheel_wave_rim",
-      "package_path": "assets/talent_wheel_to_wheel_wave_rim.png",
-      "sha256": "bca68d712080a78b6e23c6efe1dcae0ba1992d8bf7889de4248aacbe2911c86a"
+      "logical_id": "fx.road_glow_white",
+      "package_path": "assets/talent_road_glow_white.png",
+      "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
     }
   ],
   "files": [
     {
-      "byte_size": 871,
-      "path": "assets/talent_wheel_to_wheel_spark.png",
-      "sha256": "319c4bc6230654ac02774bf1a797fb8b489e90501e58117054b5b0aded5eccf8"
+      "byte_size": 72582,
+      "path": "assets/race_road_smoke_puff.png",
+      "sha256": "cac0dcaf8a23896dba1904568651e0d14ba90b1ce8ba0e3f1a6ed362e11022ac"
     },
     {
-      "byte_size": 14665,
-      "path": "assets/talent_wheel_to_wheel_turbulence_a.png",
-      "sha256": "3b9324c1300269b14a32f8ef9ec4a29e9439c33a3ebded4125fc2f2d7d1fd069"
+      "byte_size": 25613,
+      "path": "assets/talent_air_wave_a.png",
+      "sha256": "66418ad2ed5e4698d0678d5f92f50abf024c8e64e8480f3b9680949e9297a36f"
     },
     {
-      "byte_size": 9035,
-      "path": "assets/talent_wheel_to_wheel_turbulence_b.png",
-      "sha256": "969b10edb392029a7476549471aae6be101ad1aed464d58214cdc3159a9ec901"
+      "byte_size": 25133,
+      "path": "assets/talent_air_wave_b.png",
+      "sha256": "12f774853ecc36d82eacc0194d91a1006fecc1b2d1876b0ad55e03eb55d60899"
     },
     {
-      "byte_size": 87664,
-      "path": "assets/talent_wheel_to_wheel_wave_body.png",
-      "sha256": "cbcfe7931429e2b2161c1c428943cc676935abe8b907681fab376635fb33f9eb"
+      "byte_size": 15435,
+      "path": "assets/talent_road_glow_white.png",
+      "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
     },
     {
-      "byte_size": 30848,
-      "path": "assets/talent_wheel_to_wheel_wave_rim.png",
-      "sha256": "bca68d712080a78b6e23c6efe1dcae0ba1992d8bf7889de4248aacbe2911c86a"
-    },
-    {
-      "byte_size": 38036,
+      "byte_size": 35154,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "9dc4dcf81f40d75a0af4dbd2078896970c5c68f2144dd80d91ee6ace00c48f2c"
+      "sha256": "910c85eb943f40f5e31fb453ce0aa343e6e28f3ffdfb4a95eeb434b9901ac420"
     },
     {
-      "byte_size": 36533,
+      "byte_size": 32279,
       "path": "source/talent.wheel_to_wheel.vfx.json",
-      "sha256": "89628493c2fd8736bd675bf517cd15290cd8c9e494dddbc90d41a0418bf8d9b0"
+      "sha256": "560656cc294a965a2ec05a5dad7833323561cdd8bd7704a24dcc444325ce687e"
     }
   ],
   "package_format_version": 1,
@@ -85,7 +73,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 14,
+      "CORE": 18,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -95,14 +83,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 38036,
+    "byte_size": 35154,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "9dc4dcf81f40d75a0af4dbd2078896970c5c68f2144dd80d91ee6ace00c48f2c",
+    "sha256": "910c85eb943f40f5e31fb453ce0aa343e6e28f3ffdfb4a95eeb434b9901ac420",
     "version": 2
   },
   "source": {
-    "byte_size": 36533,
+    "byte_size": 32279,
     "path": "source/talent.wheel_to_wheel.vfx.json",
-    "sha256": "89628493c2fd8736bd675bf517cd15290cd8c9e494dddbc90d41a0418bf8d9b0"
+    "sha256": "560656cc294a965a2ec05a5dad7833323561cdd8bd7704a24dcc444325ce687e"
   }
 }
