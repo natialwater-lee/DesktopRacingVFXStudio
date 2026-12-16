@@ -1,6 +1,20 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 21494,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 22306,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_b",
+      "package_path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
       "byte_size": 1082,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.furious_overtake_spark",
@@ -31,6 +45,16 @@
   ],
   "files": [
     {
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 22306,
+      "path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
       "byte_size": 1082,
       "path": "assets/talent_furious_overtake_spark.png",
       "sha256": "869f6adcc994ee1b5ef863aedcadf21d1a7948e9a8a8fa04612f3458c3f0bbb9"
@@ -51,14 +75,14 @@
       "sha256": "9b53ee704d3dfdc10ade777fe52b8a2a19cedda81b2b8b57b4466e47bfa08a7a"
     },
     {
-      "byte_size": 15332,
+      "byte_size": 21889,
       "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "6cc336b623dec736ee19ff0738f9a78f9fa34ae84b7253f32a275ab929d9e3e5"
+      "sha256": "19f0fd1e0175e045b07e3d7f107b4d992eb906f58976efe00dfd0d9b1f3074ce"
     },
     {
-      "byte_size": 14718,
+      "byte_size": 21201,
       "path": "source/talent.pit_stop_ace.vfx.json",
-      "sha256": "f863c49c7009b8776758852239b05e984d76ed82ae3cc7c54ecbfb8b74b54daa"
+      "sha256": "c9e62bf4c68fb92bbc6a0e6edc99bc0a8dc94fb26c1f57e41261503418d014cd"
     }
   ],
   "package_format_version": 1,
@@ -73,7 +97,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 9,
+      "CORE": 13,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -83,14 +107,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 15332,
+    "byte_size": 21889,
     "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "6cc336b623dec736ee19ff0738f9a78f9fa34ae84b7253f32a275ab929d9e3e5",
+    "sha256": "19f0fd1e0175e045b07e3d7f107b4d992eb906f58976efe00dfd0d9b1f3074ce",
     "version": 1
   },
   "source": {
-    "byte_size": 14718,
+    "byte_size": 21201,
     "path": "source/talent.pit_stop_ace.vfx.json",
-    "sha256": "f863c49c7009b8776758852239b05e984d76ed82ae3cc7c54ecbfb8b74b54daa"
+    "sha256": "c9e62bf4c68fb92bbc6a0e6edc99bc0a8dc94fb26c1f57e41261503418d014cd"
   }
 }

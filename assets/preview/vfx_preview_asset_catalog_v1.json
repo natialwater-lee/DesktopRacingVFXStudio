@@ -471,6 +471,126 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_blast_ring_b.png"
     },
+    "fx.circuit_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_a.png"
+    },
+    "fx.circuit_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_b.png"
+    },
+    "fx.circuit_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_c.png"
+    },
+    "fx.circuit_all": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_all.png"
+    },
+    "fx.data_bit": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_data_bit.png"
+    },
+    "fx.flame_tongue_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_a.png"
+    },
+    "fx.flame_tongue_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_b.png"
+    },
+    "fx.flame_tongue_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_c.png"
+    },
+    "fx.chain_link_thick": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_link_thick.png"
+    },
+    "fx.chain_link_thick_heat": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_link_thick_heat.png"
+    },
+    "fx.chain_shard": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_shard.png"
+    },
+    "fx.chain_shade": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_shade.png"
+    },
+    "fx.ice_track_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_ice_track_a.png"
+    },
+    "fx.ice_track_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_ice_track_b.png"
+    },
+    "fx.sun_shaft": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_sun_shaft.png"
+    },
+    "fx.scan_wave_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_scan_wave_a.png"
+    },
+    "fx.scan_wave_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_scan_wave_b.png"
+    },
+    "fx.road_shade_teal": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_shade_teal.png"
+    },
+    "fx.road_glow_cyan": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_cyan.png"
+    },
+    "fx.road_glow_lime": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_lime.png"
+    },
+    "fx.road_glow_orange": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_orange.png"
+    },
+    "fx.air_flow_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_a.png"
+    },
+    "fx.air_flow_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_b.png"
+    },
+    "fx.air_flow_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_c.png"
+    },
+    "fx.shield_film_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_film_a.png"
+    },
+    "fx.shield_film_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_film_b.png"
+    },
+    "fx.shield_ripple": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_ripple.png"
+    },
+    "fx.energy_arc_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_arc_a.png"
+    },
+    "fx.energy_arc_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_arc_b.png"
+    },
+    "fx.road_shade_blue": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_shade_blue.png"
+    },
     "fx.air_wave_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_air_wave_a.png"

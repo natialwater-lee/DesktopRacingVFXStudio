@@ -17,7 +17,7 @@ static func run(tests: TestAssert) -> void:
 static func _test_plan_is_independent_snapshot(tests: TestAssert) -> void:
 	var builder_script := load("res://src/preview/rendering/vfx_preview_render_plan_builder.gd") as Script
 	var pipeline := VfxPresetPipelineModel.new()
-	var document_result: VfxResult = pipeline.load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = pipeline.load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	tests.expect_true(builder_script != null and document_result.success, "Render Plan test requires a builder and a valid Zero Zone document")
 	if builder_script == null or not document_result.success:
 		return
@@ -57,7 +57,7 @@ static func _test_vehicle_multi_anchor_expands_in_declared_order(tests: TestAsse
 	var builder_script := load("res://src/preview/rendering/vfx_preview_render_plan_builder.gd") as Script
 	var resolver_script := load("res://src/preview/rendering/vfx_preview_instance_resolver.gd") as Script
 	var pipeline := VfxPresetPipelineModel.new()
-	var document_result: VfxResult = pipeline.load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = pipeline.load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if builder_script == null or resolver_script == null or not document_result.success:
 		tests.expect_true(false, "Multi-anchor expansion requires the Plan Builder, Instance Resolver, and a valid document")
 		return

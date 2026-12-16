@@ -1,6 +1,13 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 26891,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_spark",
+      "package_path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
+    },
+    {
       "byte_size": 75940,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.photosynthesis_energy_aura_a",
@@ -20,9 +27,59 @@
       "logical_id": "fx.photosynthesis_sun_rays",
       "package_path": "assets/talent_photosynthesis_sun_rays.png",
       "sha256": "ce34d413d699d73eeee847d37f8a52442f77862eedb38339bd44827aebf26bd7"
+    },
+    {
+      "byte_size": 15435,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_gold",
+      "package_path": "assets/talent_road_glow_gold.png",
+      "sha256": "6d61aa365e3d26effc669013e663aa896cc7c37f4ee707db2e39391e77c080cf"
+    },
+    {
+      "byte_size": 15435,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_lime",
+      "package_path": "assets/talent_road_glow_lime.png",
+      "sha256": "62e278ebc10020201374cf4d3a26911ccb13ae058f138ffa9ff80d8da11e13ac"
+    },
+    {
+      "byte_size": 12453,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.sun_shaft",
+      "package_path": "assets/talent_sun_shaft.png",
+      "sha256": "2fc7b04da442aba3c47aa4547fa26aa9837b39223f4be415541a5e13bda36d54"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
+    {
+      "byte_size": 26891,
+      "path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
     {
       "byte_size": 75940,
       "path": "assets/talent_photosynthesis_energy_aura_a.png",
@@ -39,14 +96,29 @@
       "sha256": "ce34d413d699d73eeee847d37f8a52442f77862eedb38339bd44827aebf26bd7"
     },
     {
-      "byte_size": 9746,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "8ce83543a0286567fa155139301d9a648d377c3fa533e49694b433272a09f259"
+      "byte_size": 15435,
+      "path": "assets/talent_road_glow_gold.png",
+      "sha256": "6d61aa365e3d26effc669013e663aa896cc7c37f4ee707db2e39391e77c080cf"
     },
     {
-      "byte_size": 9249,
+      "byte_size": 15435,
+      "path": "assets/talent_road_glow_lime.png",
+      "sha256": "62e278ebc10020201374cf4d3a26911ccb13ae058f138ffa9ff80d8da11e13ac"
+    },
+    {
+      "byte_size": 12453,
+      "path": "assets/talent_sun_shaft.png",
+      "sha256": "2fc7b04da442aba3c47aa4547fa26aa9837b39223f4be415541a5e13bda36d54"
+    },
+    {
+      "byte_size": 34333,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "5001e77587a84d7f46a2528d88de0dbfc4614693e0a1d0ce741510377c54ab94"
+    },
+    {
+      "byte_size": 31618,
       "path": "source/talent.photosynthesis.vfx.json",
-      "sha256": "5d0f97187a0f436b6dcc7ee5db15386b216778a45aded1ccb9637a543f1c95a8"
+      "sha256": "e1239707152eb24a687b40a3332ff0758100966f20eb9912df14f7c7aa1b8af3"
     }
   ],
   "package_format_version": 1,
@@ -61,8 +133,8 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 5,
-      "DETAIL": 1,
+      "CORE": 18,
+      "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
@@ -71,14 +143,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 9746,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "8ce83543a0286567fa155139301d9a648d377c3fa533e49694b433272a09f259",
-    "version": 1
+    "byte_size": 34333,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "5001e77587a84d7f46a2528d88de0dbfc4614693e0a1d0ce741510377c54ab94",
+    "version": 2
   },
   "source": {
-    "byte_size": 9249,
+    "byte_size": 31618,
     "path": "source/talent.photosynthesis.vfx.json",
-    "sha256": "5d0f97187a0f436b6dcc7ee5db15386b216778a45aded1ccb9637a543f1c95a8"
+    "sha256": "e1239707152eb24a687b40a3332ff0758100966f20eb9912df14f7c7aa1b8af3"
   }
 }

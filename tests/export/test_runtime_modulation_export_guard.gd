@@ -33,7 +33,7 @@ static func _test_linear_phase_runtime_v2_projection_and_static_v1_no_leak(tests
 		"LINEAR_PHASE source records deep-copy deterministically into portable Runtime Definition v2 while Package Format remains v1"
 	)
 
-	var static_document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var static_document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var static_result: VfxResult = compiler.compile(static_document.value) if compiler != null and static_document.success else VfxResult.failure(static_document.issues if static_document != null else [])
 	var static_runtime: Variant = JSON.parse_string(static_result.value.runtime_text()) if static_result.success else null
 	tests.expect_true(
@@ -78,7 +78,7 @@ static func _test_visual_bend_runtime_v2_projection_and_v1_isolation(tests: Test
 		"static Visual Bend metadata selects Runtime Definition v2 without inventing a modulation binding"
 	)
 
-	var static_document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var static_document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var static_result: VfxResult = compiler.compile(static_document.value) if compiler != null and static_document.success else VfxResult.failure(static_document.issues if static_document != null else [])
 	var static_runtime: Variant = JSON.parse_string(static_result.value.runtime_text()) if static_result.success else null
 	tests.expect_true(static_result.success and static_runtime is Dictionary and static_runtime.get("runtime_definition_version") == 1 and not static_result.value.runtime_text().contains("visual_bend"), "static no-bend Presets retain the Runtime Definition v1 path without Visual Bend metadata leakage")

@@ -9,7 +9,7 @@ const AssetRegistry = preload("res://src/preview/rendering/vfx_preview_asset_reg
 const AssetResolver = preload("res://src/preview/rendering/vfx_preview_asset_resolver.gd")
 const DIR = "res://presets/examples/"
 const ASSETS := {
-	"fx.chain_bind_chain_links": Vector2i(256, 128), "fx.chain_bind_chain_links_heat": Vector2i(256, 128),
+	"fx.chain_link_thick": Vector2i(256, 160), "fx.chain_link_thick_heat": Vector2i(256, 160), "fx.chain_shade": Vector2i(64, 64), "fx.chain_shard": Vector2i(128, 128),
 	"fx.chain_bind_heat_glow": Vector2i(512, 128), "fx.chain_bind_snap_flash": Vector2i(256, 256),
 	"fx.chain_bind_shackle": Vector2i(512, 256), "fx.chain_bind_shackle_heat": Vector2i(512, 256),
 	"fx.chain_bind_clamp": Vector2i(256, 256), "fx.chain_bind_clamp_heat": Vector2i(256, 256),
@@ -26,7 +26,7 @@ static func run(t: TestAssert) -> void:
 	var link_counts := []
 	for phase in ["start", "loop", "end"]:
 		link_counts.append(binder.phases[phase].layers.filter(func(l): return l.type == "LINK_STRIP").size())
-	t.expect_true(binder.get("link_target", {}).get("target_anchor") == "REAR_CENTER" and link_counts == [3, 3, 3] \
+	t.expect_true(binder.get("link_target", {}).get("target_anchor") == "REAR_CENTER" and link_counts == [4, 4, 4] \
 		and binder.runtime_inputs == ["link_distance_ratio", "link_lock_pulse"] and not shackle.has("link_target") \
 		and broken.lifecycle.mode == "START_LOOP_END" and broken.phases.start.layers.any(func(l): return l.get("link_point_t", -1.0) == 0.5) \
 		and broken.phases.loop.layers.is_empty() and broken.phases.end.layers.is_empty() and broken.phases.end.duration_seconds > 0.0,
@@ -50,7 +50,7 @@ static func _check_assets(t: TestAssert) -> void:
 		var resolved: VfxResult = resolver.resolve(asset_id)
 		var texture: Texture2D = resolved.value.get("texture") as Texture2D if resolved.success else null
 		ok = ok and resolved.success and texture != null and Vector2i(texture.get_size()) == ASSETS[asset_id]
-	t.expect_true(ok, "Chain Bind resolves its 8 textures (strip textures run along +X)")
+	t.expect_true(ok, "Chain Bind resolves its 10 textures (strip textures run along +X)")
 
 
 static func _check_contract(t: TestAssert, binder: Dictionary) -> void:

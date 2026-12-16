@@ -20,6 +20,7 @@ const ASSETS := {
 
 static func run(t: TestAssert) -> void:
 	_check_assets(t)
+	_check_flag_fade(t)
 	var result: VfxResult = Pipeline.new().load_and_validate(PATH)
 	if not result.success:
 		t.expect_true(false, "Final Lap requires a valid Preset: %s" % str(result.errors))
@@ -30,9 +31,9 @@ static func run(t: TestAssert) -> void:
 	var sprites := loop.values().filter(func(l: Dictionary) -> bool: return l.get("type") == "TEXTURED_SPRITE")
 	t.expect_true(
 		d.get("preset_id") == "talent.final_lap" and d.get("lifecycle", {}).get("mode") == "START_LOOP_END" \
-		and d.get("runtime_inputs", []) == ["turn_rate_normalized", "boost_active"] and sprites.size() == 5 \
+		and d.get("runtime_inputs", []) == ["turn_rate_normalized", "boost_active"] and sprites.size() == 6 and loop.size() == 9 \
 		and loop.has("loop.pieces_l") and loop.has("loop.pieces_r"),
-		"Final Lap declares turn_rate + boost_active and keeps LOOP to five sprites plus two scrap emitters"
+		"Final Lap declares turn_rate + boost_active and keeps LOOP to six sprites (flags, spill, sunset), two scrap emitters and the light grains"
 	)
 	var ok := true
 	for s in ["l", "r"]:
@@ -48,9 +49,23 @@ static func run(t: TestAssert) -> void:
 	var manifest: Dictionary = plan.value.manifest_data() if plan.success else {}
 	var ids: Array = manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
 	ids.sort()
-	var expected: Array = ASSETS.keys()
+	var expected: Array = ASSETS.keys() + ["fx.road_glow_red", "fx.talent_impact_ember"]
 	expected.sort()
-	t.expect_true(plan.success and ids == expected, "Final Lap compiles to a package with its nine textures")
+	t.expect_true(plan.success and ids == expected, "Final Lap compiles to a package with its nine textures, the sunset and the light grains")
+
+
+## Batch 4-C: a short flag whose rear half fades to nothing, so it does not read as a kerb from above.
+static func _check_flag_fade(t: TestAssert) -> void:
+	var ok := true
+	for side in ["l", "r"]:
+		var image := Image.load_from_file(ProjectSettings.globalize_path("res://assets/vfx/talent_final_lap_flag_body_%s.png" % side))
+		var used := image.get_used_rect()
+		var alpha := func(part: float) -> float: # highest alpha in the row this far down the flag
+			var best := 0.0
+			for x in image.get_width(): best = maxf(best, image.get_pixel(x, used.position.y + int((used.size.y - 1) * part)).a)
+			return best
+		ok = ok and used.size.y < 310 and alpha.call(0.45) > 0.93 and absf(alpha.call(0.75) / alpha.call(0.25) - 0.5) < 0.06 and alpha.call(1.0) < 0.03
+	t.expect_true(ok, "Final Lap flags are full in front and fade evenly to nothing over their rear half")
 
 
 static func _check_assets(t: TestAssert) -> void:

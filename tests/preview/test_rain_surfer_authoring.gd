@@ -42,11 +42,10 @@ static func _check_structure(t: TestAssert, d: Dictionary) -> void:
 	var phases: Dictionary = d.get("phases", {})
 	var start := _by_id(phases.get("start", {}).get("layers", []))
 	var loop := _by_id(phases.get("loop", {}).get("layers", []))
-	var all_layers: Array = []
-	all_layers.append_array(phases.get("start", {}).get("layers", []))
-	all_layers.append_array(phases.get("loop", {}).get("layers", []))
+	var end := _by_id(phases.get("end", {}).get("layers", []))
+	var all_layers: Array = start.values() + loop.values() + end.values()
 	var shared := all_layers.all(func(layer: Dictionary) -> bool:
-		return layer.get("type") == "PARTICLE" and layer.get("blend_mode") == "ADDITIVE" \
+		return (layer.get("type") == "PARTICLE" or layer.get("id") == "loop.road") and layer.get("blend_mode") == "ADDITIVE" \
 			and layer.get("render_plane") == "UNDER_VEHICLE" and layer.get("anchors", ["CENTER"]) == ["CENTER"]
 	)
 	var neon_a: Dictionary = loop.get("loop.neon_a", {}).get("parameters", {})
@@ -56,14 +55,14 @@ static func _check_structure(t: TestAssert, d: Dictionary) -> void:
 		and d.get("lifecycle", {}).get("mode") == "START_LOOP_END" and d.get("runtime_inputs", []).is_empty() \
 		and is_equal_approx(float(phases.get("start", {}).get("duration_seconds", 0.0)), 0.6) \
 		and is_equal_approx(float(phases.get("end", {}).get("duration_seconds", 0.0)), 0.4) \
-		and phases.get("end", {}).get("layers", []).is_empty() \
-		and start.size() == 2 and start.has("start.bow_splash") and start.has("start.neon_on") \
+		and end.size() == 3 and end.has("end.drops") \
+		and start.size() == 4 and start.has("start.bow_splash") and start.has("start.neon_on") \
 		and start["start.bow_splash"].get("parameters", {}).get("emission_mode") == "BURST" \
-		and loop.size() == 4 and loop.has("loop.neon_a") and loop.has("loop.neon_b") and loop.has("loop.trail_left") and loop.has("loop.trail_right") \
+		and loop.size() == 7 and loop.has("loop.road") and loop.has("loop.drops_l") and loop.has("loop.drops_r") and loop.has("loop.neon_a") and loop.has("loop.neon_b") and loop.has("loop.trail_left") and loop.has("loop.trail_right") \
 		and neon_a.get("sprite_asset_ref") == "fx.rain_surfer_neon_a" and neon_b.get("sprite_asset_ref") == "fx.rain_surfer_neon_b" \
 		and not is_equal_approx(float(neon_a.get("emission_rate_per_second", 0.0)), float(neon_b.get("emission_rate_per_second", 0.0))) \
 		and shared,
-		"Rain Surfer uses a one-shot bow splash, two alternating neon variants and two wheel light trails, all additive under the vehicle, with an empty END"
+		"Rain Surfer uses a one-shot bow splash, two alternating neon variants and two wheel light trails, plus spray, drops and a blue road light (batch 4-C), all additive under the vehicle"
 	)
 
 
@@ -92,8 +91,8 @@ static func _check_export_plan(t: TestAssert) -> void:
 	var ids: Array = manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
 	ids.sort()
 	t.expect_true(
-		plan.success and ids == ["fx.rain_surfer_light_trail", "fx.rain_surfer_neon_a", "fx.rain_surfer_neon_b", "fx.rain_surfer_splash_wing"],
-		"Rain Surfer compiles to a package that depends only on its four textures"
+		plan.success and ids == ["fx.race_rain_spray_mist", "fx.rain_surfer_light_trail", "fx.rain_surfer_neon_a", "fx.rain_surfer_neon_b", "fx.rain_surfer_splash_wing", "fx.road_glow_blue", "fx.weather_rain_droplet"],
+		"Rain Surfer compiles to a package that depends only on its four textures, the spray, the drops and the road light"
 	)
 
 

@@ -1,52 +1,112 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 63078,
+      "byte_size": 23031,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wind_racer_flow_a",
-      "package_path": "assets/talent_wind_racer_flow_a.png",
-      "sha256": "f8bde62eab5051a7acee559cd15de24415c4a144f0692f136a74a88bed3d8ce3"
+      "logical_id": "fx.air_flow_a",
+      "package_path": "assets/talent_air_flow_a.png",
+      "sha256": "ce5ef844aea371eabad6dc5bba84eac243a779d38f17335a0c4b539f14c90fbd"
     },
     {
-      "byte_size": 65103,
+      "byte_size": 24282,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wind_racer_flow_b",
-      "package_path": "assets/talent_wind_racer_flow_b.png",
-      "sha256": "e20bea4a70b3c236845205db5f04509da21521dd47429fbeccd02c88da9f05b4"
+      "logical_id": "fx.air_flow_b",
+      "package_path": "assets/talent_air_flow_b.png",
+      "sha256": "5dbf7594a12f83904e1e254b71e346405525aa4eb5ce168fe2925c1590d6767e"
     },
     {
-      "byte_size": 21406,
+      "byte_size": 25100,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.wind_racer_tail",
-      "package_path": "assets/talent_wind_racer_tail.png",
-      "sha256": "4409493f5855c428dbebae4b54de83c86b674ad98c0c74c8e9c69b79be46244a"
+      "logical_id": "fx.air_flow_c",
+      "package_path": "assets/talent_air_flow_c.png",
+      "sha256": "b988aa3197a10ebf57334146a1b7b1cd72ad80814c7e38398762c043380c9594"
+    },
+    {
+      "byte_size": 21494,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 22306,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_b",
+      "package_path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 18119,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_c",
+      "package_path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     }
   ],
   "files": [
     {
-      "byte_size": 63078,
-      "path": "assets/talent_wind_racer_flow_a.png",
-      "sha256": "f8bde62eab5051a7acee559cd15de24415c4a144f0692f136a74a88bed3d8ce3"
+      "byte_size": 23031,
+      "path": "assets/talent_air_flow_a.png",
+      "sha256": "ce5ef844aea371eabad6dc5bba84eac243a779d38f17335a0c4b539f14c90fbd"
     },
     {
-      "byte_size": 65103,
-      "path": "assets/talent_wind_racer_flow_b.png",
-      "sha256": "e20bea4a70b3c236845205db5f04509da21521dd47429fbeccd02c88da9f05b4"
+      "byte_size": 24282,
+      "path": "assets/talent_air_flow_b.png",
+      "sha256": "5dbf7594a12f83904e1e254b71e346405525aa4eb5ce168fe2925c1590d6767e"
     },
     {
-      "byte_size": 21406,
-      "path": "assets/talent_wind_racer_tail.png",
-      "sha256": "4409493f5855c428dbebae4b54de83c86b674ad98c0c74c8e9c69b79be46244a"
+      "byte_size": 25100,
+      "path": "assets/talent_air_flow_c.png",
+      "sha256": "b988aa3197a10ebf57334146a1b7b1cd72ad80814c7e38398762c043380c9594"
     },
     {
-      "byte_size": 8829,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "f514d81f1bccf78b4d79016770c710ce0a701e09b60c562c81657142ca79d47f"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 8371,
+      "byte_size": 22306,
+      "path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 18119,
+      "path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 35837,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "f230c9b66b5c55d6b309b928dde532733fd6ae27ce897ddb2b8d37d751e45da0"
+    },
+    {
+      "byte_size": 32962,
       "path": "source/talent.wind_racer.vfx.json",
-      "sha256": "b42a26bfd39230307ea7e0cecf87b34be70b0c519ec2fd455bb0540f8f82854b"
+      "sha256": "96b37663875518aafcfb21e3df34138b5359efbde51b0a569608acb3d6bdbf04"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +121,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 5,
+      "CORE": 18,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -71,14 +131,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 8829,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "f514d81f1bccf78b4d79016770c710ce0a701e09b60c562c81657142ca79d47f",
-    "version": 1
+    "byte_size": 35837,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "f230c9b66b5c55d6b309b928dde532733fd6ae27ce897ddb2b8d37d751e45da0",
+    "version": 2
   },
   "source": {
-    "byte_size": 8371,
+    "byte_size": 32962,
     "path": "source/talent.wind_racer.vfx.json",
-    "sha256": "b42a26bfd39230307ea7e0cecf87b34be70b0c519ec2fd455bb0540f8f82854b"
+    "sha256": "96b37663875518aafcfb21e3df34138b5359efbde51b0a569608acb3d6bdbf04"
   }
 }

@@ -1,64 +1,136 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 43398,
+      "byte_size": 23038,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.energy_conversion_rear_arc_a",
-      "package_path": "assets/talent_energy_conversion_rear_arc_a.png",
-      "sha256": "931d63ee6a93038773618c65b546318f85925605e14a0e00c0e7a30d89a3acbe"
+      "logical_id": "fx.bolt_blue_b",
+      "package_path": "assets/talent_bolt_blue_b.png",
+      "sha256": "bad3d3d28f2afdfee2949f704f339b0b99599587eb118d5e91ee86c1a453cd1a"
     },
     {
-      "byte_size": 55473,
+      "byte_size": 30469,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.energy_conversion_rear_arc_b",
-      "package_path": "assets/talent_energy_conversion_rear_arc_b.png",
-      "sha256": "993802015247f1011257b40160e5cf135426a8e2e2d2b5bd9084436e89d0893e"
+      "logical_id": "fx.bolt_blue_d",
+      "package_path": "assets/talent_bolt_blue_d.png",
+      "sha256": "06b682d0bc021fbd98038ed0840d08b1645fc25140a01d8c63d3da53a25478a2"
     },
     {
-      "byte_size": 24040,
+      "byte_size": 40918,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.energy_conversion_release",
-      "package_path": "assets/talent_energy_conversion_release.png",
-      "sha256": "726e5a18942410f3223deadff1a5561023e89239a30689734518a5e0b9e3a24b"
+      "logical_id": "fx.energy_arc_a",
+      "package_path": "assets/talent_energy_arc_a.png",
+      "sha256": "868896d75074fb29feb889c61e8580b3e4cbfe8242aac770d3cce54f085ad89f"
     },
     {
-      "byte_size": 147139,
+      "byte_size": 43567,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.energy_conversion_swirl",
-      "package_path": "assets/talent_energy_conversion_swirl.png",
-      "sha256": "607f993d0609b5a9f8ef08dd33d5d4670f37b9dbfed71c845c950ffca6d72bb4"
+      "logical_id": "fx.energy_arc_b",
+      "package_path": "assets/talent_energy_arc_b.png",
+      "sha256": "3765287336197ab07e30038bb112c957ff5a020a1b89b15665ee2ad885ba5a69"
+    },
+    {
+      "byte_size": 26891,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_spark",
+      "package_path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
+    },
+    {
+      "byte_size": 16993,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_a",
+      "package_path": "assets/talent_energy_streak_a.png",
+      "sha256": "29add2586d87b27235f5531b307355cedf0a6a8326b0a460729e71cd370639f5"
+    },
+    {
+      "byte_size": 17821,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_b",
+      "package_path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 18119,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_c",
+      "package_path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     }
   ],
   "files": [
     {
-      "byte_size": 43398,
-      "path": "assets/talent_energy_conversion_rear_arc_a.png",
-      "sha256": "931d63ee6a93038773618c65b546318f85925605e14a0e00c0e7a30d89a3acbe"
+      "byte_size": 26891,
+      "path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
     },
     {
-      "byte_size": 55473,
-      "path": "assets/talent_energy_conversion_rear_arc_b.png",
-      "sha256": "993802015247f1011257b40160e5cf135426a8e2e2d2b5bd9084436e89d0893e"
+      "byte_size": 23038,
+      "path": "assets/talent_bolt_blue_b.png",
+      "sha256": "bad3d3d28f2afdfee2949f704f339b0b99599587eb118d5e91ee86c1a453cd1a"
     },
     {
-      "byte_size": 24040,
-      "path": "assets/talent_energy_conversion_release.png",
-      "sha256": "726e5a18942410f3223deadff1a5561023e89239a30689734518a5e0b9e3a24b"
+      "byte_size": 30469,
+      "path": "assets/talent_bolt_blue_d.png",
+      "sha256": "06b682d0bc021fbd98038ed0840d08b1645fc25140a01d8c63d3da53a25478a2"
     },
     {
-      "byte_size": 147139,
-      "path": "assets/talent_energy_conversion_swirl.png",
-      "sha256": "607f993d0609b5a9f8ef08dd33d5d4670f37b9dbfed71c845c950ffca6d72bb4"
+      "byte_size": 40918,
+      "path": "assets/talent_energy_arc_a.png",
+      "sha256": "868896d75074fb29feb889c61e8580b3e4cbfe8242aac770d3cce54f085ad89f"
     },
     {
-      "byte_size": 12226,
+      "byte_size": 43567,
+      "path": "assets/talent_energy_arc_b.png",
+      "sha256": "3765287336197ab07e30038bb112c957ff5a020a1b89b15665ee2ad885ba5a69"
+    },
+    {
+      "byte_size": 16993,
+      "path": "assets/talent_energy_streak_a.png",
+      "sha256": "29add2586d87b27235f5531b307355cedf0a6a8326b0a460729e71cd370639f5"
+    },
+    {
+      "byte_size": 17821,
+      "path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 18119,
+      "path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 51566,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "5c00c535c1ae37fb562c37d360ecfe50f3ce42123ab0cc91df7eec6ffcb244a8"
+      "sha256": "617d67898aaba58d6a34494e14b0a09b6b63e678e35e42a0c56ba595a6255c4d"
     },
     {
-      "byte_size": 10760,
+      "byte_size": 47377,
       "path": "source/talent.energy_conversion.vfx.json",
-      "sha256": "d307bf1b750bb62b67644c84119cc99b883091868f3999c982d501be18b56b3b"
+      "sha256": "0c22d598c506f3263a016c45598aafdd0a277dd4c9e938d6b0fcb15a49dd7c33"
     }
   ],
   "package_format_version": 1,
@@ -73,26 +145,24 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
+      "CORE": 26,
       "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "CENTER"
     ],
-    "runtime_inputs": [
-      "boost_active"
-    ]
+    "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 12226,
+    "byte_size": 51566,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "5c00c535c1ae37fb562c37d360ecfe50f3ce42123ab0cc91df7eec6ffcb244a8",
+    "sha256": "617d67898aaba58d6a34494e14b0a09b6b63e678e35e42a0c56ba595a6255c4d",
     "version": 2
   },
   "source": {
-    "byte_size": 10760,
+    "byte_size": 47377,
     "path": "source/talent.energy_conversion.vfx.json",
-    "sha256": "d307bf1b750bb62b67644c84119cc99b883091868f3999c982d501be18b56b3b"
+    "sha256": "0c22d598c506f3263a016c45598aafdd0a277dd4c9e938d6b0fcb15a49dd7c33"
   }
 }

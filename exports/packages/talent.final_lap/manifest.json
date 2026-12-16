@@ -22,18 +22,18 @@
       "sha256": "315871cb5ba05d0caa27d32cbe2f3f1d0fb3bdbb221d495c21183d8a6baa45af"
     },
     {
-      "byte_size": 78068,
+      "byte_size": 44740,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.final_lap_flag_body_l",
       "package_path": "assets/talent_final_lap_flag_body_l.png",
-      "sha256": "70258f57ff90bf21aededc2f03c4cd08899272de3215ec76c84abff72386f156"
+      "sha256": "c72beb4c6d616356cf6e82c9b03a3723337deed40e9bd0020a035a25ece62ba8"
     },
     {
-      "byte_size": 78181,
+      "byte_size": 44904,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.final_lap_flag_body_r",
       "package_path": "assets/talent_final_lap_flag_body_r.png",
-      "sha256": "b2d54fcad51f2db3324fd8823ae556e07f59b203cf5abe638f2789476971f798"
+      "sha256": "98fcb8384fd674933006e5b52ef842c4c41dc3412d4d739d8334e54b06c42085"
     },
     {
       "byte_size": 10329,
@@ -43,25 +43,39 @@
       "sha256": "42ff54ec0607f65ba8672bbbbcafd9286f2ec7d8a1e2284823624cecbf4a2e65"
     },
     {
-      "byte_size": 126687,
+      "byte_size": 71704,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.final_lap_flag_sheen_l",
       "package_path": "assets/talent_final_lap_flag_sheen_l.png",
-      "sha256": "758a6489620eb55e3e0843ede45891e42c905bdbbc570eadd7de566b5db9057a"
+      "sha256": "6181b96fb84a5c4cff4dbddada45c2e7472cf3e0fcd26c3f974f6bce32896062"
     },
     {
-      "byte_size": 126784,
+      "byte_size": 71554,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.final_lap_flag_sheen_r",
       "package_path": "assets/talent_final_lap_flag_sheen_r.png",
-      "sha256": "0ff5d9b753930852072a73436cc6336b9ff97fff3cd905d89524e2b623b277ec"
+      "sha256": "184bf01bbf4c1f0d2cb297e9b9baa5bd582da4f44da03ef70adf40e33a0d9f64"
     },
     {
-      "byte_size": 90010,
+      "byte_size": 60510,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.final_lap_flag_spill",
       "package_path": "assets/talent_final_lap_flag_spill.png",
-      "sha256": "ae1416fca6ee83aa836e3f025862010a21a5a1a4d1f797903d52b3ec66f90209"
+      "sha256": "87f725b807e4a09ac099f27d1efeb7b7c9b5fcf7950f70b113f81ccfc92c2294"
+    },
+    {
+      "byte_size": 15436,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_red",
+      "package_path": "assets/talent_road_glow_red.png",
+      "sha256": "96809d15c5a1270c43bd5699d290ec27e988d232510844b106ebcedbf668c338"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
@@ -81,14 +95,14 @@
       "sha256": "315871cb5ba05d0caa27d32cbe2f3f1d0fb3bdbb221d495c21183d8a6baa45af"
     },
     {
-      "byte_size": 78068,
+      "byte_size": 44740,
       "path": "assets/talent_final_lap_flag_body_l.png",
-      "sha256": "70258f57ff90bf21aededc2f03c4cd08899272de3215ec76c84abff72386f156"
+      "sha256": "c72beb4c6d616356cf6e82c9b03a3723337deed40e9bd0020a035a25ece62ba8"
     },
     {
-      "byte_size": 78181,
+      "byte_size": 44904,
       "path": "assets/talent_final_lap_flag_body_r.png",
-      "sha256": "b2d54fcad51f2db3324fd8823ae556e07f59b203cf5abe638f2789476971f798"
+      "sha256": "98fcb8384fd674933006e5b52ef842c4c41dc3412d4d739d8334e54b06c42085"
     },
     {
       "byte_size": 10329,
@@ -96,29 +110,39 @@
       "sha256": "42ff54ec0607f65ba8672bbbbcafd9286f2ec7d8a1e2284823624cecbf4a2e65"
     },
     {
-      "byte_size": 126687,
+      "byte_size": 71704,
       "path": "assets/talent_final_lap_flag_sheen_l.png",
-      "sha256": "758a6489620eb55e3e0843ede45891e42c905bdbbc570eadd7de566b5db9057a"
+      "sha256": "6181b96fb84a5c4cff4dbddada45c2e7472cf3e0fcd26c3f974f6bce32896062"
     },
     {
-      "byte_size": 126784,
+      "byte_size": 71554,
       "path": "assets/talent_final_lap_flag_sheen_r.png",
-      "sha256": "0ff5d9b753930852072a73436cc6336b9ff97fff3cd905d89524e2b623b277ec"
+      "sha256": "184bf01bbf4c1f0d2cb297e9b9baa5bd582da4f44da03ef70adf40e33a0d9f64"
     },
     {
-      "byte_size": 90010,
+      "byte_size": 60510,
       "path": "assets/talent_final_lap_flag_spill.png",
-      "sha256": "ae1416fca6ee83aa836e3f025862010a21a5a1a4d1f797903d52b3ec66f90209"
+      "sha256": "87f725b807e4a09ac099f27d1efeb7b7c9b5fcf7950f70b113f81ccfc92c2294"
     },
     {
-      "byte_size": 73729,
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 15436,
+      "path": "assets/talent_road_glow_red.png",
+      "sha256": "96809d15c5a1270c43bd5699d290ec27e988d232510844b106ebcedbf668c338"
+    },
+    {
+      "byte_size": 83658,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "57aa341af60e5b68dc75c38a85341b95c4bb43893f6e1e1295645b58a2a4ce1b"
+      "sha256": "60ef9d36f74a3d8ba6f8367e4271ed43bdb0e8a63c87ed8c15761732ab695453"
     },
     {
-      "byte_size": 71182,
+      "byte_size": 80583,
       "path": "source/talent.final_lap.vfx.json",
-      "sha256": "35f597668c70dc4589afa575bc7a2b9c9873d8eb47ad62e0c0556fe8a0e6a783"
+      "sha256": "c0a6f05373329c5c5cfda61d04a0f767e373edbd9dd07a2000a6db3933917f3c"
     }
   ],
   "package_format_version": 1,
@@ -133,7 +157,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 20,
+      "CORE": 25,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -146,14 +170,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 73729,
+    "byte_size": 83658,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "57aa341af60e5b68dc75c38a85341b95c4bb43893f6e1e1295645b58a2a4ce1b",
+    "sha256": "60ef9d36f74a3d8ba6f8367e4271ed43bdb0e8a63c87ed8c15761732ab695453",
     "version": 2
   },
   "source": {
-    "byte_size": 71182,
+    "byte_size": 80583,
     "path": "source/talent.final_lap.vfx.json",
-    "sha256": "35f597668c70dc4589afa575bc7a2b9c9873d8eb47ad62e0c0556fe8a0e6a783"
+    "sha256": "c0a6f05373329c5c5cfda61d04a0f767e373edbd9dd07a2000a6db3933917f3c"
   }
 }

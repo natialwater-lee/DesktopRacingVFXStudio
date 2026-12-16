@@ -61,7 +61,7 @@ static func _test_scenario_projection_and_uncalibrated_threshold(tests: TestAsse
 
 
 static func _zero_zone_plan() -> RefCounted:
-	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not result.success:
 		return null
 	var plan_result: VfxResult = VfxPreviewRenderPlanBuilderModel.new(_registry()).build(result.value.normalized_data)

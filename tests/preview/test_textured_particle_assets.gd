@@ -22,7 +22,6 @@ static func run(tests: TestAssert) -> void:
 	_test_texture_particle_rect_preserves_half_size_and_aspect(tests)
 	_test_texture_particle_packet_preserves_authoring_tint_and_layer_scale(tests)
 	_test_textured_particle_uses_the_same_lifetime_alpha_scalar(tests)
-	_test_zero_zone_uses_only_focus_mote_and_tunnel_arc_logical_assets(tests)
 	_test_renderer_showcase_uses_the_ordinary_texture_particle_route(tests)
 
 
@@ -189,18 +188,6 @@ static func _test_textured_particle_uses_the_same_lifetime_alpha_scalar(tests: T
 	renderer.advance(0.5, _frame())
 	var packet: Dictionary = renderer.draw_packets()[0] if not renderer.draw_packets().is_empty() else {}
 	tests.expect_true(packet.get("asset", {}).get("source") == "TEXTURE" and is_equal_approx(float(packet.get("alpha", -1.0)), 0.5) and packet.get("color_rgba") == [1.0, 1.0, 1.0, 0.8], "TEXTURE Particles use the same lifetime alpha scalar without changing texture or authored color semantics")
-
-
-static func _test_zero_zone_uses_only_focus_mote_and_tunnel_arc_logical_assets(tests: TestAssert) -> void:
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
-	var particle_asset_refs: Array[String] = []
-	if document_result.success:
-		for phase_name in ["start", "loop", "end"]:
-			for layer in document_result.value.normalized_data.get("phases", {}).get(phase_name, {}).get("layers", []):
-				if layer.get("type") == "PARTICLE":
-					particle_asset_refs.append(str(layer.get("parameters", {}).get("sprite_asset_ref", "")))
-	particle_asset_refs.sort()
-	tests.expect_true(document_result.success and particle_asset_refs == ["fx.zero_zone_focus_mote", "fx.zero_zone_focus_mote", "fx.zero_zone_focus_mote", "fx.zero_zone_tunnel_arc", "fx.zero_zone_tunnel_arc", "fx.zero_zone_tunnel_arc"], "Zero Zone’s current Particle recipe is intentionally limited to clear focus-mote and open tunnel-arc logical art")
 
 
 static func _test_renderer_showcase_uses_the_ordinary_texture_particle_route(tests: TestAssert) -> void:

@@ -62,7 +62,7 @@ static func _test_compiler_preserves_raw_source_and_compiles_runtime(tests: Test
 	var compiler: Variant = _compiler(tests)
 	if compiler == null:
 		return
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var plan_result: VfxResult = compiler.compile(document_result.value) if document_result.success else VfxResult.failure(document_result.issues)
 	tests.expect_true(plan_result.success, "Export compiler accepts a saved contract-valid Preset document")
 	if not plan_result.success:
@@ -86,7 +86,7 @@ static func _test_compiler_preserves_raw_source_and_compiles_runtime(tests: Test
 	tests.expect_true(coordinate_contract.get("origin") == "CENTER" and coordinate_contract.get("front_axis") == "-Y" and _is_expected_canvas_size(coordinate_contract.get("vehicle_source_canvas_size_px")), "Runtime Definition always carries the fixed vehicle source-coordinate contract")
 	tests.expect_true(not source_result.value.has("coordinate_contract") and not plan.manifest_data().has("coordinate_contract"), "coordinate contract remains Runtime-only metadata instead of changing Source or Manifest")
 	tests.expect_true(not plan.runtime_text().contains("res://") and not plan.runtime_text().contains("C:\\"), "Runtime Definition excludes Studio source and absolute paths")
-	var golden_runtime := FileAccess.get_file_as_string("res://exports/packages/talent.zero_zone/runtime/vfx_runtime_definition_v1.json")
+	var golden_runtime := FileAccess.get_file_as_string("res://tests/fixtures/export/zero_zone_focus_tunnel_runtime_v1.json").replace("\r\n", "\n")
 	tests.expect_true(plan.runtime_text() == golden_runtime and plan.runtime_definition_version() == 1 and plan.runtime_definition_path() == "runtime/vfx_runtime_definition_v1.json", "Static Zero Zone retains its byte-identical v1 Runtime Definition golden and selected v1 path")
 	var manifest: Dictionary = plan.manifest_data()
 	tests.expect_true(manifest["requirements"]["required_vehicle_anchors"] == ["CENTER"] and manifest["requirements"]["runtime_inputs"] == ["intensity"], "Manifest carries derived anchor and runtime-input requirements")
@@ -105,7 +105,7 @@ static func _test_compiler_is_deterministic_and_deduplicates_assets(tests: TestA
 	var compiler: Variant = _compiler(tests)
 	if compiler == null:
 		return
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not document_result.success:
 		tests.expect_true(false, "Zero Zone must load before deterministic Export test")
 		return
@@ -136,7 +136,7 @@ static func _test_atomic_writer_preserves_final_package_on_staging_failure(tests
 	tests.expect_true(compiler != null and writer_script != null and writer_script.can_instantiate() and paths_script != null and paths_script.can_instantiate(), "Atomic Export Writer is available")
 	if compiler == null or writer_script == null or not writer_script.can_instantiate() or paths_script == null or not paths_script.can_instantiate():
 		return
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var plan_result: VfxResult = compiler.compile(document_result.value) if document_result.success else VfxResult.failure(document_result.issues)
 	if not plan_result.success:
 		tests.expect_true(false, "Atomic writer test requires compiled Zero Zone Package")
@@ -160,7 +160,7 @@ static func _test_atomic_writer_writes_and_replaces_real_package(tests: TestAsse
 		return
 	var cleanup := VfxExportFileBackendModel.new()
 	cleanup.remove_tree("user://phase5_export_write_test")
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var plan_result: VfxResult = compiler.compile(document_result.value) if document_result.success else VfxResult.failure(document_result.issues)
 	if not plan_result.success:
 		tests.expect_true(false, "Real writer test requires compiled Zero Zone Package")

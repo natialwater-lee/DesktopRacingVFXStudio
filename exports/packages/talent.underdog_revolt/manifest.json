@@ -1,11 +1,46 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 1082,
+      "byte_size": 27332,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.furious_overtake_spark",
-      "package_path": "assets/talent_furious_overtake_spark.png",
-      "sha256": "869f6adcc994ee1b5ef863aedcadf21d1a7948e9a8a8fa04612f3458c3f0bbb9"
+      "logical_id": "fx.flame_tongue_a",
+      "package_path": "assets/talent_flame_tongue_a.png",
+      "sha256": "d4cf7890ae4c53a66494ee0707f22adc7cf647e8f035a5d0700a45bb29eeb880"
+    },
+    {
+      "byte_size": 27938,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.flame_tongue_b",
+      "package_path": "assets/talent_flame_tongue_b.png",
+      "sha256": "0b96840b98b42e621607fa494c932be32c02a085a17de188493f7080a4741d7a"
+    },
+    {
+      "byte_size": 32266,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.flame_tongue_c",
+      "package_path": "assets/talent_flame_tongue_c.png",
+      "sha256": "d2e0cd2aa167854ad78e50b91f27f2ffcb6cc5ba8b51cb40773cf76c04e36105"
+    },
+    {
+      "byte_size": 15436,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_orange",
+      "package_path": "assets/talent_road_glow_orange.png",
+      "sha256": "0435f6016129c7712dff8d1c032fe0dbdf1bcf722bdfcb66e126ad86d88e8847"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     },
     {
       "byte_size": 74575,
@@ -13,20 +48,38 @@
       "logical_id": "fx.underdog_revolt_ember_burst",
       "package_path": "assets/talent_underdog_revolt_ember_burst.png",
       "sha256": "870153dc0fcbadca09535ae38be6475151504e7951a681b06cd3fb27125f45de"
-    },
-    {
-      "byte_size": 34892,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.underdog_revolt_flame_streak",
-      "package_path": "assets/talent_underdog_revolt_flame_streak.png",
-      "sha256": "18d54258963d0f545938caf0cb12bd14665999770bdffaadc524e79b202b2bda"
     }
   ],
   "files": [
     {
-      "byte_size": 1082,
-      "path": "assets/talent_furious_overtake_spark.png",
-      "sha256": "869f6adcc994ee1b5ef863aedcadf21d1a7948e9a8a8fa04612f3458c3f0bbb9"
+      "byte_size": 27332,
+      "path": "assets/talent_flame_tongue_a.png",
+      "sha256": "d4cf7890ae4c53a66494ee0707f22adc7cf647e8f035a5d0700a45bb29eeb880"
+    },
+    {
+      "byte_size": 27938,
+      "path": "assets/talent_flame_tongue_b.png",
+      "sha256": "0b96840b98b42e621607fa494c932be32c02a085a17de188493f7080a4741d7a"
+    },
+    {
+      "byte_size": 32266,
+      "path": "assets/talent_flame_tongue_c.png",
+      "sha256": "d2e0cd2aa167854ad78e50b91f27f2ffcb6cc5ba8b51cb40773cf76c04e36105"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 15436,
+      "path": "assets/talent_road_glow_orange.png",
+      "sha256": "0435f6016129c7712dff8d1c032fe0dbdf1bcf722bdfcb66e126ad86d88e8847"
     },
     {
       "byte_size": 74575,
@@ -34,19 +87,14 @@
       "sha256": "870153dc0fcbadca09535ae38be6475151504e7951a681b06cd3fb27125f45de"
     },
     {
-      "byte_size": 34892,
-      "path": "assets/talent_underdog_revolt_flame_streak.png",
-      "sha256": "18d54258963d0f545938caf0cb12bd14665999770bdffaadc524e79b202b2bda"
+      "byte_size": 50983,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "8fe9a82b82a1a6b12befc8e9887d364fe7ac6df048c7b7f4a85cbc2f2c898342"
     },
     {
-      "byte_size": 10499,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "55da706d41e1b7b1e93d4bbbaa6786eb8725270e79cb4b1d237c215c76b572ed"
-    },
-    {
-      "byte_size": 10002,
+      "byte_size": 48908,
       "path": "source/talent.underdog_revolt.vfx.json",
-      "sha256": "846544da3a7e44f6a8a69bc7d2542c7ae52abd6e6d0f7bbaf46d3ccb55aa2a30"
+      "sha256": "21b16d0644799a9886f9a49f46ad4410ebe612ea1e59661172f833edc62b9f82"
     }
   ],
   "package_format_version": 1,
@@ -61,8 +109,8 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 5,
-      "DETAIL": 1,
+      "CORE": 18,
+      "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
@@ -71,14 +119,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 10499,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "55da706d41e1b7b1e93d4bbbaa6786eb8725270e79cb4b1d237c215c76b572ed",
-    "version": 1
+    "byte_size": 50983,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "8fe9a82b82a1a6b12befc8e9887d364fe7ac6df048c7b7f4a85cbc2f2c898342",
+    "version": 2
   },
   "source": {
-    "byte_size": 10002,
+    "byte_size": 48908,
     "path": "source/talent.underdog_revolt.vfx.json",
-    "sha256": "846544da3a7e44f6a8a69bc7d2542c7ae52abd6e6d0f7bbaf46d3ccb55aa2a30"
+    "sha256": "21b16d0644799a9886f9a49f46ad4410ebe612ea1e59661172f833edc62b9f82"
   }
 }

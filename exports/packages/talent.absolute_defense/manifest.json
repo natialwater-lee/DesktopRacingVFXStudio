@@ -1,76 +1,100 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 66055,
+      "byte_size": 21494,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.absolute_defense_curtain_l_a",
-      "package_path": "assets/talent_absolute_defense_side_curtain_l_a.png",
-      "sha256": "64e10e6953e38f4944d3822feff5ea7871e46e16e44a4926573f1a95cfb1d2a5"
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 62474,
+      "byte_size": 15433,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.absolute_defense_curtain_l_b",
-      "package_path": "assets/talent_absolute_defense_side_curtain_l_b.png",
-      "sha256": "a606b6e1b81176eb30d571e0a8a03768338bfef179fb825e2c69cc6724e68b19"
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 63933,
+      "byte_size": 15436,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.absolute_defense_curtain_r_a",
-      "package_path": "assets/talent_absolute_defense_side_curtain_r_a.png",
-      "sha256": "924a47c24df1cde9d64aa35bad0d4443ccfeb725dc8f7a4f6ad6db5129a45599"
+      "logical_id": "fx.road_shade_blue",
+      "package_path": "assets/talent_road_shade_blue.png",
+      "sha256": "4f2c6f7e848df1eb673b44de543d18dfb18bfc9fb82fa999f4e98c36eb29a3ee"
     },
     {
-      "byte_size": 60619,
+      "byte_size": 44471,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.absolute_defense_curtain_r_b",
-      "package_path": "assets/talent_absolute_defense_side_curtain_r_b.png",
-      "sha256": "1b40ee8997883a1b8a87f3ca0d455176a5c13091c2cbecda4dfc825c835f82be"
+      "logical_id": "fx.shield_film_a",
+      "package_path": "assets/talent_shield_film_a.png",
+      "sha256": "80698c6faedc64a66d5372564bcf6e568340716204a9e1d4b731812889cf3f84"
     },
     {
-      "byte_size": 69110,
+      "byte_size": 45359,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.absolute_defense_rear_front",
-      "package_path": "assets/talent_absolute_defense_rear_front.png",
-      "sha256": "48c59a4067980ca2285c17fee16b60485cd2a3fadbf50edf7199eb2f863c949b"
+      "logical_id": "fx.shield_film_b",
+      "package_path": "assets/talent_shield_film_b.png",
+      "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
     {
-      "byte_size": 69110,
-      "path": "assets/talent_absolute_defense_rear_front.png",
-      "sha256": "48c59a4067980ca2285c17fee16b60485cd2a3fadbf50edf7199eb2f863c949b"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 66055,
-      "path": "assets/talent_absolute_defense_side_curtain_l_a.png",
-      "sha256": "64e10e6953e38f4944d3822feff5ea7871e46e16e44a4926573f1a95cfb1d2a5"
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     },
     {
-      "byte_size": 62474,
-      "path": "assets/talent_absolute_defense_side_curtain_l_b.png",
-      "sha256": "a606b6e1b81176eb30d571e0a8a03768338bfef179fb825e2c69cc6724e68b19"
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     },
     {
-      "byte_size": 63933,
-      "path": "assets/talent_absolute_defense_side_curtain_r_a.png",
-      "sha256": "924a47c24df1cde9d64aa35bad0d4443ccfeb725dc8f7a4f6ad6db5129a45599"
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 60619,
-      "path": "assets/talent_absolute_defense_side_curtain_r_b.png",
-      "sha256": "1b40ee8997883a1b8a87f3ca0d455176a5c13091c2cbecda4dfc825c835f82be"
+      "byte_size": 15436,
+      "path": "assets/talent_road_shade_blue.png",
+      "sha256": "4f2c6f7e848df1eb673b44de543d18dfb18bfc9fb82fa999f4e98c36eb29a3ee"
     },
     {
-      "byte_size": 28327,
+      "byte_size": 44471,
+      "path": "assets/talent_shield_film_a.png",
+      "sha256": "80698c6faedc64a66d5372564bcf6e568340716204a9e1d4b731812889cf3f84"
+    },
+    {
+      "byte_size": 45359,
+      "path": "assets/talent_shield_film_b.png",
+      "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
+    },
+    {
+      "byte_size": 41299,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "f73a9225b8e70f26d6f6977e493f07eeea61fc3b320dbbf5c790422e6e5ebebd"
+      "sha256": "742e40ec3106d6dbf538458589dd4ada1cd5bfb2c922b85d48fb994c116716a6"
     },
     {
-      "byte_size": 26648,
+      "byte_size": 38638,
       "path": "source/talent.absolute_defense.vfx.json",
-      "sha256": "8b04b9c9664a071fb9a05d3c3c0c9a7cfd02962375b8f16aac4034dd09a1553e"
+      "sha256": "5d9cc4ef74bbda1091ecad87a26f66eb65dbe8357b85884ed8293825c0ea163e"
     }
   ],
   "package_format_version": 1,
@@ -85,7 +109,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 11,
+      "CORE": 20,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -97,14 +121,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 28327,
+    "byte_size": 41299,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "f73a9225b8e70f26d6f6977e493f07eeea61fc3b320dbbf5c790422e6e5ebebd",
+    "sha256": "742e40ec3106d6dbf538458589dd4ada1cd5bfb2c922b85d48fb994c116716a6",
     "version": 2
   },
   "source": {
-    "byte_size": 26648,
+    "byte_size": 38638,
     "path": "source/talent.absolute_defense.vfx.json",
-    "sha256": "8b04b9c9664a071fb9a05d3c3c0c9a7cfd02962375b8f16aac4034dd09a1553e"
+    "sha256": "5d9cc4ef74bbda1091ecad87a26f66eb65dbe8357b85884ed8293825c0ea163e"
   }
 }

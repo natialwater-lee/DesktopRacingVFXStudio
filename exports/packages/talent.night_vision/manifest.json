@@ -1,28 +1,100 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 73144,
+      "byte_size": 21494,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.night_vision_scan_arc",
-      "package_path": "assets/talent_night_vision_scan_arc.png",
-      "sha256": "4abc6be13bb4c290f9a2af6816a83998bf05530e936741bc2d407b84222381f5"
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 26891,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_spark",
+      "package_path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
+    },
+    {
+      "byte_size": 15439,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_cyan",
+      "package_path": "assets/talent_road_glow_cyan.png",
+      "sha256": "2ea6fbbca9fd5484a7fd9997be682068dc406d158aa1f6bc4ba0f8287cc4665a"
+    },
+    {
+      "byte_size": 17621,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.scan_wave_a",
+      "package_path": "assets/talent_scan_wave_a.png",
+      "sha256": "815b33635543f2e5211b4711a2e2352e7ce5154898180a2af93728d9c7fd5262"
+    },
+    {
+      "byte_size": 17750,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.scan_wave_b",
+      "package_path": "assets/talent_scan_wave_b.png",
+      "sha256": "4b8c0f949f0c1bd64511ca0dd1e5190d90d1f46b3a48657e9e55448b832f94b9"
+    },
+    {
+      "byte_size": 26950,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shield_ripple",
+      "package_path": "assets/talent_shield_ripple.png",
+      "sha256": "dbec25fbaafa9748d3ce4cfe49ad7a84169bbc8d4988c9813e01a36cf39ac636"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     }
   ],
   "files": [
     {
-      "byte_size": 73144,
-      "path": "assets/talent_night_vision_scan_arc.png",
-      "sha256": "4abc6be13bb4c290f9a2af6816a83998bf05530e936741bc2d407b84222381f5"
+      "byte_size": 26891,
+      "path": "assets/energy_spark.png",
+      "sha256": "0bf0cada29f0a8fc760482b286a7ec217f975cac2a0cb6bf84aefb577f91a4f4"
     },
     {
-      "byte_size": 7408,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "5a7192d90d78617bca6c95b39ec5f0e9402381bdef564cb103e55fef9189f4d0"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 6911,
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 15439,
+      "path": "assets/talent_road_glow_cyan.png",
+      "sha256": "2ea6fbbca9fd5484a7fd9997be682068dc406d158aa1f6bc4ba0f8287cc4665a"
+    },
+    {
+      "byte_size": 17621,
+      "path": "assets/talent_scan_wave_a.png",
+      "sha256": "815b33635543f2e5211b4711a2e2352e7ce5154898180a2af93728d9c7fd5262"
+    },
+    {
+      "byte_size": 17750,
+      "path": "assets/talent_scan_wave_b.png",
+      "sha256": "4b8c0f949f0c1bd64511ca0dd1e5190d90d1f46b3a48657e9e55448b832f94b9"
+    },
+    {
+      "byte_size": 26950,
+      "path": "assets/talent_shield_ripple.png",
+      "sha256": "dbec25fbaafa9748d3ce4cfe49ad7a84169bbc8d4988c9813e01a36cf39ac636"
+    },
+    {
+      "byte_size": 30753,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "e6e4c3fa3440434dbe21cf85877d32032478f7fcbb424e3f6997837b8648d1fe"
+    },
+    {
+      "byte_size": 28346,
       "path": "source/talent.night_vision.vfx.json",
-      "sha256": "dbeff1c1bffb964680a4dacb789337a2127a3e20f60facf7f64f0f3c0028a3df"
+      "sha256": "8de9fa38dcfffecdfca70435a31db892aa1263f546bbbfd58d0f84cd46422f56"
     }
   ],
   "package_format_version": 1,
@@ -37,8 +109,8 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 3,
-      "DETAIL": 3,
+      "CORE": 16,
+      "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
@@ -47,14 +119,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 7408,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "5a7192d90d78617bca6c95b39ec5f0e9402381bdef564cb103e55fef9189f4d0",
-    "version": 1
+    "byte_size": 30753,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "e6e4c3fa3440434dbe21cf85877d32032478f7fcbb424e3f6997837b8648d1fe",
+    "version": 2
   },
   "source": {
-    "byte_size": 6911,
+    "byte_size": 28346,
     "path": "source/talent.night_vision.vfx.json",
-    "sha256": "dbeff1c1bffb964680a4dacb789337a2127a3e20f60facf7f64f0f3c0028a3df"
+    "sha256": "8de9fa38dcfffecdfca70435a31db892aa1263f546bbbfd58d0f84cd46422f56"
   }
 }
