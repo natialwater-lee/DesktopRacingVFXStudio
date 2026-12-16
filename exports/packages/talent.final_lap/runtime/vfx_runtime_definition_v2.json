@@ -594,7 +594,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -817,7 +817,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -1008,7 +1008,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -1231,7 +1231,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -1497,7 +1497,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -1672,7 +1672,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -1734,7 +1734,7 @@
             ],
             "offset": [
               -222.0,
-              285.0
+              112.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -1883,7 +1883,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -2058,7 +2058,7 @@
           "visual_bend": {
             "axis": "LOCAL_Y_POSITIVE",
             "curve": "QUADRATIC",
-            "span_source_px": 540.0,
+            "span_source_px": 297.0,
             "start_ratio": 0.1
           }
         },
@@ -2120,7 +2120,7 @@
             ],
             "offset": [
               222.0,
-              285.0
+              112.0
             ],
             "rotation_degrees": 0.0,
             "scale": [

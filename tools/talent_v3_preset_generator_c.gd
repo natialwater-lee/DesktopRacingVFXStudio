@@ -171,6 +171,9 @@ func _final_lap() -> bool:
 		var pieces := _layer(preset, "loop", "loop.pieces_" + side)
 		pieces["space_mode"] = WORLD
 		pieces.parameters.emission_rate_per_second = 2.2
+		pieces.transform.offset[1] = 112.0 # near the end of the short flag (the pictures are 0.55 x the first length)
+		for part in ["body_", "sheen_"]: # the short flag flutters as much as the long one did
+			for phase in ["start", "loop"]: _layer(preset, phase, phase + "." + part + side).visual_bend["span_source_px"] = 297.0
 	var grain := {"size_start": 34.0, "size_end": 9.0, "size_multiplier_min": 0.5, "size_multiplier_max": 1.6, "color_rgba": WHITE, "direction_degrees": 180.0, "spread_degrees": 130.0, "speed_min": 40.0, "speed_max": 330.0, "rotation_max_degrees": 360.0}
 	_put(preset, "loop", [_glow("loop.sunset", at, size, 0, 1.0, "fx.road_glow_red", _breathe("loop.sunset", 0.6)),
 		_world("loop.grains", "fx.talent_impact_ember", Vector2(0, 300), 4, 15.0, 0.95, _join(grain, _box(480.0, 70.0)))])
