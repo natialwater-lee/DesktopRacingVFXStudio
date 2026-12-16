@@ -123,8 +123,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              3.046875,
-              4.21875
+              1.828125,
+              2.53125
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -471,8 +471,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              3.046875,
-              4.21875
+              1.828125,
+              2.53125
             ]
           },
           "type": "TEXTURED_SPRITE"

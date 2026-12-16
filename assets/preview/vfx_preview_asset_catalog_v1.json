@@ -471,6 +471,26 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_blast_ring_b.png"
     },
+    "fx.circuit_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_a.png"
+    },
+    "fx.circuit_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_b.png"
+    },
+    "fx.circuit_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_c.png"
+    },
+    "fx.circuit_all": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_circuit_all.png"
+    },
+    "fx.data_bit": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_data_bit.png"
+    },
     "fx.flame_tongue_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_flame_tongue_a.png"

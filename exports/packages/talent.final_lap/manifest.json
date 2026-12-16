@@ -62,6 +62,20 @@
       "logical_id": "fx.final_lap_flag_spill",
       "package_path": "assets/talent_final_lap_flag_spill.png",
       "sha256": "ae1416fca6ee83aa836e3f025862010a21a5a1a4d1f797903d52b3ec66f90209"
+    },
+    {
+      "byte_size": 15436,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_red",
+      "package_path": "assets/talent_road_glow_red.png",
+      "sha256": "96809d15c5a1270c43bd5699d290ec27e988d232510844b106ebcedbf668c338"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
@@ -111,14 +125,24 @@
       "sha256": "ae1416fca6ee83aa836e3f025862010a21a5a1a4d1f797903d52b3ec66f90209"
     },
     {
-      "byte_size": 73729,
-      "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "57aa341af60e5b68dc75c38a85341b95c4bb43893f6e1e1295645b58a2a4ce1b"
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     },
     {
-      "byte_size": 71182,
+      "byte_size": 15436,
+      "path": "assets/talent_road_glow_red.png",
+      "sha256": "96809d15c5a1270c43bd5699d290ec27e988d232510844b106ebcedbf668c338"
+    },
+    {
+      "byte_size": 83658,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "b73e9f79960b9dd052073526bfde4d905f5b83f7578a0e69ff3b171d3377c0b9"
+    },
+    {
+      "byte_size": 80583,
       "path": "source/talent.final_lap.vfx.json",
-      "sha256": "35f597668c70dc4589afa575bc7a2b9c9873d8eb47ad62e0c0556fe8a0e6a783"
+      "sha256": "d4936ec0e6cad318d6a137cad170123f3c9d021e6a9ab2d2612c320202dd1475"
     }
   ],
   "package_format_version": 1,
@@ -133,7 +157,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 20,
+      "CORE": 25,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -146,14 +170,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 73729,
+    "byte_size": 83658,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "57aa341af60e5b68dc75c38a85341b95c4bb43893f6e1e1295645b58a2a4ce1b",
+    "sha256": "b73e9f79960b9dd052073526bfde4d905f5b83f7578a0e69ff3b171d3377c0b9",
     "version": 2
   },
   "source": {
-    "byte_size": 71182,
+    "byte_size": 80583,
     "path": "source/talent.final_lap.vfx.json",
-    "sha256": "35f597668c70dc4589afa575bc7a2b9c9873d8eb47ad62e0c0556fe8a0e6a783"
+    "sha256": "d4936ec0e6cad318d6a137cad170123f3c9d021e6a9ab2d2612c320202dd1475"
   }
 }

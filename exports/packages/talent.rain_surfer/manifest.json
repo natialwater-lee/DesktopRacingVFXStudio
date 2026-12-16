@@ -1,6 +1,13 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 32962,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.race_rain_spray_mist",
+      "package_path": "assets/race_rain_spray_mist.png",
+      "sha256": "69cdfdf79b0b0e7eade228e0f07d42f5ea346940db386a93d85e9c3eaeade5c5"
+    },
+    {
       "byte_size": 7595,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.rain_surfer_light_trail",
@@ -27,9 +34,28 @@
       "logical_id": "fx.rain_surfer_splash_wing",
       "package_path": "assets/talent_rain_surfer_splash_wing.png",
       "sha256": "08d6225c275ed4c0e51346c924e1de796d15393ad6d49dc538e1d47c84dfc534"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 777,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.weather_rain_droplet",
+      "package_path": "assets/weather_rain_droplet.png",
+      "sha256": "8885cceb3ba555031bb9c9134af42f65cfabd05b0a9fc8586daaf040761d4fe0"
     }
   ],
   "files": [
+    {
+      "byte_size": 32962,
+      "path": "assets/race_rain_spray_mist.png",
+      "sha256": "69cdfdf79b0b0e7eade228e0f07d42f5ea346940db386a93d85e9c3eaeade5c5"
+    },
     {
       "byte_size": 7595,
       "path": "assets/talent_rain_surfer_light_trail.png",
@@ -51,14 +77,24 @@
       "sha256": "08d6225c275ed4c0e51346c924e1de796d15393ad6d49dc538e1d47c84dfc534"
     },
     {
-      "byte_size": 10563,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "a1225971a59a007fbda4ff01f9f9d0a625615dd213b99bfa34dfd920cbbc8ef1"
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
-      "byte_size": 10148,
+      "byte_size": 777,
+      "path": "assets/weather_rain_droplet.png",
+      "sha256": "8885cceb3ba555031bb9c9134af42f65cfabd05b0a9fc8586daaf040761d4fe0"
+    },
+    {
+      "byte_size": 27490,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "f2e850132fc0d99209df0692c1b401075f48fa36ac73e656c2712b058eaedd1a"
+    },
+    {
+      "byte_size": 24987,
       "path": "source/talent.rain_surfer.vfx.json",
-      "sha256": "dc2a83a42d68a2446c94c8451819abf887363013b01296fec9739859c0b9ceb8"
+      "sha256": "145d3addc5858067d24a9da6cbbe3222ad3080fd907732bf43519100ba6ae5b4"
     }
   ],
   "package_format_version": 1,
@@ -73,7 +109,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
+      "CORE": 14,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -83,14 +119,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 10563,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "a1225971a59a007fbda4ff01f9f9d0a625615dd213b99bfa34dfd920cbbc8ef1",
-    "version": 1
+    "byte_size": 27490,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "f2e850132fc0d99209df0692c1b401075f48fa36ac73e656c2712b058eaedd1a",
+    "version": 2
   },
   "source": {
-    "byte_size": 10148,
+    "byte_size": 24987,
     "path": "source/talent.rain_surfer.vfx.json",
-    "sha256": "dc2a83a42d68a2446c94c8451819abf887363013b01296fec9739859c0b9ceb8"
+    "sha256": "145d3addc5858067d24a9da6cbbe3222ad3080fd907732bf43519100ba6ae5b4"
   }
 }

@@ -1,6 +1,41 @@
 {
   "asset_dependencies": [
     {
+      "byte_size": 14249,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.circuit_a",
+      "package_path": "assets/talent_circuit_a.png",
+      "sha256": "175fb1c44b3f6b988e2e9a79a5565b802f6c9805ebddf9a4e215a67bd207bc98"
+    },
+    {
+      "byte_size": 69724,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.circuit_all",
+      "package_path": "assets/talent_circuit_all.png",
+      "sha256": "2652ef4d3a5fbcde13ad8b07a92052e3d706fcbb9f1c87711a36f4f77434b0e1"
+    },
+    {
+      "byte_size": 17302,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.circuit_b",
+      "package_path": "assets/talent_circuit_b.png",
+      "sha256": "3be43640ee4f6808ee03a10c428e6642dbf86cbbeb7099be1321a1693ff61983"
+    },
+    {
+      "byte_size": 55689,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.circuit_c",
+      "package_path": "assets/talent_circuit_c.png",
+      "sha256": "93a0ed5f1b1b76187b24ab79a49349e937d80daa2707526bcbc16f7f87c072c4"
+    },
+    {
+      "byte_size": 832,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.data_bit",
+      "package_path": "assets/talent_data_bit.png",
+      "sha256": "9b9183e6be9ac5cabf8734a19f27c64db3c46584917b61f82db8e5782b505217"
+    },
+    {
       "byte_size": 10628,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.engineer_corner_bracket",
@@ -8,30 +43,71 @@
       "sha256": "086fe50f8993dee17b607a5ecd7c3d26faad0adb54652012b93f8b7cc6a004de"
     },
     {
-      "byte_size": 7453,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.engineer_nozzle_ring",
-      "package_path": "assets/talent_engineer_nozzle_ring.png",
-      "sha256": "ac651fad0504e220e19bd7890e796e1d0ded854f0bd37b532504b74661f8c2ff"
-    },
-    {
       "byte_size": 19000,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.engineer_scan_line",
       "package_path": "assets/talent_engineer_scan_line.png",
       "sha256": "4b81c6af0b97b022d77c8cabc04e84d32f49644130d99fa171cd10a8eaf089b5"
+    },
+    {
+      "byte_size": 27332,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.flame_tongue_a",
+      "package_path": "assets/talent_flame_tongue_a.png",
+      "sha256": "d4cf7890ae4c53a66494ee0707f22adc7cf647e8f035a5d0700a45bb29eeb880"
+    },
+    {
+      "byte_size": 32266,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.flame_tongue_c",
+      "package_path": "assets/talent_flame_tongue_c.png",
+      "sha256": "d2e0cd2aa167854ad78e50b91f27f2ffcb6cc5ba8b51cb40773cf76c04e36105"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 15436,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_orange",
+      "package_path": "assets/talent_road_glow_orange.png",
+      "sha256": "0435f6016129c7712dff8d1c032fe0dbdf1bcf722bdfcb66e126ad86d88e8847"
     }
   ],
   "files": [
     {
+      "byte_size": 14249,
+      "path": "assets/talent_circuit_a.png",
+      "sha256": "175fb1c44b3f6b988e2e9a79a5565b802f6c9805ebddf9a4e215a67bd207bc98"
+    },
+    {
+      "byte_size": 69724,
+      "path": "assets/talent_circuit_all.png",
+      "sha256": "2652ef4d3a5fbcde13ad8b07a92052e3d706fcbb9f1c87711a36f4f77434b0e1"
+    },
+    {
+      "byte_size": 17302,
+      "path": "assets/talent_circuit_b.png",
+      "sha256": "3be43640ee4f6808ee03a10c428e6642dbf86cbbeb7099be1321a1693ff61983"
+    },
+    {
+      "byte_size": 55689,
+      "path": "assets/talent_circuit_c.png",
+      "sha256": "93a0ed5f1b1b76187b24ab79a49349e937d80daa2707526bcbc16f7f87c072c4"
+    },
+    {
+      "byte_size": 832,
+      "path": "assets/talent_data_bit.png",
+      "sha256": "9b9183e6be9ac5cabf8734a19f27c64db3c46584917b61f82db8e5782b505217"
+    },
+    {
       "byte_size": 10628,
       "path": "assets/talent_engineer_corner_bracket.png",
       "sha256": "086fe50f8993dee17b607a5ecd7c3d26faad0adb54652012b93f8b7cc6a004de"
-    },
-    {
-      "byte_size": 7453,
-      "path": "assets/talent_engineer_nozzle_ring.png",
-      "sha256": "ac651fad0504e220e19bd7890e796e1d0ded854f0bd37b532504b74661f8c2ff"
     },
     {
       "byte_size": 19000,
@@ -39,14 +115,34 @@
       "sha256": "4b81c6af0b97b022d77c8cabc04e84d32f49644130d99fa171cd10a8eaf089b5"
     },
     {
-      "byte_size": 35776,
-      "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "74d16604fa976f97398a29bb328ecd97881d59382b4307686903f493873204d2"
+      "byte_size": 27332,
+      "path": "assets/talent_flame_tongue_a.png",
+      "sha256": "d4cf7890ae4c53a66494ee0707f22adc7cf647e8f035a5d0700a45bb29eeb880"
     },
     {
-      "byte_size": 33579,
+      "byte_size": 32266,
+      "path": "assets/talent_flame_tongue_c.png",
+      "sha256": "d2e0cd2aa167854ad78e50b91f27f2ffcb6cc5ba8b51cb40773cf76c04e36105"
+    },
+    {
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 15436,
+      "path": "assets/talent_road_glow_orange.png",
+      "sha256": "0435f6016129c7712dff8d1c032fe0dbdf1bcf722bdfcb66e126ad86d88e8847"
+    },
+    {
+      "byte_size": 50698,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "cb0eaa1381fa1e3da5b74007da8d599e2d522234980e2496de478bf7b606777c"
+    },
+    {
+      "byte_size": 47891,
       "path": "source/talent.engineer.vfx.json",
-      "sha256": "50d5a57a01e0c4fdcc180262b0c421db110e224f1fbaa0a1cfa2ef50e3404582"
+      "sha256": "9d974a938b1372147642e0a6a9f6c1694889b191a1ed712c59361cd7c2bd3ab2"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +157,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 18,
+      "CORE": 23,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -73,14 +169,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 35776,
+    "byte_size": 50698,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "74d16604fa976f97398a29bb328ecd97881d59382b4307686903f493873204d2",
+    "sha256": "cb0eaa1381fa1e3da5b74007da8d599e2d522234980e2496de478bf7b606777c",
     "version": 2
   },
   "source": {
-    "byte_size": 33579,
+    "byte_size": 47891,
     "path": "source/talent.engineer.vfx.json",
-    "sha256": "50d5a57a01e0c4fdcc180262b0c421db110e224f1fbaa0a1cfa2ef50e3404582"
+    "sha256": "9d974a938b1372147642e0a6a9f6c1694889b191a1ed712c59361cd7c2bd3ab2"
   }
 }

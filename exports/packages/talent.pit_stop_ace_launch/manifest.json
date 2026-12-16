@@ -1,0 +1,84 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 12108,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.pit_stop_ace_launch_line",
+      "package_path": "assets/talent_pit_stop_ace_launch_line.png",
+      "sha256": "c34a38fabc9f60b69322f6e0999191075b0a8ca171a752c2eadbea2a58d8aa2f"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 12108,
+      "path": "assets/talent_pit_stop_ace_launch_line.png",
+      "sha256": "c34a38fabc9f60b69322f6e0999191075b0a8ca171a752c2eadbea2a58d8aa2f"
+    },
+    {
+      "byte_size": 6295,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "09ccadc212ff2197e8fe053c0f0878ef15a4f4841170cbf5fa2f4686026be0cb"
+    },
+    {
+      "byte_size": 5570,
+      "path": "source/talent.pit_stop_ace_launch.vfx.json",
+      "sha256": "918ffa9de541a8ee9859a7a5c56e67b43292f27b99ae25f4ed856fe8ad25764d"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "talent.pit_stop_ace_launch",
+  "preset": {
+    "category": "RACE_TALENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Pit Stop Ace Launch",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "talent.pit_stop_ace_launch",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 3,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 6295,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "09ccadc212ff2197e8fe053c0f0878ef15a4f4841170cbf5fa2f4686026be0cb",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 5570,
+    "path": "source/talent.pit_stop_ace_launch.vfx.json",
+    "sha256": "918ffa9de541a8ee9859a7a5c56e67b43292f27b99ae25f4ed856fe8ad25764d"
+  }
+}

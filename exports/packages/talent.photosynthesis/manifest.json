@@ -113,12 +113,12 @@
     {
       "byte_size": 34333,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "67054c8888a5a5fdd283c1a661f93a8edf393128c64415762d240db4c1986e61"
+      "sha256": "5001e77587a84d7f46a2528d88de0dbfc4614693e0a1d0ce741510377c54ab94"
     },
     {
       "byte_size": 31618,
       "path": "source/talent.photosynthesis.vfx.json",
-      "sha256": "f6024854256b6ab9f375d6d42e9311fdfdc4a92365ba55b38459ee9b6942c70b"
+      "sha256": "e1239707152eb24a687b40a3332ff0758100966f20eb9912df14f7c7aa1b8af3"
     }
   ],
   "package_format_version": 1,
@@ -145,12 +145,12 @@
   "runtime_definition": {
     "byte_size": 34333,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "67054c8888a5a5fdd283c1a661f93a8edf393128c64415762d240db4c1986e61",
+    "sha256": "5001e77587a84d7f46a2528d88de0dbfc4614693e0a1d0ce741510377c54ab94",
     "version": 2
   },
   "source": {
     "byte_size": 31618,
     "path": "source/talent.photosynthesis.vfx.json",
-    "sha256": "f6024854256b6ab9f375d6d42e9311fdfdc4a92365ba55b38459ee9b6942c70b"
+    "sha256": "e1239707152eb24a687b40a3332ff0758100966f20eb9912df14f7c7aa1b8af3"
   }
 }

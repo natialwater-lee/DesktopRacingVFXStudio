@@ -705,6 +705,36 @@
       "source_path": "res://assets/vfx/booster_blast_ring_b.png",
       "package_file_name": "booster_blast_ring_b.png"
     },
+    "fx.circuit_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_circuit_a.png",
+      "package_file_name": "talent_circuit_a.png"
+    },
+    "fx.circuit_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_circuit_b.png",
+      "package_file_name": "talent_circuit_b.png"
+    },
+    "fx.circuit_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_circuit_c.png",
+      "package_file_name": "talent_circuit_c.png"
+    },
+    "fx.circuit_all": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_circuit_all.png",
+      "package_file_name": "talent_circuit_all.png"
+    },
+    "fx.data_bit": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_data_bit.png",
+      "package_file_name": "talent_data_bit.png"
+    },
     "fx.flame_tongue_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

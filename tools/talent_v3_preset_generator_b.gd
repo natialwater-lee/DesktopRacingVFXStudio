@@ -15,6 +15,7 @@ const FIRE := [1.0, 0.5, 0.2, 1.0]
 const ICE := [0.25, 0.95, 1.0, 1.0]
 const PALE_ICE := [0.75, 1.0, 1.0, 1.0]
 const LIME := [0.62, 1.0, 0.2, 1.0]
+const LIME_SIZE := Vector2(468, 648) # hugs the car: larger it reads as a green floor and hides the gold
 const SUN := [1.0, 0.8, 0.3, 1.0]
 const CYAN := [0.15, 0.9, 1.0, 1.0]
 const HOT := [1.0, 0.55, 0.2, 1.0]
@@ -177,10 +178,10 @@ func _toward_car(from: Vector2, life: float, reach := 0.85) -> Dictionary:
 
 func _sunlight() -> Dictionary:
 	var start := [_glow("start.gold", Vector2.ZERO, Vector2(900, 1150), 0, 1.0, "fx.road_glow_gold", [_ramp("start.gold", 0.0, 0.2), _ramp("start.gold", 0.45, 0.7, 1.0, 0.45)]),
-		_glow("start.lime", Vector2.ZERO, Vector2(780, 1080), 1, 1.0, "fx.road_glow_lime", [_ramp("start.lime", 0.35, 0.7)]),
+		_glow("start.lime", Vector2.ZERO, LIME_SIZE, 1, 1.0, "fx.road_glow_lime", [_ramp("start.lime", 0.35, 0.7)]),
 		_burst("start.rays", "fx.photosynthesis_sun_rays", Vector2(0, -30), 4, 1.0, 0.6, {"size_start": 430.0, "size_end": 120.0, "color_rgba": SUN}),
 		_burst("start.touch", AURA, Vector2.ZERO, 3, 1.0, 0.85, {"size_start": 480.0, "size_end": 330.0, "alpha_start": 0.7, "color_rgba": LIME})]
-	var loop := [_glow("loop.lime", Vector2.ZERO, Vector2(780, 1080), 1, 1.0, "fx.road_glow_lime", [_mod("loop.lime.breath", _src("breath3"), -1.0, 1.0, 0.45, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
+	var loop := [_glow("loop.lime", Vector2.ZERO, LIME_SIZE, 1, 1.0, "fx.road_glow_lime", [_mod("loop.lime.breath", _src("breath3"), -1.0, 1.0, 0.45, 1.0, "VISUAL_OPACITY_MULTIPLIER"),
 			_mod("loop.lime.swell", _src("breath3"), -1.0, 1.0, 0.9, 1.1, "TRANSFORM_SCALE_X"), _mod("loop.lime.swell_y", _src("breath3"), -1.0, 1.0, 0.92, 1.06, "TRANSFORM_SCALE_Y")]),
 		_glow("loop.gold", Vector2(0, -20), Vector2(620, 860), 0, 0.8, "fx.road_glow_gold", [_mod("loop.gold.breath", _src("breath3"), -1.0, 1.0, 1.0, 0.4, "VISUAL_OPACITY_MULTIPLIER")]),
 		_local("loop.outline", "fx.photosynthesis_energy_aura_a", Vector2.ZERO, 2, 1.5, 1.3, {"size_start": 330.0, "size_end": 365.0, "alpha_start": 0.8})]
