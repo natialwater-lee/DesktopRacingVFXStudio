@@ -11,6 +11,9 @@ static func validate_preset(data: Dictionary) -> Array[VfxIssue]:
 			var p: Dictionary = layer.get("parameters", {})
 			if not _finite(p) or phase_name != "loop" or layer.get("blend_mode") != "ADDITIVE" or layer.get("space_mode", data.get("default_space_mode")) != "VEHICLE_LOCAL":
 				issues.append(VfxIssue.new("PRESET_VALIDATION", "curve_flow_contract", "CURVE_FLOW requires finite data, LOOP, ADDITIVE and VEHICLE_LOCAL."))
+			# Colour pair of the F2 ribbon (2026-12-16): both or neither, profile 2 only.
+			if p.has("core_rgb") != p.has("halo_rgb") or (p.has("core_rgb") and p.get("profile_version") != 2):
+				issues.append(VfxIssue.new("PRESET_VALIDATION", "curve_flow_color", "core_rgb and halo_rgb come together, with profile_version 2."))
 			var curves: Array = p.get("curves", [])
 			for i in curves.size():
 				if not curves[i] is Array or curves[i].size() != 4: continue

@@ -1,0 +1,72 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 8561,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.curve_flow_filaments_v1",
+      "package_path": "assets/curve_flow_filaments_v1.png",
+      "sha256": "39a53177b7384c9afaa484db8f38a17379d7a685b53c4cfcf3913557f350eb56"
+    },
+    {
+      "byte_size": 39372,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.solo_run_flow_strand_v1",
+      "package_path": "assets/solo_run_flow_strand_v1.png",
+      "sha256": "fb65ed8e39452e78d677fa1875b9bda8669f9dbdcea28706a0903da3d8dae7ca"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 8561,
+      "path": "assets/curve_flow_filaments_v1.png",
+      "sha256": "39a53177b7384c9afaa484db8f38a17379d7a685b53c4cfcf3913557f350eb56"
+    },
+    {
+      "byte_size": 39372,
+      "path": "assets/solo_run_flow_strand_v1.png",
+      "sha256": "fb65ed8e39452e78d677fa1875b9bda8669f9dbdcea28706a0903da3d8dae7ca"
+    },
+    {
+      "byte_size": 19751,
+      "path": "runtime/vfx_runtime_definition_v3.json",
+      "sha256": "6bbb5d6ddad3e097b96ce702b2e7a62a2474c53cb92dddbcb9a1fd0ca98d9443"
+    },
+    {
+      "byte_size": 19432,
+      "path": "source/talent.furious_overtake_flow.vfx.json",
+      "sha256": "42cc4f4208c4b4dc78e795aba43c55716b5e01ed694a2a948dbf2f7d5a2254ce"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "talent.furious_overtake_flow",
+  "preset": {
+    "category": "RACE_TALENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Furious Overtake Flow",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "talent.furious_overtake_flow",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 6,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 19751,
+    "path": "runtime/vfx_runtime_definition_v3.json",
+    "sha256": "6bbb5d6ddad3e097b96ce702b2e7a62a2474c53cb92dddbcb9a1fd0ca98d9443",
+    "version": 3
+  },
+  "source": {
+    "byte_size": 19432,
+    "path": "source/talent.furious_overtake_flow.vfx.json",
+    "sha256": "42cc4f4208c4b4dc78e795aba43c55716b5e01ed694a2a948dbf2f7d5a2254ce"
+  }
+}

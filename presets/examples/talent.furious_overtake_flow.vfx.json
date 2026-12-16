@@ -1,0 +1,829 @@
+{
+  "category": "RACE_TALENT",
+  "default_space_mode": "VEHICLE_LOCAL",
+  "display_name": "Furious Overtake Flow",
+  "lifecycle": {
+    "mode": "START_LOOP_END"
+  },
+  "phases": {
+    "end": {
+      "duration_seconds": 0.001,
+      "layers": []
+    },
+    "loop": {
+      "layers": [
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.side_left",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 1.0,
+            "cap": 6,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  -98.0,
+                  -60.0
+                ],
+                [
+                  -108.0,
+                  -13.3333320617676
+                ],
+                [
+                  -129.0,
+                  31.6666679382324
+                ],
+                [
+                  -128.0,
+                  80.0
+                ]
+              ],
+              [
+                [
+                  -128.0,
+                  80.0
+                ],
+                [
+                  -127.0,
+                  128.33332824707
+                ],
+                [
+                  -91.3333358764648,
+                  176.66667175293
+                ],
+                [
+                  -92.0,
+                  230.0
+                ]
+              ],
+              [
+                [
+                  -92.0,
+                  230.0
+                ],
+                [
+                  -92.6666641235352,
+                  283.333343505859
+                ],
+                [
+                  -132.66667175293,
+                  341.666656494141
+                ],
+                [
+                  -132.0,
+                  400.0
+                ]
+              ],
+              [
+                [
+                  -132.0,
+                  400.0
+                ],
+                [
+                  -131.33332824707,
+                  458.333343505859
+                ],
+                [
+                  -91.3333358764648,
+                  526.666687011719
+                ],
+                [
+                  -88.0,
+                  580.0
+                ]
+              ],
+              [
+                [
+                  -88.0,
+                  580.0
+                ],
+                [
+                  -84.6666641235352,
+                  633.333312988281
+                ],
+                [
+                  -104.0,
+                  673.333312988281
+                ],
+                [
+                  -112.0,
+                  720.0
+                ]
+              ]
+            ],
+            "delay": 0.02,
+            "half_width": 112.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.26,
+            "length": 620.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1350.0,
+            "texture_asset_ref": "fx.solo_run_flow_strand_v1",
+            "texture_mode": "NATIVE_STRAND",
+            "texture_phase": 0.054
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.inner_left",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 0.85,
+            "cap": 4,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  -60.0,
+                  60.0
+                ],
+                [
+                  -51.3333320617676,
+                  110.0
+                ],
+                [
+                  -31.6666660308838,
+                  158.33332824707
+                ],
+                [
+                  -34.0,
+                  210.0
+                ]
+              ],
+              [
+                [
+                  -34.0,
+                  210.0
+                ],
+                [
+                  -36.3333320617676,
+                  261.666656494141
+                ],
+                [
+                  -75.3333358764648,
+                  315.0
+                ],
+                [
+                  -74.0,
+                  370.0
+                ]
+              ],
+              [
+                [
+                  -74.0,
+                  370.0
+                ],
+                [
+                  -72.6666641235352,
+                  425.0
+                ],
+                [
+                  -28.6666660308838,
+                  485.0
+                ],
+                [
+                  -26.0,
+                  540.0
+                ]
+              ],
+              [
+                [
+                  -26.0,
+                  540.0
+                ],
+                [
+                  -23.3333339691162,
+                  595.0
+                ],
+                [
+                  -47.3333320617676,
+                  646.666687011719
+                ],
+                [
+                  -58.0,
+                  700.0
+                ]
+              ]
+            ],
+            "delay": 0.08,
+            "half_width": 52.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.31,
+            "length": 470.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1500.0,
+            "texture_asset_ref": "fx.curve_flow_filaments_v1",
+            "texture_mode": "PROCEDURAL_RG",
+            "texture_phase": 0.216
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.cross_left",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 0.7,
+            "cap": 4,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  -112.0,
+                  -130.0
+                ],
+                [
+                  -121.333335876465,
+                  -73.3333282470703
+                ],
+                [
+                  -141.33332824707,
+                  -15.0
+                ],
+                [
+                  -140.0,
+                  40.0
+                ]
+              ],
+              [
+                [
+                  -140.0,
+                  40.0
+                ],
+                [
+                  -138.66667175293,
+                  95.0
+                ],
+                [
+                  -122.333335876465,
+                  143.33332824707
+                ],
+                [
+                  -104.0,
+                  200.0
+                ]
+              ],
+              [
+                [
+                  -104.0,
+                  200.0
+                ],
+                [
+                  -85.6666641235352,
+                  256.666656494141
+                ],
+                [
+                  -52.0,
+                  320.0
+                ],
+                [
+                  -30.0,
+                  380.0
+                ]
+              ],
+              [
+                [
+                  -30.0,
+                  380.0
+                ],
+                [
+                  -8.0,
+                  440.0
+                ],
+                [
+                  26.6666660308838,
+                  503.333343505859
+                ],
+                [
+                  28.0,
+                  560.0
+                ]
+              ],
+              [
+                [
+                  28.0,
+                  560.0
+                ],
+                [
+                  29.3333339691162,
+                  616.666687011719
+                ],
+                [
+                  -5.33333396911621,
+                  666.666687011719
+                ],
+                [
+                  -22.0,
+                  720.0
+                ]
+              ]
+            ],
+            "delay": 0.19,
+            "half_width": 80.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.43,
+            "length": 540.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1260.0,
+            "texture_asset_ref": "fx.solo_run_flow_strand_v1",
+            "texture_mode": "NATIVE_STRAND",
+            "texture_phase": 0.513
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.side_right",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 1.0,
+            "cap": 6,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  98.0,
+                  -60.0
+                ],
+                [
+                  108.0,
+                  -13.3333320617676
+                ],
+                [
+                  129.0,
+                  31.6666679382324
+                ],
+                [
+                  128.0,
+                  80.0
+                ]
+              ],
+              [
+                [
+                  128.0,
+                  80.0
+                ],
+                [
+                  127.0,
+                  128.33332824707
+                ],
+                [
+                  91.3333358764648,
+                  176.66667175293
+                ],
+                [
+                  92.0,
+                  230.0
+                ]
+              ],
+              [
+                [
+                  92.0,
+                  230.0
+                ],
+                [
+                  92.6666641235352,
+                  283.333343505859
+                ],
+                [
+                  132.66667175293,
+                  341.666656494141
+                ],
+                [
+                  132.0,
+                  400.0
+                ]
+              ],
+              [
+                [
+                  132.0,
+                  400.0
+                ],
+                [
+                  131.33332824707,
+                  458.333343505859
+                ],
+                [
+                  91.3333358764648,
+                  526.666687011719
+                ],
+                [
+                  88.0,
+                  580.0
+                ]
+              ],
+              [
+                [
+                  88.0,
+                  580.0
+                ],
+                [
+                  84.6666641235352,
+                  633.333312988281
+                ],
+                [
+                  104.0,
+                  673.333312988281
+                ],
+                [
+                  112.0,
+                  720.0
+                ]
+              ]
+            ],
+            "delay": 0.13,
+            "half_width": 112.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.26,
+            "length": 620.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1366.5,
+            "texture_asset_ref": "fx.solo_run_flow_strand_v1",
+            "texture_mode": "NATIVE_STRAND",
+            "texture_phase": 0.351
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.inner_right",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 0.85,
+            "cap": 4,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  60.0,
+                  60.0
+                ],
+                [
+                  51.3333320617676,
+                  110.0
+                ],
+                [
+                  31.6666660308838,
+                  158.33332824707
+                ],
+                [
+                  34.0,
+                  210.0
+                ]
+              ],
+              [
+                [
+                  34.0,
+                  210.0
+                ],
+                [
+                  36.3333320617676,
+                  261.666656494141
+                ],
+                [
+                  75.3333358764648,
+                  315.0
+                ],
+                [
+                  74.0,
+                  370.0
+                ]
+              ],
+              [
+                [
+                  74.0,
+                  370.0
+                ],
+                [
+                  72.6666641235352,
+                  425.0
+                ],
+                [
+                  28.6666660308838,
+                  485.0
+                ],
+                [
+                  26.0,
+                  540.0
+                ]
+              ],
+              [
+                [
+                  26.0,
+                  540.0
+                ],
+                [
+                  23.3333339691162,
+                  595.0
+                ],
+                [
+                  47.3333320617676,
+                  646.666687011719
+                ],
+                [
+                  58.0,
+                  700.0
+                ]
+              ]
+            ],
+            "delay": 0.19,
+            "half_width": 52.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.31,
+            "length": 470.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1516.5,
+            "texture_asset_ref": "fx.curve_flow_filaments_v1",
+            "texture_mode": "PROCEDURAL_RG",
+            "texture_phase": 0.513
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        },
+        {
+          "anchors": [
+            "CENTER"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.cross_right",
+          "importance": "CORE",
+          "parameters": {
+            "brightness": 0.7,
+            "cap": 4,
+            "core_rgb": [
+              1.0,
+              0.5,
+              0.36
+            ],
+            "curves": [
+              [
+                [
+                  112.0,
+                  -130.0
+                ],
+                [
+                  121.333335876465,
+                  -73.3333282470703
+                ],
+                [
+                  141.33332824707,
+                  -15.0
+                ],
+                [
+                  140.0,
+                  40.0
+                ]
+              ],
+              [
+                [
+                  140.0,
+                  40.0
+                ],
+                [
+                  138.66667175293,
+                  95.0
+                ],
+                [
+                  122.333335876465,
+                  143.33332824707
+                ],
+                [
+                  104.0,
+                  200.0
+                ]
+              ],
+              [
+                [
+                  104.0,
+                  200.0
+                ],
+                [
+                  85.6666641235352,
+                  256.666656494141
+                ],
+                [
+                  52.0,
+                  320.0
+                ],
+                [
+                  30.0,
+                  380.0
+                ]
+              ],
+              [
+                [
+                  30.0,
+                  380.0
+                ],
+                [
+                  8.0,
+                  440.0
+                ],
+                [
+                  -26.6666660308838,
+                  503.333343505859
+                ],
+                [
+                  -28.0,
+                  560.0
+                ]
+              ],
+              [
+                [
+                  -28.0,
+                  560.0
+                ],
+                [
+                  -29.3333339691162,
+                  616.666687011719
+                ],
+                [
+                  5.33333396911621,
+                  666.666687011719
+                ],
+                [
+                  22.0,
+                  720.0
+                ]
+              ]
+            ],
+            "delay": 0.3,
+            "half_width": 80.0,
+            "halo_rgb": [
+              1.0,
+              0.1,
+              0.06
+            ],
+            "interval": 0.43,
+            "length": 540.0,
+            "profile_version": 2,
+            "seed": 0,
+            "speed": 1276.5,
+            "texture_asset_ref": "fx.solo_run_flow_strand_v1",
+            "texture_mode": "NATIVE_STRAND",
+            "texture_phase": 0.81
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "CURVE_FLOW"
+        }
+      ]
+    },
+    "start": {
+      "duration_seconds": 0.0,
+      "layers": []
+    }
+  },
+  "preset_id": "talent.furious_overtake_flow",
+  "runtime_inputs": [],
+  "schema_version": 1
+}

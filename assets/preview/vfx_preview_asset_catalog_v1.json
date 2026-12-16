@@ -395,6 +395,98 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_hex_disc.png"
     },
+    "fx.energy_mist_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_mist_a.png"
+    },
+    "fx.energy_mist_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_mist_b.png"
+    },
+    "fx.energy_streak_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_a.png"
+    },
+    "fx.energy_streak_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_b.png"
+    },
+    "fx.energy_streak_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_streak_c.png"
+    },
+    "fx.bolt_red_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_a.png"
+    },
+    "fx.bolt_red_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_b.png"
+    },
+    "fx.bolt_red_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_c.png"
+    },
+    "fx.bolt_red_d": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_d.png"
+    },
+    "fx.bolt_red_e": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_red_e.png"
+    },
+    "fx.road_glow_gold": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_gold.png"
+    },
+    "fx.road_glow_red": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_red.png"
+    },
+    "fx.road_glow_white": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_white.png"
+    },
+    "fx.road_glow_yellow": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_yellow.png"
+    },
+    "fx.road_glow_blue": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_blue.png"
+    },
+    "fx.air_wave_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_wave_a.png"
+    },
+    "fx.air_wave_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_wave_b.png"
+    },
+    "fx.shockwave_ground_rings": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shockwave_ground_rings.png"
+    },
+    "fx.bolt_blue_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_a.png"
+    },
+    "fx.bolt_blue_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_b.png"
+    },
+    "fx.bolt_blue_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_c.png"
+    },
+    "fx.bolt_blue_d": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_d.png"
+    },
+    "fx.bolt_blue_e": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_bolt_blue_e.png"
+    },
     "fx.talent_impact_aura": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_aura.png"
@@ -402,6 +494,34 @@
     "fx.talent_impact_hex_ring": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_impact_hex_ring.png"
+    },
+    "fx.drift_master_wheel_ring": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_drift_master_wheel_ring.png"
+    },
+    "fx.talent_spark_star": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_star.png"
+    },
+    "fx.talent_spark_bar": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_bar.png"
+    },
+    "fx.talent_spark_sweep_1": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_sweep_1.png"
+    },
+    "fx.talent_spark_sweep_2": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_sweep_2.png"
+    },
+    "fx.talent_spark_sweep_3": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_sweep_3.png"
+    },
+    "fx.talent_spark_sweep_4": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_spark_sweep_4.png"
     },
     "fx.talent_impact_ember": {
       "source": "TEXTURE",

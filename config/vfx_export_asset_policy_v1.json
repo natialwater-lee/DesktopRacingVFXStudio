@@ -591,6 +591,144 @@
       "source_path": "res://assets/vfx/talent_impact_hex_disc.png",
       "package_file_name": "talent_impact_hex_disc.png"
     },
+    "fx.energy_mist_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_mist_a.png",
+      "package_file_name": "talent_energy_mist_a.png"
+    },
+    "fx.energy_mist_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_mist_b.png",
+      "package_file_name": "talent_energy_mist_b.png"
+    },
+    "fx.energy_streak_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_streak_a.png",
+      "package_file_name": "talent_energy_streak_a.png"
+    },
+    "fx.energy_streak_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_streak_b.png",
+      "package_file_name": "talent_energy_streak_b.png"
+    },
+    "fx.energy_streak_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_streak_c.png",
+      "package_file_name": "talent_energy_streak_c.png"
+    },
+    "fx.bolt_red_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_red_a.png",
+      "package_file_name": "talent_bolt_red_a.png"
+    },
+    "fx.bolt_red_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_red_b.png",
+      "package_file_name": "talent_bolt_red_b.png"
+    },
+    "fx.bolt_red_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_red_c.png",
+      "package_file_name": "talent_bolt_red_c.png"
+    },
+    "fx.bolt_red_d": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_red_d.png",
+      "package_file_name": "talent_bolt_red_d.png"
+    },
+    "fx.bolt_red_e": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_red_e.png",
+      "package_file_name": "talent_bolt_red_e.png"
+    },
+    "fx.road_glow_gold": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_gold.png",
+      "package_file_name": "talent_road_glow_gold.png"
+    },
+    "fx.road_glow_red": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_red.png",
+      "package_file_name": "talent_road_glow_red.png"
+    },
+    "fx.road_glow_white": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_white.png",
+      "package_file_name": "talent_road_glow_white.png"
+    },
+    "fx.road_glow_yellow": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_yellow.png",
+      "package_file_name": "talent_road_glow_yellow.png"
+    },
+    "fx.road_glow_blue": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_blue.png",
+      "package_file_name": "talent_road_glow_blue.png"
+    },
+    "fx.air_wave_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_air_wave_a.png",
+      "package_file_name": "talent_air_wave_a.png"
+    },
+    "fx.air_wave_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_air_wave_b.png",
+      "package_file_name": "talent_air_wave_b.png"
+    },
+    "fx.shockwave_ground_rings": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shockwave_ground_rings.png",
+      "package_file_name": "talent_shockwave_ground_rings.png"
+    },
+    "fx.bolt_blue_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_blue_a.png",
+      "package_file_name": "talent_bolt_blue_a.png"
+    },
+    "fx.bolt_blue_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_blue_b.png",
+      "package_file_name": "talent_bolt_blue_b.png"
+    },
+    "fx.bolt_blue_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_blue_c.png",
+      "package_file_name": "talent_bolt_blue_c.png"
+    },
+    "fx.bolt_blue_d": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_blue_d.png",
+      "package_file_name": "talent_bolt_blue_d.png"
+    },
+    "fx.bolt_blue_e": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_bolt_blue_e.png",
+      "package_file_name": "talent_bolt_blue_e.png"
+    },
     "fx.talent_impact_aura": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",
@@ -602,6 +740,48 @@
       "kind": "TEXTURE_PNG",
       "source_path": "res://assets/vfx/talent_impact_hex_ring.png",
       "package_file_name": "talent_impact_hex_ring.png"
+    },
+    "fx.drift_master_wheel_ring": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_drift_master_wheel_ring.png",
+      "package_file_name": "talent_drift_master_wheel_ring.png"
+    },
+    "fx.talent_spark_star": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_star.png",
+      "package_file_name": "talent_spark_star.png"
+    },
+    "fx.talent_spark_bar": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_bar.png",
+      "package_file_name": "talent_spark_bar.png"
+    },
+    "fx.talent_spark_sweep_1": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_sweep_1.png",
+      "package_file_name": "talent_spark_sweep_1.png"
+    },
+    "fx.talent_spark_sweep_2": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_sweep_2.png",
+      "package_file_name": "talent_spark_sweep_2.png"
+    },
+    "fx.talent_spark_sweep_3": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_sweep_3.png",
+      "package_file_name": "talent_spark_sweep_3.png"
+    },
+    "fx.talent_spark_sweep_4": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_spark_sweep_4.png",
+      "package_file_name": "talent_spark_sweep_4.png"
     },
     "fx.talent_impact_ember": {
       "export_policy": "EXPORTABLE",

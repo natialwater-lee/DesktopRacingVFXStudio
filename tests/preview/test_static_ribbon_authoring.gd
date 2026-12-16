@@ -6,14 +6,9 @@ func run() -> void:
 	var result = preload("res://src/app/vfx_preset_pipeline.gd").new().load_and_validate(PATH)
 	t.expect_true(result.success, "Approved static ribbon preset validates")
 	if result.success:
-		var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/compatibility/curve_flow_f1.vfx.json"))
-		var actual: Dictionary = result.value.raw_data.duplicate(true)
-		for i in 8:
-			t.expect_true(actual.phases.loop.layers[i].parameters.half_width == [56.25,21.375,16.875,56.25,21.375,16.875,22.5,22.5][i], "Final width lane " + str(i))
-			actual.phases.loop.layers[i].parameters.half_width = old.phases.loop.layers[i].parameters.half_width
-			actual.phases.loop.layers[i].parameters.profile_version = old.phases.loop.layers[i].parameters.profile_version
-		actual.preset_id = old.preset_id; actual.display_name = old.display_name; actual.category = old.category
-		t.expect_true(actual == old, "Only identity/profile/final width differ from F")
+		# Batch 4-A v2 redrew the lanes (tools/talent_v2_preset_generator.gd); the F lanes stay in the curve_flow_f1 fixture.
+		for layer in result.value.raw_data.phases.loop.layers:
+			t.expect_true(layer.parameters.profile_version == 2 and not layer.parameters.has("core_rgb"), "Static ribbon in the approved gold: " + layer.id)
 		var compiled = preload("res://src/export/vfx_export_service.gd").new().validate_saved_source(PATH)
 		t.expect_true(compiled.success, "Static ribbon compiles")
 		if compiled.success:

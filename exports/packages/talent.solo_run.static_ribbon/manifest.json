@@ -27,14 +27,14 @@
       "sha256": "fb65ed8e39452e78d677fa1875b9bda8669f9dbdcea28706a0903da3d8dae7ca"
     },
     {
-      "byte_size": 15460,
+      "byte_size": 26514,
       "path": "runtime/vfx_runtime_definition_v3.json",
-      "sha256": "3ce69a385b5de428f2dab2bdd8703f25a3ca19187f9e260713cb66e3c05123a7"
+      "sha256": "0eaa0236e55e24ce136a20214a1c821624cdc9af1b1dc18ab8bb09ceeefee2d8"
     },
     {
-      "byte_size": 14369,
+      "byte_size": 26199,
       "path": "source/talent.solo_run.static_ribbon.vfx.json",
-      "sha256": "5476ed36ed7acfd9b18dd32f7ee7d558cb76b2fb016b39c448b0db204030ac7e"
+      "sha256": "9b4b67d56fd4bb3f4f22b5c4da467040b161fb726e8cf83e51e0ecbaa415ef02"
     }
   ],
   "package_format_version": 1,
@@ -59,14 +59,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 15460,
+    "byte_size": 26514,
     "path": "runtime/vfx_runtime_definition_v3.json",
-    "sha256": "3ce69a385b5de428f2dab2bdd8703f25a3ca19187f9e260713cb66e3c05123a7",
+    "sha256": "0eaa0236e55e24ce136a20214a1c821624cdc9af1b1dc18ab8bb09ceeefee2d8",
     "version": 3
   },
   "source": {
-    "byte_size": 14369,
+    "byte_size": 26199,
     "path": "source/talent.solo_run.static_ribbon.vfx.json",
-    "sha256": "5476ed36ed7acfd9b18dd32f7ee7d558cb76b2fb016b39c448b0db204030ac7e"
+    "sha256": "9b4b67d56fd4bb3f4f22b5c4da467040b161fb726e8cf83e51e0ecbaa415ef02"
   }
 }

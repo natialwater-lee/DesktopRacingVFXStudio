@@ -35,3 +35,10 @@ Focused source-driven Game comparison at equal time/seed/scale (geometry, shader
 Results: static GL/lifecycle/editor focused 3891 assertions PASS; .30/1.50/2.50/4.00s reference captures at .095 and .418 scale, equal seed0 and .16rad vehicle rotation: maximum channel difference **0**, including stopped/drained state. F1 focused 47 PASS and F1 GL parity remains zero. Headless script/dependency parse and git diff check PASS. Export+package focused 32 PASS, canonical FAIL_IF_EXISTS once, inventory exactly five files (manifest/source/runtime v3/two PNGs), manifest payload bytes/SHA and source PNG identity pass; package-only asset decoding/reload renders eight lanes. No repeated export/integrity run.
 
 Final review found per-frame clear/recreate in existing presentation. Unrouted-only clearing now preserves host/material identities; changing a plan explicitly replaces adapters and force clear hides stale nodes immediately. Ordinary editor and single-slot two-tick identity tests cover this (not a performance measurement). No Game performance claims, full regression or Game files changed. That delivery originally preserved P3.2/F1 artifacts. Final cleanup supersedes artifact retention without changing this package or contract.
+
+## Colour pair (2026-12-16)
+
+`core_rgb` and `halo_rgb` (each `[r, g, b]`, 0..1) are optional layer parameters of profile 2 and come together.
+Without them the ribbon keeps the approved gold and a native strand keeps its own picture colour. With them a native
+strand is recoloured by its brightness. They are shader values only: the prepared geometry does not depend on them.
+A Game older than this rejects a package that has them.

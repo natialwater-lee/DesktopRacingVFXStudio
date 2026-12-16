@@ -8,18 +8,25 @@
       "sha256": "887dd176e2c3890307bb1dccb2bafd7998f0e1a70baedd802c9a483a11e3d070"
     },
     {
-      "byte_size": 39437,
+      "byte_size": 39394,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.drift_master_neon_tail",
       "package_path": "assets/talent_drift_master_neon_tail.png",
-      "sha256": "a830e282650ec7c97cde2dfa95f76bf0f1b64abe2d163ad6104c00dd85400fae"
+      "sha256": "78a91fb3732ba8f5869363c11d7256c0e71953bb9bd10d4c2f29a2ffac46fa40"
     },
     {
-      "byte_size": 66458,
+      "byte_size": 66209,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.drift_master_tail_haze",
       "package_path": "assets/talent_drift_master_tail_haze.png",
-      "sha256": "7fb431f8a4df9b98cb430e24643664abe63c5db658991dae993e3f9a5130def6"
+      "sha256": "bcbe172d9fa4a093db02c67dda165c3925f61e963cba3341eb5b9bff5b352a24"
+    },
+    {
+      "byte_size": 6878,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.drift_master_wheel_ring",
+      "package_path": "assets/talent_drift_master_wheel_ring.png",
+      "sha256": "eb397a39837a616ff29b51ac525bf4edc3880ad735de2a11b97cb475b47080ae"
     }
   ],
   "files": [
@@ -29,24 +36,29 @@
       "sha256": "887dd176e2c3890307bb1dccb2bafd7998f0e1a70baedd802c9a483a11e3d070"
     },
     {
-      "byte_size": 39437,
+      "byte_size": 39394,
       "path": "assets/talent_drift_master_neon_tail.png",
-      "sha256": "a830e282650ec7c97cde2dfa95f76bf0f1b64abe2d163ad6104c00dd85400fae"
+      "sha256": "78a91fb3732ba8f5869363c11d7256c0e71953bb9bd10d4c2f29a2ffac46fa40"
     },
     {
-      "byte_size": 66458,
+      "byte_size": 66209,
       "path": "assets/talent_drift_master_tail_haze.png",
-      "sha256": "7fb431f8a4df9b98cb430e24643664abe63c5db658991dae993e3f9a5130def6"
+      "sha256": "bcbe172d9fa4a093db02c67dda165c3925f61e963cba3341eb5b9bff5b352a24"
     },
     {
-      "byte_size": 66245,
+      "byte_size": 6878,
+      "path": "assets/talent_drift_master_wheel_ring.png",
+      "sha256": "eb397a39837a616ff29b51ac525bf4edc3880ad735de2a11b97cb475b47080ae"
+    },
+    {
+      "byte_size": 73007,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "f548a4f3145a0b5ada6afd11de621c3a075ecc3a2863d89facef3d769c959fe9"
+      "sha256": "5221a7c18d6f7883d59f41e16f32f23283d81ad46f38c4e1652a849a92ead0be"
     },
     {
-      "byte_size": 64041,
+      "byte_size": 70507,
       "path": "source/talent.drift_master.vfx.json",
-      "sha256": "7ae0bfd9cadb0d19cbff801cd4a86c842bd9b9a3e4445deec48f74192e55af56"
+      "sha256": "c2c988e226d7fa80607734a5009aad85e359504e2d6d2fa89ffc191dcebbf17a"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +73,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 17,
+      "CORE": 21,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -74,14 +86,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 66245,
+    "byte_size": 73007,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "f548a4f3145a0b5ada6afd11de621c3a075ecc3a2863d89facef3d769c959fe9",
+    "sha256": "5221a7c18d6f7883d59f41e16f32f23283d81ad46f38c4e1652a849a92ead0be",
     "version": 2
   },
   "source": {
-    "byte_size": 64041,
+    "byte_size": 70507,
     "path": "source/talent.drift_master.vfx.json",
-    "sha256": "7ae0bfd9cadb0d19cbff801cd4a86c842bd9b9a3e4445deec48f74192e55af56"
+    "sha256": "c2c988e226d7fa80607734a5009aad85e359504e2d6d2fa89ffc191dcebbf17a"
   }
 }
