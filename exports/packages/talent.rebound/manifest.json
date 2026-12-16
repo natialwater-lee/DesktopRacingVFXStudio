@@ -63,14 +63,14 @@
       "sha256": "87fb183f0816bc3abd3671a08a8cd3e0a37355456a77754a73e5ab9dabd998bd"
     },
     {
-      "byte_size": 47518,
+      "byte_size": 47519,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "868b982d7de8bff2d49e0831d8e9e9c5c7fb7f291dc90d5c4b9789a4b6e3203c"
+      "sha256": "e5d9c956213ee9b763f354a293fe540c998e7bb9d75d5ae6ad2d1cdf00be7eb8"
     },
     {
-      "byte_size": 43807,
+      "byte_size": 43808,
       "path": "source/talent.rebound.vfx.json",
-      "sha256": "dfb4b0864c05908a3b120fffef20d9b12db5a58d013db143360714f0de739c71"
+      "sha256": "319fd0cb1fd5fd8185826406bdab73ddffa46b10385e7a5810fb3ff12ebce382"
     }
   ],
   "package_format_version": 1,
@@ -95,14 +95,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 47518,
+    "byte_size": 47519,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "868b982d7de8bff2d49e0831d8e9e9c5c7fb7f291dc90d5c4b9789a4b6e3203c",
+    "sha256": "e5d9c956213ee9b763f354a293fe540c998e7bb9d75d5ae6ad2d1cdf00be7eb8",
     "version": 2
   },
   "source": {
-    "byte_size": 43807,
+    "byte_size": 43808,
     "path": "source/talent.rebound.vfx.json",
-    "sha256": "dfb4b0864c05908a3b120fffef20d9b12db5a58d013db143360714f0de739c71"
+    "sha256": "319fd0cb1fd5fd8185826406bdab73ddffa46b10385e7a5810fb3ff12ebce382"
   }
 }

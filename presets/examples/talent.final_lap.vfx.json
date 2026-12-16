@@ -821,7 +821,7 @@
             ],
             "direction_degrees": 168.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 5.5,
+            "emission_rate_per_second": 2.2,
             "emitter": {
               "shape": "BOX",
               "size": [
@@ -1199,7 +1199,7 @@
             ],
             "direction_degrees": 192.0,
             "emission_mode": "CONTINUOUS",
-            "emission_rate_per_second": 5.5,
+            "emission_rate_per_second": 2.2,
             "emitter": {
               "shape": "BOX",
               "size": [

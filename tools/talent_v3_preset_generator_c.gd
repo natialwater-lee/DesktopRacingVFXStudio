@@ -153,7 +153,7 @@ func _rain_surfer() -> bool:
 func _rebound() -> bool:
 	var preset := _read("talent.rebound")
 	var road := _local("loop.road", AURA, Vector2(0, 60), 0, 2.3, 1.5, {"size_start": 270.0, "size_end": 320.0, "size_multiplier_min": 0.9, "size_multiplier_max": 1.1, "alpha_start": 0.6, "color_rgba": MINT})
-	_put(preset, "loop", [road, _world("loop.grains", "fx.talent_impact_ember", Vector2(0, 190), 4, 21.0, 0.95, _join(_box(230.0, 70.0), {"size_start": 44.0, "size_end": 8.0, "size_multiplier_min": 0.5, "size_multiplier_max": 1.5,
+	_put(preset, "loop", [road, _world("loop.grains", "fx.talent_impact_ember", Vector2(0, 190), 4, 21.0, 0.95, _join(_box(230.0, 70.0), {"size_start": 70.4, "size_end": 12.8, "size_multiplier_min": 0.5, "size_multiplier_max": 1.5,
 		"color_rgba": [0.55, 1.0, 0.85, 1.0], "direction_degrees": 180.0, "spread_degrees": 170.0, "speed_min": 40.0, "speed_max": 340.0, "rotation_max_degrees": 360.0}))])
 	_put(preset, "end", [_flash("end.flash", Vector2(0, 60), 0.4, 280.0, 400.0, 0.9, MINT)])
 	return _save(preset)
@@ -167,7 +167,10 @@ func _final_lap() -> bool:
 	var at := Vector2(0, 330)
 	var size := Vector2(600, 640)
 	_put(preset, "start", [_glow("start.sunset", at, size, 0, 1.0, "fx.road_glow_red", [_ramp("start.sunset", 0.1, 0.5)])])
-	for side in ["l", "r"]: _layer(preset, "loop", "loop.pieces_" + side)["space_mode"] = WORLD # torn off: they stay on the road
+	for side in ["l", "r"]: # torn off: they stay on the road, far enough apart not to read as a kerb
+		var pieces := _layer(preset, "loop", "loop.pieces_" + side)
+		pieces["space_mode"] = WORLD
+		pieces.parameters.emission_rate_per_second = 2.2
 	var grain := {"size_start": 34.0, "size_end": 9.0, "size_multiplier_min": 0.5, "size_multiplier_max": 1.6, "color_rgba": WHITE, "direction_degrees": 180.0, "spread_degrees": 130.0, "speed_min": 40.0, "speed_max": 330.0, "rotation_max_degrees": 360.0}
 	_put(preset, "loop", [_glow("loop.sunset", at, size, 0, 1.0, "fx.road_glow_red", _breathe("loop.sunset", 0.6)),
 		_world("loop.grains", "fx.talent_impact_ember", Vector2(0, 300), 4, 15.0, 0.95, _join(grain, _box(480.0, 70.0)))])
