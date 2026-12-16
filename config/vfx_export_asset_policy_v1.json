@@ -705,6 +705,60 @@
       "source_path": "res://assets/vfx/booster_blast_ring_b.png",
       "package_file_name": "booster_blast_ring_b.png"
     },
+    "fx.air_flow_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_air_flow_a.png",
+      "package_file_name": "talent_air_flow_a.png"
+    },
+    "fx.air_flow_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_air_flow_b.png",
+      "package_file_name": "talent_air_flow_b.png"
+    },
+    "fx.air_flow_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_air_flow_c.png",
+      "package_file_name": "talent_air_flow_c.png"
+    },
+    "fx.shield_film_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shield_film_a.png",
+      "package_file_name": "talent_shield_film_a.png"
+    },
+    "fx.shield_film_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shield_film_b.png",
+      "package_file_name": "talent_shield_film_b.png"
+    },
+    "fx.shield_ripple": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_shield_ripple.png",
+      "package_file_name": "talent_shield_ripple.png"
+    },
+    "fx.energy_arc_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_arc_a.png",
+      "package_file_name": "talent_energy_arc_a.png"
+    },
+    "fx.energy_arc_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_energy_arc_b.png",
+      "package_file_name": "talent_energy_arc_b.png"
+    },
+    "fx.road_shade_blue": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_shade_blue.png",
+      "package_file_name": "talent_road_shade_blue.png"
+    },
     "fx.air_wave_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

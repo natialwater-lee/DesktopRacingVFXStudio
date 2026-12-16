@@ -1,0 +1,96 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 21494,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 45359,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shield_film_b",
+      "package_path": "assets/talent_shield_film_b.png",
+      "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
+    },
+    {
+      "byte_size": 28781,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.shield_ripple",
+      "package_path": "assets/talent_shield_ripple.png",
+      "sha256": "6c11a2f475a8869226dc00b7b3963879a96bab13ba84339e1987ef0231e37500"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 45359,
+      "path": "assets/talent_shield_film_b.png",
+      "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
+    },
+    {
+      "byte_size": 28781,
+      "path": "assets/talent_shield_ripple.png",
+      "sha256": "6c11a2f475a8869226dc00b7b3963879a96bab13ba84339e1987ef0231e37500"
+    },
+    {
+      "byte_size": 11627,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "c579c7a4ab03c9aed4b92acc41af50971c88295caa1bb4b671e937fe30d3caad"
+    },
+    {
+      "byte_size": 10440,
+      "path": "source/talent.absolute_defense_ripple_right.vfx.json",
+      "sha256": "784c9d3294e898b32e4e24db2dedb28099415fbd67a2506a9531310ac3949fb5"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "talent.absolute_defense_ripple_right",
+  "preset": {
+    "category": "RACE_TALENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Absolute Defense Ripple Right",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "talent.absolute_defense_ripple_right",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 6,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 11627,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "c579c7a4ab03c9aed4b92acc41af50971c88295caa1bb4b671e937fe30d3caad",
+    "version": 2
+  },
+  "source": {
+    "byte_size": 10440,
+    "path": "source/talent.absolute_defense_ripple_right.vfx.json",
+    "sha256": "784c9d3294e898b32e4e24db2dedb28099415fbd67a2506a9531310ac3949fb5"
+  }
+}

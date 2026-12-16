@@ -471,6 +471,42 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_blast_ring_b.png"
     },
+    "fx.air_flow_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_a.png"
+    },
+    "fx.air_flow_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_b.png"
+    },
+    "fx.air_flow_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_air_flow_c.png"
+    },
+    "fx.shield_film_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_film_a.png"
+    },
+    "fx.shield_film_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_film_b.png"
+    },
+    "fx.shield_ripple": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_shield_ripple.png"
+    },
+    "fx.energy_arc_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_arc_a.png"
+    },
+    "fx.energy_arc_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_energy_arc_b.png"
+    },
+    "fx.road_shade_blue": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_shade_blue.png"
+    },
     "fx.air_wave_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_air_wave_a.png"
