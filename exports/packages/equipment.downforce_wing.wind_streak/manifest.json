@@ -1,52 +1,88 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 19847,
+      "byte_size": 21494,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.downforce_tip_streak_a",
-      "package_path": "assets/downforce_tip_streak_a.png",
-      "sha256": "15d18f9b5f9c49b1d2bd5aaee69b78e335a160eff1a8d38782b115f90a094092"
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 17046,
+      "byte_size": 22306,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.downforce_tip_streak_b",
-      "package_path": "assets/downforce_tip_streak_b.png",
-      "sha256": "8e0bf28a7418d80b1940793f22cd0e41e049794eb082de0888a2d8cfd9a4e183"
+      "logical_id": "fx.energy_mist_b",
+      "package_path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
     },
     {
-      "byte_size": 12706,
+      "byte_size": 16993,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.speed_wind_flow_a",
-      "package_path": "assets/speed_wind_flow_a.png",
-      "sha256": "46544a2034022847647af4e2252e23c46c651b49a8f41c4b27d4117a8fb1e07a"
+      "logical_id": "fx.energy_streak_a",
+      "package_path": "assets/talent_energy_streak_a.png",
+      "sha256": "29add2586d87b27235f5531b307355cedf0a6a8326b0a460729e71cd370639f5"
+    },
+    {
+      "byte_size": 17821,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_b",
+      "package_path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 18119,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_c",
+      "package_path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     }
   ],
   "files": [
     {
-      "byte_size": 19847,
-      "path": "assets/downforce_tip_streak_a.png",
-      "sha256": "15d18f9b5f9c49b1d2bd5aaee69b78e335a160eff1a8d38782b115f90a094092"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 17046,
-      "path": "assets/downforce_tip_streak_b.png",
-      "sha256": "8e0bf28a7418d80b1940793f22cd0e41e049794eb082de0888a2d8cfd9a4e183"
+      "byte_size": 22306,
+      "path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
     },
     {
-      "byte_size": 12706,
-      "path": "assets/speed_wind_flow_a.png",
-      "sha256": "46544a2034022847647af4e2252e23c46c651b49a8f41c4b27d4117a8fb1e07a"
+      "byte_size": 16993,
+      "path": "assets/talent_energy_streak_a.png",
+      "sha256": "29add2586d87b27235f5531b307355cedf0a6a8326b0a460729e71cd370639f5"
     },
     {
-      "byte_size": 62451,
+      "byte_size": 17821,
+      "path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 18119,
+      "path": "assets/talent_energy_streak_c.png",
+      "sha256": "06cbf6cc4eb7e19902a168d6331ea66e59fa9a4ce7a42eca1277c3c95f7dc0a5"
+    },
+    {
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 37538,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "e0c49233be7c25a3fec741e51f40f9b3de175267e9d79ba13381d6f2bf75988f"
+      "sha256": "c8defc97e504ed3d1f6074d1aa32f9d884f9a98c704b42fd450dad8eaa795df9"
     },
     {
-      "byte_size": 60673,
+      "byte_size": 34622,
       "path": "source/equipment.downforce_wing.wind_streak.vfx.json",
-      "sha256": "c01800243874f22b1cccbde40452ea8b9d4f225f6d68e892bf38888a9b269889"
+      "sha256": "d1041e774591f3184f0c81d6090d38c1f5327ddbcf2aa25516389e02064922f5"
     }
   ],
   "package_format_version": 1,
@@ -54,34 +90,33 @@
   "preset": {
     "category": "SPECIAL_EQUIPMENT",
     "default_space_mode": "VEHICLE_LOCAL",
-    "display_name": "Downforce Wing Wind Streak",
+    "display_name": "Downforce Wing Grip",
     "lifecycle_mode": "START_LOOP_END",
     "preset_id": "equipment.downforce_wing.wind_streak",
     "vfx_schema_version": 1
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
-      "DETAIL": 8,
+      "CORE": 18,
+      "DETAIL": 0,
       "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "CENTER"
     ],
     "runtime_inputs": [
-      "turn_rate_normalized",
-      "speed_normalized"
+      "turn_rate_normalized"
     ]
   },
   "runtime_definition": {
-    "byte_size": 62451,
+    "byte_size": 37538,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "e0c49233be7c25a3fec741e51f40f9b3de175267e9d79ba13381d6f2bf75988f",
+    "sha256": "c8defc97e504ed3d1f6074d1aa32f9d884f9a98c704b42fd450dad8eaa795df9",
     "version": 2
   },
   "source": {
-    "byte_size": 60673,
+    "byte_size": 34622,
     "path": "source/equipment.downforce_wing.wind_streak.vfx.json",
-    "sha256": "c01800243874f22b1cccbde40452ea8b9d4f225f6d68e892bf38888a9b269889"
+    "sha256": "d1041e774591f3184f0c81d6090d38c1f5327ddbcf2aa25516389e02064922f5"
   }
 }

@@ -681,6 +681,30 @@
       "source_path": "res://assets/vfx/talent_road_glow_blue.png",
       "package_file_name": "talent_road_glow_blue.png"
     },
+    "fx.booster_flame_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_flame_a.png",
+      "package_file_name": "booster_flame_a.png"
+    },
+    "fx.booster_flame_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_flame_b.png",
+      "package_file_name": "booster_flame_b.png"
+    },
+    "fx.booster_blast_ring_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_blast_ring_a.png",
+      "package_file_name": "booster_blast_ring_a.png"
+    },
+    "fx.booster_blast_ring_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/booster_blast_ring_b.png",
+      "package_file_name": "booster_blast_ring_b.png"
+    },
     "fx.air_wave_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

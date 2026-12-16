@@ -455,6 +455,22 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_road_glow_blue.png"
     },
+    "fx.booster_flame_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/booster_flame_a.png"
+    },
+    "fx.booster_flame_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/booster_flame_b.png"
+    },
+    "fx.booster_blast_ring_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/booster_blast_ring_a.png"
+    },
+    "fx.booster_blast_ring_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/booster_blast_ring_b.png"
+    },
     "fx.air_wave_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_air_wave_a.png"

@@ -1,0 +1,60 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 8561,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.curve_flow_filaments_v1",
+      "package_path": "assets/curve_flow_filaments_v1.png",
+      "sha256": "39a53177b7384c9afaa484db8f38a17379d7a685b53c4cfcf3913557f350eb56"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 8561,
+      "path": "assets/curve_flow_filaments_v1.png",
+      "sha256": "39a53177b7384c9afaa484db8f38a17379d7a685b53c4cfcf3913557f350eb56"
+    },
+    {
+      "byte_size": 22412,
+      "path": "runtime/vfx_runtime_definition_v3.json",
+      "sha256": "454777f76d9500c95173a064032f6a80b9e6f00eb53945daf3a1b86002e6e0fe"
+    },
+    {
+      "byte_size": 22089,
+      "path": "source/equipment.downforce_wing.vortex.vfx.json",
+      "sha256": "ecb700c13bcdd0527afee61e55252f773d60952f4d40fb2f1657a9402bc77229"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "equipment.downforce_wing.vortex",
+  "preset": {
+    "category": "RACE_TALENT",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Downforce Wing Vortex",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "equipment.downforce_wing.vortex",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 4,
+      "DETAIL": 0,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 22412,
+    "path": "runtime/vfx_runtime_definition_v3.json",
+    "sha256": "454777f76d9500c95173a064032f6a80b9e6f00eb53945daf3a1b86002e6e0fe",
+    "version": 3
+  },
+  "source": {
+    "byte_size": 22089,
+    "path": "source/equipment.downforce_wing.vortex.vfx.json",
+    "sha256": "ecb700c13bcdd0527afee61e55252f773d60952f4d40fb2f1657a9402bc77229"
+  }
+}

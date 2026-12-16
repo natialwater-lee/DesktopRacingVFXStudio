@@ -1,25 +1,60 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 12462,
+      "byte_size": 44705,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.super_booster_bolt",
-      "package_path": "assets/super_booster_bolt.png",
-      "sha256": "b1ada778b615d50ba07e49a5bf8e6b2d6ddbde3aa4c9383b9260a39d1f37df5c"
+      "logical_id": "fx.booster_blast_ring_a",
+      "package_path": "assets/booster_blast_ring_a.png",
+      "sha256": "6dad9a9ee0cda15515ce2349756a08a5743e54fa21a1f088b2d1f25662c125f7"
     },
     {
-      "byte_size": 78516,
+      "byte_size": 46645,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.super_booster_charge_ring",
-      "package_path": "assets/super_booster_charge_ring.png",
-      "sha256": "e0774beb5b374c3024b94992c688fb50a1f6e451664135e7fadbb474f7b789f6"
+      "logical_id": "fx.booster_blast_ring_b",
+      "package_path": "assets/booster_blast_ring_b.png",
+      "sha256": "fef77ad09d76920b64b6dc1f4dfb2169d716277ae4e5834a432cdd0613d11124"
     },
     {
-      "byte_size": 80494,
+      "byte_size": 22813,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.super_booster_envelope",
-      "package_path": "assets/super_booster_envelope.png",
-      "sha256": "e24843996ceaf06e357c42bdac0bc79f3040f3c4e7f42c6650df87d3fd7c4399"
+      "logical_id": "fx.booster_flame_a",
+      "package_path": "assets/booster_flame_a.png",
+      "sha256": "fa39bb51664da9f448d24e780be5356b4978cedd9d5aa09ca1b1b6e664b3e0f9"
+    },
+    {
+      "byte_size": 24485,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.booster_flame_b",
+      "package_path": "assets/booster_flame_b.png",
+      "sha256": "1701813f0ac829cbb3c707ce6c9ff460306e17563b62d175b9cb68500f8785a1"
+    },
+    {
+      "byte_size": 21494,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 22306,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_b",
+      "package_path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 17821,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_streak_b",
+      "package_path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 15433,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_blue",
+      "package_path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
     },
     {
       "byte_size": 64861,
@@ -29,35 +64,40 @@
       "sha256": "ea17037f28899fcad3304decd65fe3b1776e28e78077614915c0fce9e7bfc618"
     },
     {
-      "byte_size": 42901,
+      "byte_size": 14207,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.super_booster_jet_twin",
-      "package_path": "assets/super_booster_jet_twin.png",
-      "sha256": "bd57103db405b22261449c22349cc831385e0546aa064a669181a897b20c101d"
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
     },
     {
-      "byte_size": 22614,
+      "byte_size": 2564,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.super_booster_shock_arc",
-      "package_path": "assets/super_booster_shock_arc.png",
-      "sha256": "e3b234fa62a80c823f1c6318fcfd94cd442ebff18477ed2c0329902bcebae5dd"
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
     {
-      "byte_size": 12462,
-      "path": "assets/super_booster_bolt.png",
-      "sha256": "b1ada778b615d50ba07e49a5bf8e6b2d6ddbde3aa4c9383b9260a39d1f37df5c"
+      "byte_size": 44705,
+      "path": "assets/booster_blast_ring_a.png",
+      "sha256": "6dad9a9ee0cda15515ce2349756a08a5743e54fa21a1f088b2d1f25662c125f7"
     },
     {
-      "byte_size": 78516,
-      "path": "assets/super_booster_charge_ring.png",
-      "sha256": "e0774beb5b374c3024b94992c688fb50a1f6e451664135e7fadbb474f7b789f6"
+      "byte_size": 46645,
+      "path": "assets/booster_blast_ring_b.png",
+      "sha256": "fef77ad09d76920b64b6dc1f4dfb2169d716277ae4e5834a432cdd0613d11124"
     },
     {
-      "byte_size": 80494,
-      "path": "assets/super_booster_envelope.png",
-      "sha256": "e24843996ceaf06e357c42bdac0bc79f3040f3c4e7f42c6650df87d3fd7c4399"
+      "byte_size": 22813,
+      "path": "assets/booster_flame_a.png",
+      "sha256": "fa39bb51664da9f448d24e780be5356b4978cedd9d5aa09ca1b1b6e664b3e0f9"
+    },
+    {
+      "byte_size": 24485,
+      "path": "assets/booster_flame_b.png",
+      "sha256": "1701813f0ac829cbb3c707ce6c9ff460306e17563b62d175b9cb68500f8785a1"
     },
     {
       "byte_size": 64861,
@@ -65,24 +105,44 @@
       "sha256": "ea17037f28899fcad3304decd65fe3b1776e28e78077614915c0fce9e7bfc618"
     },
     {
-      "byte_size": 42901,
-      "path": "assets/super_booster_jet_twin.png",
-      "sha256": "bd57103db405b22261449c22349cc831385e0546aa064a669181a897b20c101d"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 22614,
-      "path": "assets/super_booster_shock_arc.png",
-      "sha256": "e3b234fa62a80c823f1c6318fcfd94cd442ebff18477ed2c0329902bcebae5dd"
+      "byte_size": 22306,
+      "path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
     },
     {
-      "byte_size": 90758,
+      "byte_size": 17821,
+      "path": "assets/talent_energy_streak_b.png",
+      "sha256": "79f7c0f279e75269a2000f1e395c395559793a5d5f51672f52820d44d0597652"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 15433,
+      "path": "assets/talent_road_glow_blue.png",
+      "sha256": "167c57c483e371cc38c00ad089919590710c8a9af870770b1c0c194857971eca"
+    },
+    {
+      "byte_size": 75520,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "773825a369b3679fad22c1d47a91ce67e09627d2607828972b2a423b3afab361"
+      "sha256": "9698c679da9e396b9bb9756651eb7af5fafb11b37c7539da8d465c1135508692"
     },
     {
-      "byte_size": 86341,
+      "byte_size": 69226,
       "path": "source/equipment.super_booster.dual.vfx.json",
-      "sha256": "404d5faa107687b3f6c262f2e6dc613434228fcd0be972e64881bdc847cc50ce"
+      "sha256": "5197ec3005837722e1018f374ff344fc320bc0f5b8e9daea5f41ba8915ef4424"
     }
   ],
   "package_format_version": 1,
@@ -97,26 +157,24 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 6,
-      "DETAIL": 12,
-      "EXTRA": 11
+      "CORE": 38,
+      "DETAIL": 0,
+      "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "REAR_CENTER"
     ],
-    "runtime_inputs": [
-      "turn_rate_normalized"
-    ]
+    "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 90758,
+    "byte_size": 75520,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "773825a369b3679fad22c1d47a91ce67e09627d2607828972b2a423b3afab361",
+    "sha256": "9698c679da9e396b9bb9756651eb7af5fafb11b37c7539da8d465c1135508692",
     "version": 2
   },
   "source": {
-    "byte_size": 86341,
+    "byte_size": 69226,
     "path": "source/equipment.super_booster.dual.vfx.json",
-    "sha256": "404d5faa107687b3f6c262f2e6dc613434228fcd0be972e64881bdc847cc50ce"
+    "sha256": "5197ec3005837722e1018f374ff344fc320bc0f5b8e9daea5f41ba8915ef4424"
   }
 }

@@ -19,6 +19,12 @@ func _init() -> void:
 	_warp.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	_warp.fractal_octaves = 2
 	_warp.frequency = 1.0
+	_generate()
+	quit()
+
+
+## tools/equipment_v2_art_prep.gd paints the equipment art with the same tools.
+func _generate() -> void:
 	_paint("talent_energy_mist_a", Vector2i(256, 256), _mist.bind(3.0))
 	_paint("talent_energy_mist_b", Vector2i(256, 256), _mist.bind(41.0))
 	_paint("talent_energy_streak_a", Vector2i(128, 512), _streak.bind(7.0))
@@ -35,7 +41,6 @@ func _init() -> void:
 	for row in BOLTS:
 		_bolt(row[0], row[1], row[2])
 		_bolt(str(row[0]).replace("red", "blue"), row[1], row[2], false)
-	quit()
 
 
 ## uv 0..1 -> light 0..1.
