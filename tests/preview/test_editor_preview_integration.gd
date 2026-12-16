@@ -20,7 +20,7 @@ static func run(tests: TestAssert) -> void:
 
 
 static func _test_schema_resolved_context(tests: TestAssert) -> void:
-	var decoded: VfxResult = VfxPresetCodecModel.new().decode_file("res://presets/examples/talent.zero_zone.vfx.json")
+	var decoded: VfxResult = VfxPresetCodecModel.new().decode_file("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var resolver := VfxPreviewLayerContextResolverModel.new(_registry())
 	var context: RefCounted = resolver.resolve(decoded.value if decoded.success else {}, "start", "start.focus_flash")
 	tests.expect_true(context != null and context.layer_id == "start.focus_flash", "Layer context resolver identifies the selected Layer without Preview reading Preset JSON")

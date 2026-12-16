@@ -74,8 +74,8 @@ static func _check_export_plan(t: TestAssert) -> void:
 	var ids: Array = manifest.get("asset_dependencies", []).map(func(dependency: Dictionary) -> String: return str(dependency.get("logical_id", "")))
 	ids.sort()
 	t.expect_true(
-		plan.success and ids == ["fx.furious_overtake_spark", "fx.pit_stop_ace_launch_line", "fx.pit_stop_ace_service_flash", "fx.pit_stop_ace_wheel_ring"],
-		"Pit Stop Ace compiles to a package with its three textures and the reused spark"
+		plan.success and ids == ["fx.energy_mist_a", "fx.energy_mist_b", "fx.furious_overtake_spark", "fx.pit_stop_ace_launch_line", "fx.pit_stop_ace_service_flash", "fx.pit_stop_ace_wheel_ring"],
+		"Pit Stop Ace compiles to a package with its three textures, the reused spark and the mint light on the road"
 	)
 
 

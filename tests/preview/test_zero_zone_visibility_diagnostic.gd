@@ -22,7 +22,7 @@ static func run(tests: TestAssert) -> void:
 
 
 static func _test_two_asset_ten_layer_focus_mote_recipe(tests: TestAssert) -> void:
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not document_result.success:
 		tests.expect_true(false, "Focus-mote Zero Zone recipe requires a contract-valid Preset")
 		return
@@ -135,7 +135,7 @@ static func _test_two_asset_ten_layer_focus_mote_recipe(tests: TestAssert) -> vo
 
 
 static func _test_loop_tunnel_arc_and_focus_motes_resolve_and_route_without_special_renderer(tests: TestAssert) -> void:
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var registry := _registry()
 	var plan_result: VfxResult = VfxPreviewRenderPlanBuilderModel.new(registry).build(document_result.value.normalized_data) if document_result.success else VfxResult.failure(document_result.issues)
 	var resolver := VfxPreviewAssetResolverModel.new(VfxPreviewAssetRegistryModel.new())
@@ -185,7 +185,7 @@ static func _test_loop_tunnel_arc_and_focus_motes_resolve_and_route_without_spec
 
 
 static func _test_loop_tunnel_arc_cadence_and_rearward_point_path(tests: TestAssert) -> void:
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var registry := _registry()
 	var plan_result: VfxResult = VfxPreviewRenderPlanBuilderModel.new(registry).build(document_result.value.normalized_data) if document_result.success else VfxResult.failure(document_result.issues)
 	if not plan_result.success:
@@ -250,7 +250,7 @@ static func _test_miniature_game_footprints_are_explicit(tests: TestAssert) -> v
 
 
 static func _test_particles_fade_and_use_rearward_tunnel_flow(tests: TestAssert) -> void:
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not document_result.success:
 		tests.expect_true(false, "Focus-mote fade regression requires a contract-valid Preset")
 		return

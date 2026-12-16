@@ -81,7 +81,7 @@ static func _stage(stage_script: Script) -> Control:
 
 
 static func _zero_zone_plan() -> RefCounted:
-	var document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var result: VfxResult = VfxPreviewRenderPlanBuilderModel.new(_registry()).build(document.value.normalized_data) if document.success else VfxResult.failure(document.issues)
 	return result.value if result.success else null
 

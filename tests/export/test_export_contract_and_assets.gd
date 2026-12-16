@@ -41,7 +41,7 @@ static func _test_zero_zone_requirements_are_schema_derived(tests: TestAssert) -
 	tests.expect_true(deriver_script != null and deriver_script.can_instantiate(), "Export requirement deriver is available for valid Presets")
 	if deriver_script == null or not deriver_script.can_instantiate():
 		return
-	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var document_result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	tests.expect_true(document_result.success, "Zero Zone source is contract-valid before requirement derivation")
 	if not document_result.success:
 		return

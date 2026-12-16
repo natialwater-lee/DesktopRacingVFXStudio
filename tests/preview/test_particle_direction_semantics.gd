@@ -99,7 +99,7 @@ static func _test_compatibility_migrations_preserve_existing_particle_intent(tes
 	var pipeline := VfxPresetPipelineModel.new()
 	var finish_result: VfxResult = pipeline.load_and_validate("res://presets/examples/finish.confetti_world.vfx.json")
 	var showcase_result: VfxResult = pipeline.load_and_validate("res://presets/examples/utility.renderer_showcase.vfx.json")
-	var zero_result: VfxResult = pipeline.load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var zero_result: VfxResult = pipeline.load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not finish_result.success or not showcase_result.success or not zero_result.success:
 		tests.expect_true(false, "Particle direction migration regression requires all three existing Presets to remain contract-valid")
 		return

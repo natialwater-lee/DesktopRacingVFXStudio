@@ -67,7 +67,7 @@ static func _test_existing_examples_keep_lifecycle_and_world_space(tests: TestAs
 		tests.expect_true(false, "Existing example regression requires the Render Plan Builder")
 		return
 	var builder = builder_script.new(_registry())
-	var zero_document: VfxResult = pipeline.load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var zero_document: VfxResult = pipeline.load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	var finish_document: VfxResult = pipeline.load_and_validate("res://presets/examples/finish.confetti_world.vfx.json")
 	var zero_plan: VfxResult = builder.build(zero_document.value.normalized_data) if zero_document.success else VfxResult.failure(zero_document.issues)
 	var finish_plan: VfxResult = builder.build(finish_document.value.normalized_data) if finish_document.success else VfxResult.failure(finish_document.issues)

@@ -82,7 +82,7 @@ static func _test_disabled_layer_is_not_active_workload(tests: TestAssert) -> vo
 
 
 static func _zero_zone_plan() -> RefCounted:
-	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not result.success:
 		return null
 	var plan_result: VfxResult = VfxPreviewRenderPlanBuilderModel.new(_registry()).build(result.value.normalized_data)
@@ -90,7 +90,7 @@ static func _zero_zone_plan() -> RefCounted:
 
 
 static func _zero_zone_plan_with_disabled_focus_motes() -> RefCounted:
-	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://presets/examples/talent.zero_zone.vfx.json")
+	var result: VfxResult = VfxPresetPipelineModel.new().load_and_validate("res://tests/fixtures/valid/zero_zone_focus_tunnel.vfx.json")
 	if not result.success:
 		return null
 	var normalized: Dictionary = result.value.normalized_data.duplicate(true)
