@@ -71,7 +71,7 @@ func _ripple(uv: Vector2) -> float:
 	var light := 0.0
 	for row in [[0.76, 0.13, 1.0], [0.4, 0.1, 0.75]]:
 		light += exp(-pow((r - row[0]) / row[1], 2.0)) * row[2]
-	return clampf(light + 0.4 * (1.0 - smoothstep(0.2, 0.85, r)), 0.0, 1.0) * (0.75 + 0.5 * _cloud.get_noise_2d(p.x * 2.0, p.y * 2.0)) * (1.0 - smoothstep(0.9, 1.0, p.length()))
+	return clampf(light, 0.0, 1.0) * (0.75 + 0.5 * _cloud.get_noise_2d(p.x * 2.0, p.y * 2.0)) * (1.0 - smoothstep(0.9, 1.0, p.length()))
 
 
 func _paint_blue(base_name: String, size: Vector2i, light_at: Callable) -> void:

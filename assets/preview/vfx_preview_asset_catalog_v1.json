@@ -471,6 +471,70 @@
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/booster_blast_ring_b.png"
     },
+    "fx.flame_tongue_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_a.png"
+    },
+    "fx.flame_tongue_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_b.png"
+    },
+    "fx.flame_tongue_c": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_flame_tongue_c.png"
+    },
+    "fx.chain_link_thick": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_link_thick.png"
+    },
+    "fx.chain_link_thick_heat": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_link_thick_heat.png"
+    },
+    "fx.chain_shard": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_shard.png"
+    },
+    "fx.chain_shade": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_chain_shade.png"
+    },
+    "fx.ice_track_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_ice_track_a.png"
+    },
+    "fx.ice_track_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_ice_track_b.png"
+    },
+    "fx.sun_shaft": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_sun_shaft.png"
+    },
+    "fx.scan_wave_a": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_scan_wave_a.png"
+    },
+    "fx.scan_wave_b": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_scan_wave_b.png"
+    },
+    "fx.road_shade_teal": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_shade_teal.png"
+    },
+    "fx.road_glow_cyan": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_cyan.png"
+    },
+    "fx.road_glow_lime": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_lime.png"
+    },
+    "fx.road_glow_orange": {
+      "source": "TEXTURE",
+      "texture_path": "res://assets/vfx/talent_road_glow_orange.png"
+    },
     "fx.air_flow_a": {
       "source": "TEXTURE",
       "texture_path": "res://assets/vfx/talent_air_flow_a.png"

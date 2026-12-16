@@ -151,9 +151,9 @@ func _defense_ripple(side: float) -> Dictionary:
 		_once("one_shot.sparks", "fx.talent_impact_ember", at, 6, 12.0, 0.6, {"emitter": {"shape": "BOX", "size": [40.0, 200.0] if side != 0.0 else [200.0, 40.0]}, "size_start": 40.0, "size_end": 10.0, "size_multiplier_min": 0.5,
 			"size_multiplier_max": 1.6, "color_rgba": PALE_BLUE, "direction_degrees": thrown, "spread_degrees": 120.0, "speed_min": 120.0, "speed_max": 800.0, "rotation_max_degrees": 360.0})]
 	for layer in [layers[0], layers[1]]: layer["render_plane"] = "OVER_VEHICLE" # the neighbour hides its own side of them
-	for way in [["a", -1.0], ["b", 1.0]]: # and the wave runs along the wall, away from where it was touched
+	for way in [["a", -1.0], ["b", 1.0]]: # and the wave runs along the wall, away from where it was touched; from a little beside it, or the two pile up to a white core
 		var along := Vector2(0.0, way[1]) if side != 0.0 else Vector2(way[1], 0.0)
-		layers.append(_burst("one_shot.run_" + way[0], "fx.energy_mist_a", at, 5, 2.0, 0.55, {"emitter": {"shape": "BOX", "size": [40.0, 40.0]}, "size_start": 95.0, "size_end": 60.0, "color_rgba": PALE_BLUE,
+		layers.append(_burst("one_shot.run_" + way[0], "fx.energy_mist_a", at + along * 110.0, 5, 2.0, 0.55, {"emitter": {"shape": "BOX", "size": [40.0, 40.0]}, "size_start": 95.0, "size_end": 60.0, "color_rgba": PALE_BLUE,
 			"direction_degrees": fposmod(rad_to_deg(atan2(along.x, -along.y)), 360.0), "spread_degrees": 8.0, "speed_min": 250.0, "speed_max": 620.0 if side != 0.0 else 380.0, "rotation_max_degrees": 360.0}))
 	return _phases(0.7, layers, [], 0.05, [])
 

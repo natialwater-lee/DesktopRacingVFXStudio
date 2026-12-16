@@ -1,18 +1,53 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 8305,
+      "byte_size": 21494,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.snow_boarder_frost_trail",
-      "package_path": "assets/talent_snow_boarder_frost_trail.png",
-      "sha256": "09df9a298fa817763fa63913c715b49b333d5e881138b2161367e72797af15bb"
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 759,
+      "byte_size": 22306,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.snow_boarder_ice_glint",
-      "package_path": "assets/talent_snow_boarder_ice_glint.png",
-      "sha256": "34e05b94841adec5e8c5c407b14eb0d3f9bf3792a7117e0a5ddf3e78647118dc"
+      "logical_id": "fx.energy_mist_b",
+      "package_path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 28297,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_shard",
+      "package_path": "assets/energy_shard.png",
+      "sha256": "0ec42aa92113d0e37495a7b59a4844ded27e688bf5a65c94f7b2f34c3526b816"
+    },
+    {
+      "byte_size": 14431,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.ice_track_a",
+      "package_path": "assets/talent_ice_track_a.png",
+      "sha256": "ee55d3dd071335ecb2cdea832ed2f4245ff83552edd8315106c43b87264b2fe4"
+    },
+    {
+      "byte_size": 14639,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.ice_track_b",
+      "package_path": "assets/talent_ice_track_b.png",
+      "sha256": "1c8966b38bd41eb5ecdc1e8e511fb89ea276e3d7ac471492e97c2ad603442af5"
+    },
+    {
+      "byte_size": 15439,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_glow_cyan",
+      "package_path": "assets/talent_road_glow_cyan.png",
+      "sha256": "2ea6fbbca9fd5484a7fd9997be682068dc406d158aa1f6bc4ba0f8287cc4665a"
+    },
+    {
+      "byte_size": 5625,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.road_shade_teal",
+      "package_path": "assets/talent_road_shade_teal.png",
+      "sha256": "63064fa7af0cae1670a5d0982bf6e980a44f184ef8d55597188d7a961d0664d8"
     },
     {
       "byte_size": 31454,
@@ -20,18 +55,67 @@
       "logical_id": "fx.snow_boarder_powder_fan",
       "package_path": "assets/talent_snow_boarder_powder_fan.png",
       "sha256": "272d93c6819a4e5d6fa6ba314ad581c67cb330f97325b26c4fd4fefdb2b55241"
+    },
+    {
+      "byte_size": 14207,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_aura",
+      "package_path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.talent_impact_ember",
+      "package_path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
     }
   ],
   "files": [
     {
-      "byte_size": 8305,
-      "path": "assets/talent_snow_boarder_frost_trail.png",
-      "sha256": "09df9a298fa817763fa63913c715b49b333d5e881138b2161367e72797af15bb"
+      "byte_size": 28297,
+      "path": "assets/energy_shard.png",
+      "sha256": "0ec42aa92113d0e37495a7b59a4844ded27e688bf5a65c94f7b2f34c3526b816"
     },
     {
-      "byte_size": 759,
-      "path": "assets/talent_snow_boarder_ice_glint.png",
-      "sha256": "34e05b94841adec5e8c5c407b14eb0d3f9bf3792a7117e0a5ddf3e78647118dc"
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 22306,
+      "path": "assets/talent_energy_mist_b.png",
+      "sha256": "4b88d94326982190d9a8011b220b317380112509cc609841b520f702bbb87c0f"
+    },
+    {
+      "byte_size": 14431,
+      "path": "assets/talent_ice_track_a.png",
+      "sha256": "ee55d3dd071335ecb2cdea832ed2f4245ff83552edd8315106c43b87264b2fe4"
+    },
+    {
+      "byte_size": 14639,
+      "path": "assets/talent_ice_track_b.png",
+      "sha256": "1c8966b38bd41eb5ecdc1e8e511fb89ea276e3d7ac471492e97c2ad603442af5"
+    },
+    {
+      "byte_size": 14207,
+      "path": "assets/talent_impact_aura.png",
+      "sha256": "d3b8aaabb9b94cc3cc02cace0e6c00a817bfc06d2d570c12068b5e93e30b8ac3"
+    },
+    {
+      "byte_size": 2564,
+      "path": "assets/talent_impact_ember.png",
+      "sha256": "f93e67b194f017a688a2e6dc57a7e9edc6fdae55fe3f375a35b53b6c37556c62"
+    },
+    {
+      "byte_size": 15439,
+      "path": "assets/talent_road_glow_cyan.png",
+      "sha256": "2ea6fbbca9fd5484a7fd9997be682068dc406d158aa1f6bc4ba0f8287cc4665a"
+    },
+    {
+      "byte_size": 5625,
+      "path": "assets/talent_road_shade_teal.png",
+      "sha256": "63064fa7af0cae1670a5d0982bf6e980a44f184ef8d55597188d7a961d0664d8"
     },
     {
       "byte_size": 31454,
@@ -39,14 +123,14 @@
       "sha256": "272d93c6819a4e5d6fa6ba314ad581c67cb330f97325b26c4fd4fefdb2b55241"
     },
     {
-      "byte_size": 8905,
-      "path": "runtime/vfx_runtime_definition_v1.json",
-      "sha256": "53ed1c586ec821a56655d267ba3f0c374665040c986c701f7dd01b2b10f78b6e"
+      "byte_size": 32510,
+      "path": "runtime/vfx_runtime_definition_v2.json",
+      "sha256": "e3ee037a18636b7d1436cec7ba2d9f10578e7c41e330e81c1c5ec30d054a597f"
     },
     {
-      "byte_size": 8529,
+      "byte_size": 29789,
       "path": "source/talent.snow_boarder.vfx.json",
-      "sha256": "024c5692d1cef40b3c063f234e46b8cf371ac65f95a468dc41a60afa52723fdb"
+      "sha256": "39b7f7a12320706477cef44b486aef2bcd1414cc784b8d09a4aaf84d317b2d48"
     }
   ],
   "package_format_version": 1,
@@ -61,7 +145,7 @@
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 5,
+      "CORE": 17,
       "DETAIL": 0,
       "EXTRA": 0
     },
@@ -71,14 +155,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 8905,
-    "path": "runtime/vfx_runtime_definition_v1.json",
-    "sha256": "53ed1c586ec821a56655d267ba3f0c374665040c986c701f7dd01b2b10f78b6e",
-    "version": 1
+    "byte_size": 32510,
+    "path": "runtime/vfx_runtime_definition_v2.json",
+    "sha256": "e3ee037a18636b7d1436cec7ba2d9f10578e7c41e330e81c1c5ec30d054a597f",
+    "version": 2
   },
   "source": {
-    "byte_size": 8529,
+    "byte_size": 29789,
     "path": "source/talent.snow_boarder.vfx.json",
-    "sha256": "024c5692d1cef40b3c063f234e46b8cf371ac65f95a468dc41a60afa52723fdb"
+    "sha256": "39b7f7a12320706477cef44b486aef2bcd1414cc784b8d09a4aaf84d317b2d48"
   }
 }

@@ -299,7 +299,7 @@
           "transform": {
             "offset": [
               150.0,
-              -10.0
+              -120.0
             ],
             "rotation_degrees": 0.0,
             "scale": [
@@ -360,7 +360,7 @@
           "transform": {
             "offset": [
               150.0,
-              -10.0
+              100.0
             ],
             "rotation_degrees": 0.0,
             "scale": [

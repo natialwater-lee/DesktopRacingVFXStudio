@@ -705,6 +705,102 @@
       "source_path": "res://assets/vfx/booster_blast_ring_b.png",
       "package_file_name": "booster_blast_ring_b.png"
     },
+    "fx.flame_tongue_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_flame_tongue_a.png",
+      "package_file_name": "talent_flame_tongue_a.png"
+    },
+    "fx.flame_tongue_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_flame_tongue_b.png",
+      "package_file_name": "talent_flame_tongue_b.png"
+    },
+    "fx.flame_tongue_c": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_flame_tongue_c.png",
+      "package_file_name": "talent_flame_tongue_c.png"
+    },
+    "fx.chain_link_thick": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_chain_link_thick.png",
+      "package_file_name": "talent_chain_link_thick.png"
+    },
+    "fx.chain_link_thick_heat": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_chain_link_thick_heat.png",
+      "package_file_name": "talent_chain_link_thick_heat.png"
+    },
+    "fx.chain_shard": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_chain_shard.png",
+      "package_file_name": "talent_chain_shard.png"
+    },
+    "fx.chain_shade": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_chain_shade.png",
+      "package_file_name": "talent_chain_shade.png"
+    },
+    "fx.ice_track_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_ice_track_a.png",
+      "package_file_name": "talent_ice_track_a.png"
+    },
+    "fx.ice_track_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_ice_track_b.png",
+      "package_file_name": "talent_ice_track_b.png"
+    },
+    "fx.sun_shaft": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_sun_shaft.png",
+      "package_file_name": "talent_sun_shaft.png"
+    },
+    "fx.scan_wave_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_scan_wave_a.png",
+      "package_file_name": "talent_scan_wave_a.png"
+    },
+    "fx.scan_wave_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_scan_wave_b.png",
+      "package_file_name": "talent_scan_wave_b.png"
+    },
+    "fx.road_shade_teal": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_shade_teal.png",
+      "package_file_name": "talent_road_shade_teal.png"
+    },
+    "fx.road_glow_cyan": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_cyan.png",
+      "package_file_name": "talent_road_glow_cyan.png"
+    },
+    "fx.road_glow_lime": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_lime.png",
+      "package_file_name": "talent_road_glow_lime.png"
+    },
+    "fx.road_glow_orange": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/talent_road_glow_orange.png",
+      "package_file_name": "talent_road_glow_orange.png"
+    },
     "fx.air_flow_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

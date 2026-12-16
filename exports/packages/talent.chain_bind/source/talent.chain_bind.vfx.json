@@ -21,6 +21,56 @@
           "anchors": [
             "FRONT"
           ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "end.chain_shade",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "end.chain_shade.tension",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.7,
+                "output_max": -55.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "input": "link_distance_ratio",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "LINK_SAG_OFFSET"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "retract_seconds": 0.38,
+            "sag_source_px": 55.0,
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_shade",
+            "texture_mode": "STRETCH",
+            "width_source_px": 222.75
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              0.0,
+              -5.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "end.chain_glow",
@@ -44,13 +94,13 @@
             }
           ],
           "parameters": {
-            "opacity": 0.5,
-            "retract_seconds": 0.35,
+            "opacity": 1.0,
+            "retract_seconds": 0.38,
             "sag_source_px": 55.0,
-            "segments": 10.0,
+            "segments": 12.0,
             "texture_asset_ref": "fx.chain_bind_heat_glow",
             "texture_mode": "STRETCH",
-            "width_source_px": 330.0
+            "width_source_px": 470.0
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 1.0,
@@ -95,12 +145,12 @@
           ],
           "parameters": {
             "opacity": 1.0,
-            "retract_seconds": 0.35,
+            "retract_seconds": 0.38,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
@@ -144,13 +194,13 @@
             }
           ],
           "parameters": {
-            "opacity": 0.4,
-            "retract_seconds": 0.35,
+            "opacity": 1.0,
+            "retract_seconds": 0.38,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links_heat",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick_heat",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 3.0,
@@ -199,10 +249,10 @@
             "lifetime_seconds": 0.4,
             "rotation_max_degrees": 0.0,
             "rotation_min_degrees": 0.0,
-            "size_end": 76.8,
+            "size_end": 96.0,
             "size_multiplier_max": 1.0,
             "size_multiplier_min": 1.0,
-            "size_start": 76.8,
+            "size_start": 96.0,
             "speed_max": 0.0,
             "speed_min": 0.0,
             "spread_degrees": 0.0,
@@ -210,6 +260,7 @@
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 4.0,
+          "space_mode": "VEHICLE_LOCAL",
           "transform": {
             "offset": [
               0.0,
@@ -231,11 +282,156 @@
           "anchors": [
             "FRONT"
           ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "loop.chain_shade",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.chain_shade.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_shade.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_shade.tension",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.7,
+                "output_max": -55.0,
+                "output_min": 0.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "input": "link_distance_ratio",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_shade.strain_w",
+              "mapping": {
+                "input_max": 1.5,
+                "input_min": 1.0,
+                "output_max": 1.12,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "link_distance_ratio",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            },
+            {
+              "id": "loop.chain_shade.lock_w",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.15,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "link_lock_pulse",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "TRANSFORM_SCALE_X"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "sag_source_px": 55.0,
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_shade",
+            "texture_mode": "STRETCH",
+            "width_source_px": 222.75
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              0.0,
+              -5.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
           "blend_mode": "ADDITIVE",
           "enabled": true,
           "id": "loop.chain_glow",
           "importance": "CORE",
           "modulations": [
+            {
+              "id": "loop.chain_glow.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_glow.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
             {
               "id": "loop.chain_glow.tension",
               "mapping": {
@@ -258,23 +454,7 @@
                 "input_max": 1.0,
                 "input_min": 0.7,
                 "output_max": 1.0,
-                "output_min": 0.45,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "link_distance_ratio",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.chain_glow.strain",
-              "mapping": {
-                "input_max": 1.5,
-                "input_min": 1.0,
-                "output_max": 1.35,
-                "output_min": 1.0,
+                "output_min": 0.8,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
@@ -289,7 +469,7 @@
               "mapping": {
                 "input_max": 1.0,
                 "input_min": 0.0,
-                "output_max": 1.5,
+                "output_max": 1.4,
                 "output_min": 1.0,
                 "type": "LINEAR_RANGE"
               },
@@ -299,15 +479,31 @@
                 "type": "RUNTIME_INPUT"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.chain_glow.breath",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.7,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.85,
+            "opacity": 1.0,
             "sag_source_px": 55.0,
-            "segments": 10.0,
+            "segments": 12.0,
             "texture_asset_ref": "fx.chain_bind_heat_glow",
             "texture_mode": "STRETCH",
-            "width_source_px": 330.0
+            "width_source_px": 470.0
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 1.0,
@@ -333,6 +529,38 @@
           "id": "loop.chain_links",
           "importance": "CORE",
           "modulations": [
+            {
+              "id": "loop.chain_links.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_links.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
             {
               "id": "loop.chain_links.tension",
               "mapping": {
@@ -385,10 +613,10 @@
           "parameters": {
             "opacity": 1.0,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
@@ -415,6 +643,38 @@
           "importance": "CORE",
           "modulations": [
             {
+              "id": "loop.chain_heat.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_heat.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
               "id": "loop.chain_heat.tension",
               "mapping": {
                 "input_max": 1.0,
@@ -429,6 +689,54 @@
                 "type": "RUNTIME_INPUT"
               },
               "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "loop.chain_heat.taut",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.7,
+                "output_max": 1.0,
+                "output_min": 0.8,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "link_distance_ratio",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.chain_heat.lock",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.0,
+                "output_max": 1.4,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "link_lock_pulse",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.chain_heat.breath",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.7,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
               "id": "loop.chain_heat.strain_w",
@@ -461,63 +769,15 @@
                 "type": "RUNTIME_INPUT"
               },
               "target": "TRANSFORM_SCALE_X"
-            },
-            {
-              "id": "loop.chain_heat.taut",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.7,
-                "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "link_distance_ratio",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.chain_heat.strain",
-              "mapping": {
-                "input_max": 1.5,
-                "input_min": 1.0,
-                "output_max": 1.3,
-                "output_min": 1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "link_distance_ratio",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.chain_heat.lock",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.0,
-                "output_max": 1.35,
-                "output_min": 1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "link_lock_pulse",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.85,
+            "opacity": 1.0,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links_heat",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick_heat",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 3.0,
@@ -560,8 +820,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.6,
-              0.6
+              0.75,
+              0.75
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -581,23 +841,7 @@
                 "input_max": 1.0,
                 "input_min": 0.7,
                 "output_max": 1.0,
-                "output_min": 0.3,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "input": "link_distance_ratio",
-                "type": "RUNTIME_INPUT"
-              },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
-            },
-            {
-              "id": "loop.clamp_heat.strain",
-              "mapping": {
-                "input_max": 1.5,
-                "input_min": 1.0,
-                "output_max": 1.3,
-                "output_min": 1.0,
+                "output_min": 0.8,
                 "type": "LINEAR_RANGE"
               },
               "operation": "MULTIPLY",
@@ -612,7 +856,7 @@
               "mapping": {
                 "input_max": 1.0,
                 "input_min": 0.0,
-                "output_max": 1.35,
+                "output_max": 1.4,
                 "output_min": 1.0,
                 "type": "LINEAR_RANGE"
               },
@@ -622,10 +866,26 @@
                 "type": "RUNTIME_INPUT"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.clamp_heat.breath",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.7,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "source.flutter",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
             }
           ],
           "parameters": {
-            "opacity": 0.9,
+            "opacity": 1.0,
             "texture_asset_ref": "fx.chain_bind_clamp_heat"
           },
           "render_plane": "OVER_VEHICLE",
@@ -641,8 +901,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.6,
-              0.6
+              0.75,
+              0.75
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -722,17 +982,225 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.6,
-              0.6
+              0.600000023841858,
+              0.600000023841858
             ]
           },
           "type": "TEXTURED_SPRITE"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.embers_a",
+          "importance": "CORE",
+          "link_point_t": 0.3,
+          "parameters": {
+            "acceleration": [
+              0.0,
+              900.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              1.0,
+              0.55,
+              0.2,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 7.3,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                110.0,
+                150.0
+              ]
+            },
+            "lifetime_seconds": 0.6,
+            "max_particles": 6.0,
+            "rotation_max_degrees": 360.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 8.0,
+            "size_multiplier_max": 1.7,
+            "size_multiplier_min": 0.5,
+            "size_start": 34.0,
+            "speed_max": 320.0,
+            "speed_min": 60.0,
+            "spread_degrees": 170.0,
+            "sprite_asset_ref": "fx.talent_impact_ember"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5.0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              -5.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ADDITIVE",
+          "enabled": true,
+          "id": "loop.embers_b",
+          "importance": "CORE",
+          "link_point_t": 0.72,
+          "parameters": {
+            "acceleration": [
+              0.0,
+              900.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 1.0,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              1.0,
+              0.55,
+              0.2,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 5.9,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                110.0,
+                150.0
+              ]
+            },
+            "lifetime_seconds": 0.6,
+            "max_particles": 5.0,
+            "rotation_max_degrees": 360.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 8.0,
+            "size_multiplier_max": 1.7,
+            "size_multiplier_min": 0.5,
+            "size_start": 34.0,
+            "speed_max": 320.0,
+            "speed_min": 60.0,
+            "spread_degrees": 170.0,
+            "sprite_asset_ref": "fx.talent_impact_ember"
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 5.0,
+          "space_mode": "VEHICLE_LOCAL",
+          "transform": {
+            "offset": [
+              0.0,
+              -5.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
         }
       ]
     },
     "start": {
       "duration_seconds": 0.9,
       "layers": [
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "start.chain_shade",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "start.chain_shade.sag",
+              "mapping": {
+                "input_max": 0.72,
+                "input_min": 0.216,
+                "output_max": 0.0,
+                "output_min": -55.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_shade.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_shade.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            }
+          ],
+          "parameters": {
+            "opacity": 0.8,
+            "reveal_seconds": 0.12,
+            "sag_source_px": 55.0,
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_shade",
+            "texture_mode": "STRETCH",
+            "width_source_px": 222.75
+          },
+          "render_plane": "OVER_VEHICLE",
+          "sort_order": 1.0,
+          "transform": {
+            "offset": [
+              0.0,
+              -5.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        },
         {
           "anchors": [
             "FRONT"
@@ -745,44 +1213,60 @@
             {
               "id": "start.chain_glow.sag",
               "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.3,
+                "input_max": 0.72,
+                "input_min": 0.216,
                 "output_max": 0.0,
                 "output_min": -55.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "LINK_SAG_OFFSET"
             },
             {
-              "id": "start.chain_glow.cool",
+              "id": "start.chain_glow.sway",
               "mapping": {
                 "input_max": 1.0,
-                "input_min": 0.35,
-                "output_max": 0.45,
-                "output_min": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
                 "type": "LINEAR_RANGE"
               },
-              "operation": "MULTIPLY",
+              "operation": "ADD",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.sway",
                 "type": "PRESET_SOURCE"
               },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_glow.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
             }
           ],
           "parameters": {
-            "opacity": 0.9,
+            "opacity": 1.0,
             "reveal_seconds": 0.12,
             "sag_source_px": 55.0,
-            "segments": 10.0,
+            "segments": 12.0,
             "texture_asset_ref": "fx.chain_bind_heat_glow",
             "texture_mode": "STRETCH",
-            "width_source_px": 330.0
+            "width_source_px": 470.0
           },
           "render_plane": "UNDER_VEHICLE",
           "sort_order": 1.0,
@@ -811,15 +1295,47 @@
             {
               "id": "start.chain_links.sag",
               "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.3,
+                "input_max": 0.72,
+                "input_min": 0.216,
                 "output_max": 0.0,
                 "output_min": -55.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_links.sway",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_links.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
                 "type": "PRESET_SOURCE"
               },
               "target": "LINK_SAG_OFFSET"
@@ -829,10 +1345,10 @@
             "opacity": 1.0,
             "reveal_seconds": 0.12,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 2.0,
@@ -861,44 +1377,60 @@
             {
               "id": "start.chain_heat.sag",
               "mapping": {
-                "input_max": 1.0,
-                "input_min": 0.3,
+                "input_max": 0.72,
+                "input_min": 0.216,
                 "output_max": 0.0,
                 "output_min": -55.0,
                 "type": "LINEAR_RANGE"
               },
               "operation": "ADD",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "LINK_SAG_OFFSET"
             },
             {
-              "id": "start.chain_heat.cool",
+              "id": "start.chain_heat.sway",
               "mapping": {
                 "input_max": 1.0,
-                "input_min": 0.35,
-                "output_max": 0.3,
-                "output_min": 1.0,
+                "input_min": -1.0,
+                "output_max": 26.0,
+                "output_min": -26.0,
                 "type": "LINEAR_RANGE"
               },
-              "operation": "MULTIPLY",
+              "operation": "ADD",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.sway",
                 "type": "PRESET_SOURCE"
               },
-              "target": "VISUAL_OPACITY_MULTIPLIER"
+              "target": "LINK_SAG_OFFSET"
+            },
+            {
+              "id": "start.chain_heat.sway_b",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 15.0,
+                "output_min": -15.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "ADD",
+              "source": {
+                "source_id": "source.sway_b",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "LINK_SAG_OFFSET"
             }
           ],
           "parameters": {
             "opacity": 1.0,
             "reveal_seconds": 0.12,
             "sag_source_px": 55.0,
-            "segments": 10.0,
-            "texture_asset_ref": "fx.chain_bind_chain_links_heat",
+            "segments": 12.0,
+            "texture_asset_ref": "fx.chain_link_thick_heat",
             "texture_mode": "TILE",
-            "width_source_px": 150.0
+            "width_source_px": 165.0
           },
           "render_plane": "OVER_VEHICLE",
           "sort_order": 3.0,
@@ -925,9 +1457,9 @@
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.clamp.flash_x",
+              "id": "start.clamp.x",
               "mapping": {
-                "input_max": 0.33,
+                "input_max": 0.24,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 1.6,
@@ -935,15 +1467,15 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_SCALE_X"
             },
             {
-              "id": "start.clamp.flash_y",
+              "id": "start.clamp.y",
               "mapping": {
-                "input_max": 0.33,
+                "input_max": 0.24,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 1.6,
@@ -951,7 +1483,7 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_SCALE_Y"
@@ -974,8 +1506,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.6,
-              0.6
+              0.75,
+              0.75
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -990,9 +1522,9 @@
           "importance": "CORE",
           "modulations": [
             {
-              "id": "start.clamp_heat.flash_x",
+              "id": "start.clamp_heat.x",
               "mapping": {
-                "input_max": 0.33,
+                "input_max": 0.24,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 1.6,
@@ -1000,15 +1532,15 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_SCALE_X"
             },
             {
-              "id": "start.clamp_heat.flash_y",
+              "id": "start.clamp_heat.y",
               "mapping": {
-                "input_max": 0.33,
+                "input_max": 0.24,
                 "input_min": 0.0,
                 "output_max": 1.0,
                 "output_min": 1.6,
@@ -1016,7 +1548,7 @@
               },
               "operation": "MULTIPLY",
               "source": {
-                "source_id": "chain_bind.intro",
+                "source_id": "source.t",
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_SCALE_Y"
@@ -1039,8 +1571,8 @@
             ],
             "rotation_degrees": 0.0,
             "scale": [
-              0.6,
-              0.6
+              0.75,
+              0.75
             ]
           },
           "type": "TEXTURED_SPRITE"
@@ -1055,9 +1587,44 @@
   ],
   "runtime_modulation_sources": [
     {
-      "frequency_hz": 1.11111111111111,
-      "id": "chain_bind.intro",
+      "frequency_hz": 0.8,
+      "id": "source.t",
       "type": "LINEAR_PHASE"
+    },
+    {
+      "frequency_hz": 0.43,
+      "id": "source.slow",
+      "phase_degrees": 0.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    },
+    {
+      "frequency_hz": 0.29,
+      "id": "source.slower",
+      "phase_degrees": 110.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    },
+    {
+      "frequency_hz": 1.31,
+      "id": "source.flutter",
+      "phase_degrees": 40.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    },
+    {
+      "frequency_hz": 0.83,
+      "id": "source.sway",
+      "phase_degrees": 0.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    },
+    {
+      "frequency_hz": 1.37,
+      "id": "source.sway_b",
+      "phase_degrees": 60.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
     }
   ],
   "schema_version": 1.0

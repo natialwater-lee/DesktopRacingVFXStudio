@@ -15,11 +15,11 @@
       "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
     },
     {
-      "byte_size": 28781,
+      "byte_size": 26950,
       "kind": "TEXTURE_PNG",
       "logical_id": "fx.shield_ripple",
       "package_path": "assets/talent_shield_ripple.png",
-      "sha256": "6c11a2f475a8869226dc00b7b3963879a96bab13ba84339e1987ef0231e37500"
+      "sha256": "dbec25fbaafa9748d3ce4cfe49ad7a84169bbc8d4988c9813e01a36cf39ac636"
     },
     {
       "byte_size": 2564,
@@ -46,19 +46,19 @@
       "sha256": "f477a63d6c916e3233afd5bc01056359477b1eca5317a0f4c91850dbc2da8769"
     },
     {
-      "byte_size": 28781,
+      "byte_size": 26950,
       "path": "assets/talent_shield_ripple.png",
-      "sha256": "6c11a2f475a8869226dc00b7b3963879a96bab13ba84339e1987ef0231e37500"
+      "sha256": "dbec25fbaafa9748d3ce4cfe49ad7a84169bbc8d4988c9813e01a36cf39ac636"
     },
     {
-      "byte_size": 11627,
+      "byte_size": 11628,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "c579c7a4ab03c9aed4b92acc41af50971c88295caa1bb4b671e937fe30d3caad"
+      "sha256": "50cd50dd2628f20cc668cbf76a966f0b4ec05dece6fbd6e4af9b2be985fe5e06"
     },
     {
-      "byte_size": 10440,
+      "byte_size": 10441,
       "path": "source/talent.absolute_defense_ripple_right.vfx.json",
-      "sha256": "784c9d3294e898b32e4e24db2dedb28099415fbd67a2506a9531310ac3949fb5"
+      "sha256": "7a2ea5c898fd07c21603165057de9fd95a9924c0d056d9cbb41448fd94d4b1a0"
     }
   ],
   "package_format_version": 1,
@@ -83,14 +83,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 11627,
+    "byte_size": 11628,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "c579c7a4ab03c9aed4b92acc41af50971c88295caa1bb4b671e937fe30d3caad",
+    "sha256": "50cd50dd2628f20cc668cbf76a966f0b4ec05dece6fbd6e4af9b2be985fe5e06",
     "version": 2
   },
   "source": {
-    "byte_size": 10440,
+    "byte_size": 10441,
     "path": "source/talent.absolute_defense_ripple_right.vfx.json",
-    "sha256": "784c9d3294e898b32e4e24db2dedb28099415fbd67a2506a9531310ac3949fb5"
+    "sha256": "7a2ea5c898fd07c21603165057de9fd95a9924c0d056d9cbb41448fd94d4b1a0"
   }
 }
