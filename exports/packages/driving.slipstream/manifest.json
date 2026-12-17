@@ -1,0 +1,73 @@
+{
+  "asset_dependencies": [
+    {
+      "byte_size": 21494,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.energy_mist_a",
+      "package_path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 4521,
+      "kind": "TEXTURE_PNG",
+      "logical_id": "fx.slipstream_band",
+      "package_path": "assets/slipstream_band.png",
+      "sha256": "d32f00693436bd6885441454aea41c900d5ca408072f6d06fb575fe7a0df35fa"
+    }
+  ],
+  "files": [
+    {
+      "byte_size": 4521,
+      "path": "assets/slipstream_band.png",
+      "sha256": "d32f00693436bd6885441454aea41c900d5ca408072f6d06fb575fe7a0df35fa"
+    },
+    {
+      "byte_size": 21494,
+      "path": "assets/talent_energy_mist_a.png",
+      "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
+    },
+    {
+      "byte_size": 9847,
+      "path": "runtime/vfx_runtime_definition_v3.json",
+      "sha256": "b6f51690772d78c78805c432fda5bf23d837cb53d698c5cfa2ac27c64a77044e"
+    },
+    {
+      "byte_size": 7491,
+      "path": "source/driving.slipstream.vfx.json",
+      "sha256": "eee45942e92cb6cf16246a77226262a455ba27e4f6fb2b569c1e401b4c68a7ac"
+    }
+  ],
+  "package_format_version": 1,
+  "package_id": "driving.slipstream",
+  "preset": {
+    "category": "UTILITY",
+    "default_space_mode": "VEHICLE_LOCAL",
+    "display_name": "Slipstream Tunnel",
+    "lifecycle_mode": "START_LOOP_END",
+    "preset_id": "driving.slipstream",
+    "vfx_schema_version": 1
+  },
+  "requirements": {
+    "importance_summary": {
+      "CORE": 4,
+      "DETAIL": 1,
+      "EXTRA": 0
+    },
+    "required_vehicle_anchors": [
+      "FRONT",
+      "REAR_CENTER"
+    ],
+    "runtime_inputs": []
+  },
+  "runtime_definition": {
+    "byte_size": 9847,
+    "path": "runtime/vfx_runtime_definition_v3.json",
+    "sha256": "b6f51690772d78c78805c432fda5bf23d837cb53d698c5cfa2ac27c64a77044e",
+    "version": 3
+  },
+  "source": {
+    "byte_size": 7491,
+    "path": "source/driving.slipstream.vfx.json",
+    "sha256": "eee45942e92cb6cf16246a77226262a455ba27e4f6fb2b569c1e401b4c68a7ac"
+  }
+}

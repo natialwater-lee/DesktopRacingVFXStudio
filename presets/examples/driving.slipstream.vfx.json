@@ -1,0 +1,300 @@
+{
+  "category": "UTILITY",
+  "default_space_mode": "VEHICLE_LOCAL",
+  "display_name": "Slipstream Tunnel",
+  "lifecycle": {
+    "mode": "START_LOOP_END"
+  },
+  "link_target": {
+    "source_anchor": "FRONT",
+    "target_anchor": "REAR_CENTER",
+    "target_offset": [
+      0.0,
+      25.0
+    ]
+  },
+  "phases": {
+    "end": {
+      "duration_seconds": 0.3,
+      "layers": [
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "end.band",
+          "importance": "CORE",
+          "modulations": [],
+          "parameters": {
+            "color_rgba": [
+              0.9,
+              0.95,
+              1.0,
+              1.0
+            ],
+            "opacity": 0.3,
+            "retract_seconds": 0.3,
+            "sag_source_px": 0.0,
+            "segments": 2,
+            "texture_asset_ref": "fx.slipstream_band",
+            "texture_mode": "TILE",
+            "width_source_px": 230.0
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1,
+          "transform": {
+            "offset": [
+              0.0,
+              -15.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        }
+      ]
+    },
+    "loop": {
+      "layers": [
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "loop.halo",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.halo.breathe",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.6,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "slipstream.halo",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "color_rgba": [
+              0.9,
+              0.95,
+              1.0,
+              1.0
+            ],
+            "opacity": 0.2,
+            "sag_source_px": 0.0,
+            "segments": 2,
+            "texture_asset_ref": "fx.slipstream_band",
+            "texture_mode": "STRETCH",
+            "width_source_px": 330.0
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 0,
+          "transform": {
+            "offset": [
+              0.0,
+              -15.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "loop.band",
+          "importance": "CORE",
+          "modulations": [
+            {
+              "id": "loop.band.breathe",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": -1.0,
+                "output_max": 1.0,
+                "output_min": 0.75,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "source_id": "slipstream.breathe",
+                "type": "PRESET_SOURCE"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            }
+          ],
+          "parameters": {
+            "color_rgba": [
+              0.9,
+              0.95,
+              1.0,
+              1.0
+            ],
+            "opacity": 0.42,
+            "sag_source_px": 0.0,
+            "segments": 2,
+            "texture_asset_ref": "fx.slipstream_band",
+            "texture_mode": "TILE",
+            "width_source_px": 230.0
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1,
+          "transform": {
+            "offset": [
+              0.0,
+              -15.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        },
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "loop.flecks",
+          "importance": "DETAIL",
+          "parameters": {
+            "acceleration": [
+              0.0,
+              0.0
+            ],
+            "alpha_end": 0.0,
+            "alpha_start": 0.4,
+            "angular_velocity_max_degrees_per_second": 0.0,
+            "angular_velocity_min_degrees_per_second": 0.0,
+            "color_rgba": [
+              0.9,
+              0.95,
+              1.0,
+              1.0
+            ],
+            "direction_degrees": 180.0,
+            "emission_mode": "CONTINUOUS",
+            "emission_rate_per_second": 7.0,
+            "emitter": {
+              "shape": "BOX",
+              "size": [
+                110.0,
+                220.0
+              ]
+            },
+            "lifetime_seconds": 0.45,
+            "max_particles": 4.0,
+            "rotation_max_degrees": 0.0,
+            "rotation_min_degrees": 0.0,
+            "size_end": 20.0,
+            "size_multiplier_max": 1.2,
+            "size_multiplier_min": 0.8,
+            "size_start": 30.0,
+            "speed_max": 620.0,
+            "speed_min": 480.0,
+            "spread_degrees": 4.0,
+            "sprite_asset_ref": "fx.energy_mist_a"
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 2,
+          "transform": {
+            "offset": [
+              0.0,
+              -260.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "PARTICLE"
+        }
+      ]
+    },
+    "start": {
+      "duration_seconds": 0.22,
+      "layers": [
+        {
+          "anchors": [
+            "FRONT"
+          ],
+          "blend_mode": "ALPHA",
+          "enabled": true,
+          "id": "start.band",
+          "importance": "CORE",
+          "modulations": [],
+          "parameters": {
+            "color_rgba": [
+              0.9,
+              0.95,
+              1.0,
+              1.0
+            ],
+            "opacity": 0.42,
+            "reveal_seconds": 0.22,
+            "sag_source_px": 0.0,
+            "segments": 2,
+            "texture_asset_ref": "fx.slipstream_band",
+            "texture_mode": "TILE",
+            "width_source_px": 230.0
+          },
+          "render_plane": "UNDER_VEHICLE",
+          "sort_order": 1,
+          "transform": {
+            "offset": [
+              0.0,
+              -15.0
+            ],
+            "rotation_degrees": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "type": "LINK_STRIP"
+        }
+      ]
+    }
+  },
+  "preset_id": "driving.slipstream",
+  "runtime_inputs": [],
+  "runtime_modulation_sources": [
+    {
+      "frequency_hz": 1.1,
+      "id": "slipstream.breathe",
+      "phase_degrees": 0.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    },
+    {
+      "frequency_hz": 0.7,
+      "id": "slipstream.halo",
+      "phase_degrees": 120.0,
+      "type": "OSCILLATOR",
+      "wave": "SINE"
+    }
+  ],
+  "schema_version": 1
+}
