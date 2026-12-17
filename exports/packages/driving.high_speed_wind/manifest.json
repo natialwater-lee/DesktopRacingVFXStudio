@@ -39,14 +39,14 @@
       "sha256": "4c0fb3def64c5b7c6a1e6f222387d3908a65f7ee46e05f08ad1aab858f1242da"
     },
     {
-      "byte_size": 12485,
+      "byte_size": 11510,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "10cc3c6c4c355b1458db58c01bd40f5c338c12a35862b37dad619629ee488fd3"
+      "sha256": "f7969ee873c0c3e11e2331dd636693b96411ea70b8d8ea73a8d5856767441227"
     },
     {
-      "byte_size": 11525,
+      "byte_size": 10550,
       "path": "source/driving.high_speed_wind.vfx.json",
-      "sha256": "e0d1b8d9105405ac76cedca9f2841f75892aae4b4a50f5c7d431a90bb0c0d3ab"
+      "sha256": "27def2055128b4e46fdd0fe7dc984e599db0ebf35a4ee11346c57957e4d2e06a"
     }
   ],
   "package_format_version": 1,
@@ -75,14 +75,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 12485,
+    "byte_size": 11510,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "10cc3c6c4c355b1458db58c01bd40f5c338c12a35862b37dad619629ee488fd3",
+    "sha256": "f7969ee873c0c3e11e2331dd636693b96411ea70b8d8ea73a8d5856767441227",
     "version": 2
   },
   "source": {
-    "byte_size": 11525,
+    "byte_size": 10550,
     "path": "source/driving.high_speed_wind.vfx.json",
-    "sha256": "e0d1b8d9105405ac76cedca9f2841f75892aae4b4a50f5c7d431a90bb0c0d3ab"
+    "sha256": "27def2055128b4e46fdd0fe7dc984e599db0ebf35a4ee11346c57957e4d2e06a"
   }
 }
