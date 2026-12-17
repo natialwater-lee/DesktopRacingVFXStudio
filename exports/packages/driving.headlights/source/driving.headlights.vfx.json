@@ -58,38 +58,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "end.left.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.left.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "end.left.soft.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -176,38 +144,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.right.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.right.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "end.right.soft.load.opacity",
@@ -298,38 +234,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "end.left.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.left.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "end.left.core.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -416,38 +320,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.right.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "end.right.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "end.right.core.load.opacity",
@@ -542,38 +414,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "loop.left.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.left.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "loop.left.soft.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -660,38 +500,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.right.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.right.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "loop.right.soft.load.opacity",
@@ -782,38 +590,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "loop.left.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.left.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "loop.left.core.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -900,38 +676,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.right.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "loop.right.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "loop.right.core.load.opacity",
@@ -1025,38 +769,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.left.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.left.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "start.left.soft.load.opacity",
@@ -1179,38 +891,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "start.right.soft.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.right.soft.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "start.right.soft.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -1329,38 +1009,6 @@
                 "type": "PRESET_SOURCE"
               },
               "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.left.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.left.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "start.left.core.load.opacity",
@@ -1483,38 +1131,6 @@
               "target": "TRANSFORM_ROTATION_DEGREES"
             },
             {
-              "id": "start.right.core.jitter.rotation",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.0,
-                "output_min": -1.0,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "ADD",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_ROTATION_DEGREES"
-            },
-            {
-              "id": "start.right.core.jitter.scale",
-              "mapping": {
-                "input_max": 1.0,
-                "input_min": -1.0,
-                "output_max": 1.03,
-                "output_min": 0.97,
-                "type": "LINEAR_RANGE"
-              },
-              "operation": "MULTIPLY",
-              "source": {
-                "source_id": "road.jitter",
-                "type": "PRESET_SOURCE"
-              },
-              "target": "TRANSFORM_SCALE_Y"
-            },
-            {
               "id": "start.right.core.load.opacity",
               "mapping": {
                 "input_max": 1.0,
@@ -1598,13 +1214,6 @@
       "frequency_hz": 0.8,
       "id": "road.motion",
       "phase_degrees": 0.0,
-      "type": "OSCILLATOR",
-      "wave": "SINE"
-    },
-    {
-      "frequency_hz": 3.7,
-      "id": "road.jitter",
-      "phase_degrees": 90.0,
       "type": "OSCILLATOR",
       "wave": "SINE"
     },

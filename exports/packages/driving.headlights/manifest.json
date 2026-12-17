@@ -27,14 +27,14 @@
       "sha256": "9216113b1f8b98aca462acaa69dd32644b9da6b10d5a68fc8da7c1e0a1a344ef"
     },
     {
-      "byte_size": 49280,
+      "byte_size": 36715,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "a46efe1c8b6231b8af6694626346e9bb4479d247fd2b2df8ae81e4efd5f8a30f"
+      "sha256": "11981ba915465e1fee910a97612049df0a0b7a66d60626ede04a9b43141df599"
     },
     {
-      "byte_size": 48430,
+      "byte_size": 35865,
       "path": "source/driving.headlights.vfx.json",
-      "sha256": "6e9fdaba3ecece64f40ef583f9793b6c193a1e1f7f6a5c63702986a0c3f2de0c"
+      "sha256": "42af5071eb0fcf917b6c24fa69c920b04b980a2b493f711739ee2120dee1a2c7"
     }
   ],
   "package_format_version": 1,
@@ -61,14 +61,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 49280,
+    "byte_size": 36715,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "a46efe1c8b6231b8af6694626346e9bb4479d247fd2b2df8ae81e4efd5f8a30f",
+    "sha256": "11981ba915465e1fee910a97612049df0a0b7a66d60626ede04a9b43141df599",
     "version": 2
   },
   "source": {
-    "byte_size": 48430,
+    "byte_size": 35865,
     "path": "source/driving.headlights.vfx.json",
-    "sha256": "6e9fdaba3ecece64f40ef583f9793b6c193a1e1f7f6a5c63702986a0c3f2de0c"
+    "sha256": "42af5071eb0fcf917b6c24fa69c920b04b980a2b493f711739ee2120dee1a2c7"
   }
 }
