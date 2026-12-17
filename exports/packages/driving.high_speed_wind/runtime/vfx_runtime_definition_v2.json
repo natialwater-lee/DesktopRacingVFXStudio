@@ -90,6 +90,38 @@
               "target": "VISUAL_OPACITY_MULTIPLIER"
             },
             {
+              "id": "loop.sheet_l.draft",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.5,
+                "output_max": 1.5,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "slipstream_draft",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.sheet_l.draft_length",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.5,
+                "output_max": 1.2,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "slipstream_draft",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "TRANSFORM_SCALE_Y"
+            },
+            {
               "id": "loop.sheet_l.length",
               "mapping": {
                 "input_max": 0.96,
@@ -203,6 +235,38 @@
                 "type": "RUNTIME_INPUT"
               },
               "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.sheet_r.draft",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.5,
+                "output_max": 1.5,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "slipstream_draft",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "VISUAL_OPACITY_MULTIPLIER"
+            },
+            {
+              "id": "loop.sheet_r.draft_length",
+              "mapping": {
+                "input_max": 1.0,
+                "input_min": 0.5,
+                "output_max": 1.2,
+                "output_min": 1.0,
+                "type": "LINEAR_RANGE"
+              },
+              "operation": "MULTIPLY",
+              "source": {
+                "input": "slipstream_draft",
+                "type": "RUNTIME_INPUT"
+              },
+              "target": "TRANSFORM_SCALE_Y"
             },
             {
               "id": "loop.sheet_r.length",
@@ -346,6 +410,13 @@
       "maximum": 1.0,
       "minimum": 0.0,
       "name": "boost_active",
+      "value_type": "number"
+    },
+    {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "name": "slipstream_draft",
       "value_type": "number"
     }
   ],

@@ -6,6 +6,9 @@ extends SceneTree
 #   (LINEAR_PHASE travel, different beat per side) and fade at both ends. Near-white ALPHA, low opacity, nothing on the
 #   road. Strength and length follow speed_normalized (0 below about 64%) and boost_active.
 # - One particle layer of short rounded air puffs (fx.drive_air_puff) leaves the car's rear.
+# - Slipstream (2026-12-18, no layer of its own): slipstream_draft = ramp x (0.5 + 0.5 x closeness) from the Game.
+#   0.5..1 -> sheets x1..1.5 opacity and x1..1.2 length (near drafts strongest); 0..0.5 changes nothing (the ramp-in of
+#   the Game). No front shape: variants that split the sheets ahead of the nose (B / C) were compared and dropped.
 # - START / END have no layers: the Game keeps the effect alive for the race and only suspends / resumes it at the 70%
 #   threshold, so nothing is created again when a car hovers around it. The speed fade hides the sheets on the way.
 # Cost against v1 (per car, LOOP): layers 7 -> 3, Sprite2D 12 -> 5 (2 sheets + 3 puffs), modulations 32 -> 10,
@@ -22,7 +25,7 @@ func _init() -> void:
 		"category": "UTILITY",
 		"lifecycle": {"mode": "START_LOOP_END"},
 		"default_space_mode": "VEHICLE_LOCAL",
-		"runtime_inputs": ["speed_normalized", "boost_active"],
+		"runtime_inputs": ["speed_normalized", "boost_active", "slipstream_draft"],
 		"runtime_modulation_sources": [
 			{"id": "sheet_l.travel", "type": "LINEAR_PHASE", "frequency_hz": 1.6},
 			{"id": "sheet_l.fade", "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": 1.6, "phase_degrees": -90.0},
@@ -55,6 +58,8 @@ func _sheet(id: String, source: String, texture: String, offset: Vector2, rotati
 			_mod(id + ".fade", "VISUAL_OPACITY_MULTIPLIER", _preset(source + ".fade"), -0.75, 0.35, 0.0, 1.0),
 			_mod(id + ".speed", "VISUAL_OPACITY_MULTIPLIER", _input("speed_normalized"), 0.64, 0.92, 0.0, 1.0),
 			_mod(id + ".boost", "VISUAL_OPACITY_MULTIPLIER", _input("boost_active"), 0.0, 1.0, 1.0, 1.25),
+			_mod(id + ".draft", "VISUAL_OPACITY_MULTIPLIER", _input("slipstream_draft"), 0.5, 1.0, 1.0, 1.5),
+			_mod(id + ".draft_length", "TRANSFORM_SCALE_Y", _input("slipstream_draft"), 0.5, 1.0, 1.0, 1.2),
 			_mod(id + ".length", "TRANSFORM_SCALE_Y", _input("speed_normalized"), 0.7, 0.96, 0.85, 1.15),
 		],
 	}
