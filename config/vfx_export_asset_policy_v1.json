@@ -147,6 +147,30 @@
       "source_path": "res://assets/vfx/speed_wind_streak_b.png",
       "package_file_name": "speed_wind_streak_b.png"
     },
+    "fx.drive_air_sheet_a": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/drive_air_sheet_a.png",
+      "package_file_name": "drive_air_sheet_a.png"
+    },
+    "fx.drive_air_sheet_b": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/drive_air_sheet_b.png",
+      "package_file_name": "drive_air_sheet_b.png"
+    },
+    "fx.drive_air_puff": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/drive_air_puff.png",
+      "package_file_name": "drive_air_puff.png"
+    },
+    "fx.slipstream_band": {
+      "export_policy": "EXPORTABLE",
+      "kind": "TEXTURE_PNG",
+      "source_path": "res://assets/vfx/slipstream_band.png",
+      "package_file_name": "slipstream_band.png"
+    },
     "fx.speed_wind_flow_a": {
       "export_policy": "EXPORTABLE",
       "kind": "TEXTURE_PNG",

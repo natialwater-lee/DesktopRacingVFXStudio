@@ -1,81 +1,69 @@
 {
   "asset_dependencies": [
     {
-      "byte_size": 12706,
+      "byte_size": 3295,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.speed_wind_flow_a",
-      "package_path": "assets/speed_wind_flow_a.png",
-      "sha256": "46544a2034022847647af4e2252e23c46c651b49a8f41c4b27d4117a8fb1e07a"
+      "logical_id": "fx.drive_air_puff",
+      "package_path": "assets/drive_air_puff.png",
+      "sha256": "619aba13c0c0af71dfa0a2610c2ab603a8aa24af427340b2203b45f8939513b2"
     },
     {
-      "byte_size": 15262,
+      "byte_size": 4703,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.speed_wind_flow_b",
-      "package_path": "assets/speed_wind_flow_b.png",
-      "sha256": "99b40ef34410c2383b5b3ba26ea23af6e3cf2ae999fd6c8f75d205ec9d2bc224"
+      "logical_id": "fx.drive_air_sheet_a",
+      "package_path": "assets/drive_air_sheet_a.png",
+      "sha256": "1f5f710ec4184b9d210117dc39933f9a4a62ce1f4d76cb9f16dac765556d99c6"
     },
     {
-      "byte_size": 5731,
+      "byte_size": 5125,
       "kind": "TEXTURE_PNG",
-      "logical_id": "fx.speed_wind_streak",
-      "package_path": "assets/speed_wind_streak.png",
-      "sha256": "4b031398dbc71453008d4a733ef7d7aaed4380795966a12b528b44a0a5b33f5a"
-    },
-    {
-      "byte_size": 4828,
-      "kind": "TEXTURE_PNG",
-      "logical_id": "fx.speed_wind_streak_b",
-      "package_path": "assets/speed_wind_streak_b.png",
-      "sha256": "927b322b15ac6b9a07a43e76f8a07c0ade4f0ae0f1530c484f48ceea8170a4ed"
+      "logical_id": "fx.drive_air_sheet_b",
+      "package_path": "assets/drive_air_sheet_b.png",
+      "sha256": "4c0fb3def64c5b7c6a1e6f222387d3908a65f7ee46e05f08ad1aab858f1242da"
     }
   ],
   "files": [
     {
-      "byte_size": 12706,
-      "path": "assets/speed_wind_flow_a.png",
-      "sha256": "46544a2034022847647af4e2252e23c46c651b49a8f41c4b27d4117a8fb1e07a"
+      "byte_size": 3295,
+      "path": "assets/drive_air_puff.png",
+      "sha256": "619aba13c0c0af71dfa0a2610c2ab603a8aa24af427340b2203b45f8939513b2"
     },
     {
-      "byte_size": 15262,
-      "path": "assets/speed_wind_flow_b.png",
-      "sha256": "99b40ef34410c2383b5b3ba26ea23af6e3cf2ae999fd6c8f75d205ec9d2bc224"
+      "byte_size": 4703,
+      "path": "assets/drive_air_sheet_a.png",
+      "sha256": "1f5f710ec4184b9d210117dc39933f9a4a62ce1f4d76cb9f16dac765556d99c6"
     },
     {
-      "byte_size": 5731,
-      "path": "assets/speed_wind_streak.png",
-      "sha256": "4b031398dbc71453008d4a733ef7d7aaed4380795966a12b528b44a0a5b33f5a"
+      "byte_size": 5125,
+      "path": "assets/drive_air_sheet_b.png",
+      "sha256": "4c0fb3def64c5b7c6a1e6f222387d3908a65f7ee46e05f08ad1aab858f1242da"
     },
     {
-      "byte_size": 4828,
-      "path": "assets/speed_wind_streak_b.png",
-      "sha256": "927b322b15ac6b9a07a43e76f8a07c0ade4f0ae0f1530c484f48ceea8170a4ed"
-    },
-    {
-      "byte_size": 35020,
+      "byte_size": 10301,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "a4018c5ef4050922ca131033e8883b6019b0ce71ae608f3a516d16b68d3bd842"
+      "sha256": "24936ae09e316b8d3f42dd806f869a93503b341b7de45c16ee9d7b144be041cf"
     },
     {
-      "byte_size": 32860,
+      "byte_size": 9459,
       "path": "source/driving.high_speed_wind.vfx.json",
-      "sha256": "701c12bce9c11015940441f429530ee9fc78c4fcac9075c510ea57d1a9d6fc19"
+      "sha256": "091d487004a1ce7f6c614b9553ae45374593ee3cb1741e5c39ee1014a29bdf4e"
     }
   ],
   "package_format_version": 1,
   "package_id": "driving.high_speed_wind",
   "preset": {
-    "category": "BOOST",
+    "category": "UTILITY",
     "default_space_mode": "VEHICLE_LOCAL",
-    "display_name": "High-Speed Wind",
+    "display_name": "High Speed Wind",
     "lifecycle_mode": "START_LOOP_END",
     "preset_id": "driving.high_speed_wind",
     "vfx_schema_version": 1
   },
   "requirements": {
     "importance_summary": {
-      "CORE": 3,
-      "DETAIL": 5,
-      "EXTRA": 3
+      "CORE": 2,
+      "DETAIL": 1,
+      "EXTRA": 0
     },
     "required_vehicle_anchors": [
       "CENTER"
@@ -86,14 +74,14 @@
     ]
   },
   "runtime_definition": {
-    "byte_size": 35020,
+    "byte_size": 10301,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "a4018c5ef4050922ca131033e8883b6019b0ce71ae608f3a516d16b68d3bd842",
+    "sha256": "24936ae09e316b8d3f42dd806f869a93503b341b7de45c16ee9d7b144be041cf",
     "version": 2
   },
   "source": {
-    "byte_size": 32860,
+    "byte_size": 9459,
     "path": "source/driving.high_speed_wind.vfx.json",
-    "sha256": "701c12bce9c11015940441f429530ee9fc78c4fcac9075c510ea57d1a9d6fc19"
+    "sha256": "091d487004a1ce7f6c614b9553ae45374593ee3cb1741e5c39ee1014a29bdf4e"
   }
 }

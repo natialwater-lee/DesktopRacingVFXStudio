@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k64ru4avnyj0"
-path="res://.godot/imported/speed_wind_flow_b.png-f0b9e77d4cfe56fc37fa200be49e74ec.ctex"
+uid="uid://da06q7kf1i54o"
+path="res://.godot/imported/drive_air_sheet_a.png-287bafed2180a8c1c79e34b5468d686e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/driving.high_speed_wind/assets/speed_wind_flow_b.png"
-dest_files=["res://.godot/imported/speed_wind_flow_b.png-f0b9e77d4cfe56fc37fa200be49e74ec.ctex"]
+source_file="res://assets/vfx/drive_air_sheet_a.png"
+dest_files=["res://.godot/imported/drive_air_sheet_a.png-287bafed2180a8c1c79e34b5468d686e.ctex"]
 
 [params]
 
