@@ -73,7 +73,7 @@
               1.0,
               1.0
             ],
-            "opacity": 0.7,
+            "opacity": 0.85,
             "sag_source_px": 0.0,
             "segments": 2.0,
             "texture_asset_ref": "fx.slipstream_band",

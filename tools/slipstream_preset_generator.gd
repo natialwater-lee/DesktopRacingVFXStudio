@@ -5,7 +5,8 @@ extends SceneTree
 # Design: art_inbox/vfx-batch5/design.md 4-2. Every car in a live slipstream (NPC = player), not during a Chain Bind tow.
 # Started on the rear car with link_target_car = the car in front (LINK_STRIP: rear car FRONT -> front car REAR_CENTER).
 # - Tunnel: a soft near-white air band between the two cars (fx.slipstream_band, TILE: rims glow, middle clear) and a
-#   wider, fainter halo of the same band stretched once (no repeat), breathing slowly (< 2 Hz). No sag, no hard edge,
+#   wider, fainter halo of the same band stretched once (no repeat), breathing slowly (< 2 Hz). Band 0.65 / halo 0.3:
+#   at 0.42 / 0.2 the band could hardly be read at 1x in the first race clips (2026-12-17). No sag, no hard edge,
 #   so it does not read as the Chain Bind chain. Air flecks (fx.energy_mist_a) flow from the front car to the rear car.
 # - Slingshot: START only (empty LOOP / END; the Game stops it after START): the band flashes and fades, and a few air
 #   puffs (fx.drive_air_puff) burst forward off the rear car's nose.
@@ -32,17 +33,17 @@ func _tunnel() -> Dictionary:
 		[{"id": "slipstream.breathe", "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": 1.1, "phase_degrees": 0.0},
 		{"id": "slipstream.halo", "type": "OSCILLATOR", "wave": "SINE", "frequency_hz": 0.7, "phase_degrees": 120.0}],
 		{"start": {"duration_seconds": START_SEC, "layers": [
-			_band("start.band", "TILE", BAND_WIDTH, 0.42, 1, {"reveal_seconds": START_SEC}, []),
+			_band("start.band", "TILE", BAND_WIDTH, 0.65, 1, {"reveal_seconds": START_SEC}, []),
 		]},
 		"loop": {"layers": [
-			_band("loop.halo", "STRETCH", HALO_WIDTH, 0.2, 0, {}, [
+			_band("loop.halo", "STRETCH", HALO_WIDTH, 0.3, 0, {}, [
 				_mod("loop.halo.breathe", "slipstream.halo", -1.0, 1.0, 0.6, 1.0, "VISUAL_OPACITY_MULTIPLIER")]),
-			_band("loop.band", "TILE", BAND_WIDTH, 0.42, 1, {}, [
+			_band("loop.band", "TILE", BAND_WIDTH, 0.65, 1, {}, [
 				_mod("loop.band.breathe", "slipstream.breathe", -1.0, 1.0, 0.75, 1.0, "VISUAL_OPACITY_MULTIPLIER")]),
 			_flecks(),
 		]},
 		"end": {"duration_seconds": END_SEC, "layers": [
-			_band("end.band", "TILE", BAND_WIDTH, 0.3, 1, {"retract_seconds": END_SEC}, []),
+			_band("end.band", "TILE", BAND_WIDTH, 0.45, 1, {"retract_seconds": END_SEC}, []),
 		]}})
 
 
@@ -51,7 +52,7 @@ func _slingshot() -> Dictionary:
 	return _preset("driving.slipstream_slingshot", "Slipstream Slingshot",
 		[{"id": fade, "type": "LINEAR_PHASE", "frequency_hz": 1.0 / SLINGSHOT_SEC}],
 		{"start": {"duration_seconds": SLINGSHOT_SEC, "layers": [
-			_band("start.flash", "TILE", BAND_WIDTH * 1.15, 0.7, 1, {}, [
+			_band("start.flash", "TILE", BAND_WIDTH * 1.15, 0.85, 1, {}, [
 				_mod("start.flash.fade", fade, 0.0, 1.0, 1.0, 0.0, "VISUAL_OPACITY_MULTIPLIER"),
 				_mod("start.flash.width", fade, 0.0, 1.0, 1.0, 1.3, "TRANSFORM_SCALE_X")]),
 			_particle("start.push", "fx.drive_air_puff", [0.0, -30.0], {
@@ -73,7 +74,7 @@ func _flecks() -> Dictionary:
 		"emitter": {"shape": "BOX", "size": [110.0, 220.0]},
 		"lifetime_seconds": 0.45, "direction_degrees": 180.0, "spread_degrees": 4.0,
 		"speed_min": 480.0, "speed_max": 620.0, "size_start": 30.0, "size_end": 20.0,
-		"size_multiplier_min": 0.8, "size_multiplier_max": 1.2, "alpha_start": 0.4, "alpha_end": 0.0})
+		"size_multiplier_min": 0.8, "size_multiplier_max": 1.2, "alpha_start": 0.55, "alpha_end": 0.0})
 
 
 func _preset(id: String, name: String, sources: Array, phases: Dictionary) -> Dictionary:

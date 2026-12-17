@@ -33,7 +33,7 @@
               1.0,
               1.0
             ],
-            "opacity": 0.3,
+            "opacity": 0.45,
             "retract_seconds": 0.3,
             "sag_source_px": 0.0,
             "segments": 2,
@@ -93,7 +93,7 @@
               1.0,
               1.0
             ],
-            "opacity": 0.2,
+            "opacity": 0.3,
             "sag_source_px": 0.0,
             "segments": 2,
             "texture_asset_ref": "fx.slipstream_band",
@@ -148,7 +148,7 @@
               1.0,
               1.0
             ],
-            "opacity": 0.42,
+            "opacity": 0.65,
             "sag_source_px": 0.0,
             "segments": 2,
             "texture_asset_ref": "fx.slipstream_band",
@@ -184,7 +184,7 @@
               0.0
             ],
             "alpha_end": 0.0,
-            "alpha_start": 0.4,
+            "alpha_start": 0.55,
             "angular_velocity_max_degrees_per_second": 0.0,
             "angular_velocity_min_degrees_per_second": 0.0,
             "color_rgba": [
@@ -252,7 +252,7 @@
               1.0,
               1.0
             ],
-            "opacity": 0.42,
+            "opacity": 0.65,
             "reveal_seconds": 0.22,
             "sag_source_px": 0.0,
             "segments": 2,

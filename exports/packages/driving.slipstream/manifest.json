@@ -27,14 +27,14 @@
       "sha256": "2a0931a8ea51d9829f279c12da976065b237e7230c865dd136153eca9b2ffd61"
     },
     {
-      "byte_size": 9847,
+      "byte_size": 9849,
       "path": "runtime/vfx_runtime_definition_v3.json",
-      "sha256": "b6f51690772d78c78805c432fda5bf23d837cb53d698c5cfa2ac27c64a77044e"
+      "sha256": "0c35dff6a1a3b4319613f7fd843836835de7f4608330c4bfb4d73e9318ef2902"
     },
     {
-      "byte_size": 7491,
+      "byte_size": 7493,
       "path": "source/driving.slipstream.vfx.json",
-      "sha256": "eee45942e92cb6cf16246a77226262a455ba27e4f6fb2b569c1e401b4c68a7ac"
+      "sha256": "a102fb7b2d5a0344970f3b4c9be4bf80627be67b6eef4d1da134f6bfa5bb7958"
     }
   ],
   "package_format_version": 1,
@@ -60,14 +60,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 9847,
+    "byte_size": 9849,
     "path": "runtime/vfx_runtime_definition_v3.json",
-    "sha256": "b6f51690772d78c78805c432fda5bf23d837cb53d698c5cfa2ac27c64a77044e",
+    "sha256": "0c35dff6a1a3b4319613f7fd843836835de7f4608330c4bfb4d73e9318ef2902",
     "version": 3
   },
   "source": {
-    "byte_size": 7491,
+    "byte_size": 7493,
     "path": "source/driving.slipstream.vfx.json",
-    "sha256": "eee45942e92cb6cf16246a77226262a455ba27e4f6fb2b569c1e401b4c68a7ac"
+    "sha256": "a102fb7b2d5a0344970f3b4c9be4bf80627be67b6eef4d1da134f6bfa5bb7958"
   }
 }
