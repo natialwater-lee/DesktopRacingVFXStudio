@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8n5i8bss2d6d"
-path="res://.godot/imported/speed_wind_streak_b.png-83159440500891a2f8a0405c8a3d4bfc.ctex"
+uid="uid://cf8lwv0sr35h7"
+path="res://.godot/imported/slipstream_band.png-d49978b32b307b98b73948510076f718.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/packages/driving.high_speed_wind/assets/speed_wind_streak_b.png"
-dest_files=["res://.godot/imported/speed_wind_streak_b.png-83159440500891a2f8a0405c8a3d4bfc.ctex"]
+source_file="res://assets/vfx/slipstream_band.png"
+dest_files=["res://.godot/imported/slipstream_band.png-d49978b32b307b98b73948510076f718.ctex"]
 
 [params]
 

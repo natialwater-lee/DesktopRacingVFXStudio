@@ -18,7 +18,7 @@ func _init() -> void:
 		var result: VfxResult = service.export_saved_source("res://presets/examples/%s.vfx.json" % preset_id, "REPLACE_EXISTING")
 		print("EXPORT %s %s" % [preset_id, "OK" if result.success else "FAILED"])
 		for issue in result.issues:
-			print("  ", issue.code, " ", issue.message, " ", issue.pointer)
+			print("  ", issue.code, " ", issue.message, " ", issue.json_pointer)
 		if not result.success:
 			failures += 1
 	quit(0 if failures == 0 else 1)
