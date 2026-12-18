@@ -46,15 +46,14 @@ static func _test_high_speed_wind_compiles_without_invoking_package_writer(tests
 		all_png = all_png and dependency.get("kind") == "TEXTURE_PNG"
 	tests.expect_true(
 		compiled.success
-		and dependencies.size() == 4
+		and dependencies.size() == 3
 		and all_png
 		and package_paths_by_id == {
-			"fx.speed_wind_streak": "assets/speed_wind_streak.png",
-			"fx.speed_wind_streak_b": "assets/speed_wind_streak_b.png",
-			"fx.speed_wind_flow_a": "assets/speed_wind_flow_a.png",
-			"fx.speed_wind_flow_b": "assets/speed_wind_flow_b.png"
+			"fx.drive_air_sheet_a": "assets/drive_air_sheet_a.png",
+			"fx.drive_air_sheet_b": "assets/drive_air_sheet_b.png",
+			"fx.drive_air_puff": "assets/drive_air_puff.png"
 		},
-		"High-Speed Wind compile-only output derives the four safe wind PNG dependencies (rear streak, streak variant, two flank flows) without calling the Package writer"
+		"High-Speed Wind v2 (VFX batch 5) compile-only output derives its three safe PNG dependencies (two air sheets, rear air puff) without calling the Package writer"
 	)
 
 
