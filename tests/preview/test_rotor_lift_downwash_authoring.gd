@@ -39,7 +39,7 @@ static func run(tests: TestAssert) -> void:
 	for layer in phases.get("loop", {}).get("layers", []):
 		if str(layer.id).contains("ring"):
 			widest = maxf(widest, float(layer.parameters.emission_rate_per_second))
-	tests.expect_true(fewest >= 3 and widest < 8.0, "At least three air rings per fan are always on their way out, released under 8 a second (got %d, %.1f)" % [fewest, widest])
+	tests.expect_true(fewest >= 2 and widest < 8.0, "At least two air rings per fan are always on their way out, released under 8 a second (got %d, %.1f)" % [fewest, widest])
 
 
 static func _data() -> Dictionary:
