@@ -51,14 +51,14 @@
       "sha256": "08055f2907ef63207c180a1d565df7aa0be908f97556a210180b00e95baa1362"
     },
     {
-      "byte_size": 40915,
+      "byte_size": 40913,
       "path": "runtime/vfx_runtime_definition_v2.json",
-      "sha256": "57a2358f035a7eed0c4af7f8da7c709358709726485fd16f5556226b94edff13"
+      "sha256": "632317494642c66b89074db219960c75b2ed72fe31def6ec27a756f4c0278144"
     },
     {
-      "byte_size": 37416,
+      "byte_size": 37414,
       "path": "source/equipment.rotor_lift.downwash.vfx.json",
-      "sha256": "2b146efb91f45c4d2feed9ae36acdde2c3f22d4241119f32cda2539b5a196019"
+      "sha256": "ed6ff13d76640461e8bf971cd2b77cdfdc05aad49fdee527e75a9f29213c8a09"
     }
   ],
   "package_format_version": 1,
@@ -83,14 +83,14 @@
     "runtime_inputs": []
   },
   "runtime_definition": {
-    "byte_size": 40915,
+    "byte_size": 40913,
     "path": "runtime/vfx_runtime_definition_v2.json",
-    "sha256": "57a2358f035a7eed0c4af7f8da7c709358709726485fd16f5556226b94edff13",
+    "sha256": "632317494642c66b89074db219960c75b2ed72fe31def6ec27a756f4c0278144",
     "version": 2
   },
   "source": {
-    "byte_size": 37416,
+    "byte_size": 37414,
     "path": "source/equipment.rotor_lift.downwash.vfx.json",
-    "sha256": "2b146efb91f45c4d2feed9ae36acdde2c3f22d4241119f32cda2539b5a196019"
+    "sha256": "ed6ff13d76640461e8bf971cd2b77cdfdc05aad49fdee527e75a9f29213c8a09"
   }
 }

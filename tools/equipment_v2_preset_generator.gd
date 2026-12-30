@@ -147,6 +147,8 @@ const DUST := [0.95, 0.92, 0.87, 1.0]
 const AIR := [0.8, 0.9, 1.0, 1.0]
 
 
+# rotor-wind-v1 (2026-12-30): the wind was too big, too thick and too bright. Numbers written "/ AIR_SIZE" are the size in the
+# Game (source px). The Game starts this effect with particle_fade_in_seconds 0.07.
 func _rotor() -> Dictionary:
 	var start := [_glow("start.air", Vector2.ZERO, Vector2(980, 820), 0, 0.5, "fx.road_glow_white", [_tm("start.air.in", "VISUAL_OPACITY_MULTIPLIER", 0.1, 0.5, 0.0, 1.0)])]
 	var loop := [_glow("loop.air", Vector2(0.0, 40.0), Vector2(980, 820), 0, 0.5, "fx.road_glow_white", _breathe("loop.air", 0.6))]
@@ -162,15 +164,15 @@ func _rotor() -> Dictionary:
 			spin["render_plane"] = "OVER_VEHICLE"
 			phase[0].append(spin)
 		start.append(_local("start.dust_" + side, "fx.race_road_smoke_puff", at, 3, 26.0, 0.36, _downwash(60.0, 140.0, 250.0, 620.0, 0.45)))
-		start.append(_local("start.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 4.0, 0.4, _ring_out(90.0, 330.0, 1.0)))
+		start.append(_local("start.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 4.0, 0.4, _ring_out(90.0, 240.0 / AIR_SIZE, 0.7)))
 		# the air that hits the road under the rotor: rings and dust thrown out all around, falling behind the car
-		loop.append(_local("loop.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 3.1 if side == "l" else 3.7, 0.5, _ring_out(110.0, 500.0, 1.0)))
-		loop.append(_local("loop.dust_" + side, "fx.race_road_smoke_puff", at, 3, 30.0, 0.42, _downwash(65.0, 185.0, 420.0, 1000.0, 0.6)))
+		loop.append(_local("loop.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 2.3 if side == "l" else 2.7, 0.47, _ring_out(90.0 / AIR_SIZE, 300.0 / AIR_SIZE, 0.7)))
+		loop.append(_local("loop.dust_" + side, "fx.race_road_smoke_puff", at, 3, 23.0, 0.38, _downwash(48.0 / AIR_SIZE, 125.0 / AIR_SIZE, 280.0 / AIR_SIZE, 620.0 / AIR_SIZE, 0.45)))
 		# what stays on the road: rings that grow and tear, dust
-		loop.append(_world("loop.road_ring_" + side, "fx.rotor_lift_air_ring", at, 2, 3.7 if side == "l" else 3.1, 0.85, _ring_out(190.0, 520.0, 0.9)))
-		loop.append(_world("loop.road_dust_" + side, "fx.race_road_smoke_puff", at, 1, 15.0, 1.0, _downwash(90.0, 260.0, 120.0, 560.0, 0.5)))
-		end.append(_once("end.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 1.0, 0.7, _ring_out(150.0, 680.0, 1.0)))
-		end.append(_once("end.dust_" + side, "fx.race_road_smoke_puff", at, 3, 10.0, 0.9, _downwash(90.0, 240.0, 200.0, 900.0, 0.6)))
+		loop.append(_world("loop.road_ring_" + side, "fx.rotor_lift_air_ring", at, 2, 2.7 if side == "l" else 2.3, 0.68, _ring_out(150.0 / AIR_SIZE, 320.0 / AIR_SIZE, 0.65)))
+		loop.append(_world("loop.road_dust_" + side, "fx.race_road_smoke_puff", at, 1, 11.0, 0.7, _downwash(65.0 / AIR_SIZE, 155.0 / AIR_SIZE, 90.0 / AIR_SIZE, 350.0 / AIR_SIZE, 0.4)))
+		end.append(_once("end.ring_" + side, "fx.rotor_lift_air_ring", at, 4, 1.0, 0.7, _ring_out(120.0 / AIR_SIZE, 400.0 / AIR_SIZE, 0.75)))
+		end.append(_once("end.dust_" + side, "fx.race_road_smoke_puff", at, 3, 7.0, 0.9, _downwash(90.0, 155.0 / AIR_SIZE, 200.0, 900.0, 0.6)))
 	_shrink(start + loop + end, {"_l": Vector2(-187.5, 0.0), "_r": Vector2(187.5, 0.0)})
 	for layer in start + loop + end:
 		if str(layer.id).contains("dust") or str(layer.id).contains("ring_"): layer["blend_mode"] = "ALPHA"
@@ -189,7 +191,7 @@ func _shrink(layers: Array, centres: Dictionary) -> void:
 			continue
 		var p: Dictionary = layer.parameters
 		for key in ["size_start", "size_end", "speed_min", "speed_max"]:
-			if p.has(key): p[key] *= AIR_SIZE
+			if p.has(key): p[key] = snappedf(p[key] * AIR_SIZE, 0.001)
 		if p.has("acceleration"): p["acceleration"] = p["acceleration"].map(func(v: float) -> float: return v * AIR_SIZE)
 		if p.has("emitter"):
 			var emitter: Dictionary = p["emitter"].duplicate()
